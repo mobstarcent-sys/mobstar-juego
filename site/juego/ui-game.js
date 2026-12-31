@@ -25,12 +25,12 @@ JM.ICO = {
 JM.svgCofre = function (tipo, grande) {
   const pal = {
     madera: ['#B07D4F', '#8C5E35', '#E7D4B5'],
-    plata:  ['#A0B2C6', '#697B90', '#E6EEF7'],
+    plata:  ['#B1B3B6', '#7B7C7E', '#ECEEF2'],
     oro:    ['#E8B931', '#B3800A', '#FFF4C2'],
-    magico: ['#8E6CE8', '#5444A3', '#E8DFFF'],
-    clan:   ['#6A55CE', '#38297A', '#DDD4FF'],
-    reclutador: ['#7E5BEF', '#432D9E', '#F3E8FF']
-  }[tipo] || ['#8E6CE8', '#5444A3', '#E8DFFF'];
+    magico: ['#A8AAAD', '#727375', '#EDEFF3'],
+    clan:   ['#909294', '#525253', '#E7EAED'],
+    reclutador: ['#A3A5A7', '#666768', '#F1F3F7']
+  }[tipo] || ['#A8AAAD', '#727375', '#EDEFF3'];
   const sz = grande ? 136 : 42;
   return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 64 64" fill="none">' +
     '<rect x="8" y="24" width="48" height="30" rx="8" fill="' + pal[1] + '" stroke="' + pal[2] + '" stroke-width="2.5"/>' +
@@ -508,8 +508,8 @@ JM.vistaClan = function (p) {
       const mid = ((i + 0.5) * step - 90) * Math.PI / 180;
       const tx = 136 + 84 * Math.cos(mid), ty = 136 + 84 * Math.sin(mid);
       const rot = (i + 0.5) * step;
-      return '<path d="M136,136 L' + x0.toFixed(1) + ',' + y0.toFixed(1) + ' A132,132 0 0,1 ' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' Z" fill="' + (s.color || '#EFEAFB') + '" stroke="#FFFFFF" stroke-width="2"/>' +
-        '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="700" fill="#12101A" transform="rotate(' + rot.toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')">' + JM.esc(s.nombre.slice(0, 14)) + '</text>';
+      return '<path d="M136,136 L' + x0.toFixed(1) + ',' + y0.toFixed(1) + ' A132,132 0 0,1 ' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' Z" fill="' + (s.color || '#F0F2F6') + '" stroke="#FFFFFF" stroke-width="2"/>' +
+        '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="700" fill="#151515" transform="rotate(' + rot.toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')">' + JM.esc(s.nombre.slice(0, 14)) + '</text>';
     }).join('');
 
     html += '<section class="card suave" style="text-align:center"><h2 class="fut">Ruleta de premios</h2>' +
@@ -575,9 +575,9 @@ JM.graficaBarras = function (titulo, datos, formato, color) {
   const bars = datos.map((d, i) => {
     const h = Math.max(4, Math.round(Math.max(0, d.val) / max * (H - padB - padT)));
     const x = gap + i * (bw + gap), y = H - padB - h;
-    return '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="7" fill="' + (color || '#5444A3') + '" opacity="' + (i === datos.length - 1 ? '1' : '.62') + '"/>' +
-      '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#12101A">' + formato(d.val) + '</text>' +
-      '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10" fill="#655F75">' + d.lbl + '</text>';
+    return '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="7" fill="' + (color || '#727375') + '" opacity="' + (i === datos.length - 1 ? '1' : '.62') + '"/>' +
+      '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#151515">' + formato(d.val) + '</text>' +
+      '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10" fill="#6A6B6C">' + d.lbl + '</text>';
   }).join('');
   return '<section class="card"><h2 class="fut">' + titulo + '</h2><div class="chart-box"><svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '">' + bars + '</svg></div></section>';
 };
@@ -597,12 +597,12 @@ JM.vistaStats = function (p) {
     '<div class="stat"><small>Conversión de seguimientos</small><b>' + convPct + '%</b></div>' +
     '<div class="stat"><small>Ventas con accesorio</small><b>' + totalAcc + ' / ' + totalVentas + '</b></div></div>';
 
-  html += JM.graficaBarras('Trofeos por semana', sems.map((s, i) => ({ lbl: i === 3 ? 'Esta' : s.etiqueta, val: s.trofeos })), n => String(n), '#5444A3');
-  html += JM.graficaBarras('Ventas por semana', sems.map((s, i) => ({ lbl: i === 3 ? 'Esta' : s.etiqueta, val: s.ventas })), n => String(n), '#7B68D9');
+  html += JM.graficaBarras('Trofeos por semana', sems.map((s, i) => ({ lbl: i === 3 ? 'Esta' : s.etiqueta, val: s.trofeos })), n => String(n), '#727375');
+  html += JM.graficaBarras('Ventas por semana', sems.map((s, i) => ({ lbl: i === 3 ? 'Esta' : s.etiqueta, val: s.ventas })), n => String(n), '#9FA0A3');
   if (esDueno) {
     html += JM.graficaBarras('Ganancia por semana (solo dueño)', sems.map((s, i) => ({ lbl: i === 3 ? 'Esta' : s.etiqueta, val: s.ganancia })), n => JM.money(n), '#18794E');
   }
-  html += JM.graficaBarras('Misiones cumplidas por semana', sems.map((s, i) => ({ lbl: i === 3 ? 'Esta' : s.etiqueta, val: s.misiones })), n => String(n), '#6D28D9');
+  html += JM.graficaBarras('Misiones cumplidas por semana', sems.map((s, i) => ({ lbl: i === 3 ? 'Esta' : s.etiqueta, val: s.misiones })), n => String(n), '#7F8082');
   return html;
 };
 

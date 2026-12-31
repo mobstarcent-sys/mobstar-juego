@@ -14,7 +14,7 @@ function montarParticulas() {
     const top = (i * 19 + 11) % 92;
     const dur = (4.6 + (i % 5) * 1.1).toFixed(1);
     const dl = ((i % 7) * 0.65).toFixed(1);
-    const cls = i % 5 === 0 ? 'mag' : (i % 7 === 0 ? 'cyn' : '');
+    const cls = (i % 4 === 0 || i % 4 === 3) ? 'hoja' : (i % 3 === 0 ? 'plata' : '');
     dots.push('<i class="' + cls + '" style="left:' + left + '%;top:' + top + '%;--d:' + dur + 's;--dl:-' + dl + 's"></i>');
   }
   part.innerHTML = dots.join('');
@@ -32,7 +32,7 @@ JM.lanzarConfetti = function (x, y) {
   }
   const ox = x || window.innerWidth / 2;
   const oy = y || window.innerHeight * 0.42;
-  const cols = ['#A855F7', '#E879F9', '#FACC15', '#22D3EE', '#C084FC', '#FFFFFF'];
+  const cols = ['#FFFFFF', '#D5D9DC', '#9FA7A0', '#6F9B58', '#A8BE83', '#E8E8E2'];
   for (let i = 0; i < 28; i++) {
     const b = document.createElement('span');
     b.className = 'jm-confetti-bit';
@@ -123,7 +123,7 @@ function enriquecerNeon() {
         }).join('') + '</div></section>';
 
       const fanHtml = '<section class="neon-fan-wrap">' +
-        '<div class="neon-fan-head"><h2 class="fut" style="margin:0;font-size:12px;color:#E9D5FF">Tu mazo Mobstar</h2>' +
+        '<div class="neon-fan-head"><h2 class="fut" style="margin:0;font-size:12px;color:#E8EAEE">Tu mazo Mobstar</h2>' +
         '<button class="btn mini sec" data-ir="cartas">Ver álbum</button></div>' +
         '<div class="neon-fan" data-ir="cartas">' +
           '<div class="fan-card f1"><small>Épica</small><span>Cierre WhatsApp</span></div>' +

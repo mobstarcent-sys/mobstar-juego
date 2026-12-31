@@ -537,13 +537,13 @@ JM.LIGAS = [
 ];
 
 JM.RULETA_BASE = [
-  { id: 'r_mon1', nombre: '+80 Monedas', tipo: 'monedas', cantidad: 80, peso: 26, requiereFondo: false, costoPesos: 0, color: '#EFEAFB' },
-  { id: 'r_gem',  nombre: '+5 Gemas', tipo: 'gemas', cantidad: 5, peso: 18, requiereFondo: false, costoPesos: 0, color: '#E3DAFC' },
-  { id: 'r_cof',  nombre: 'Cofre de Oro', tipo: 'cofre', cofre: 'oro', peso: 16, requiereFondo: false, costoPesos: 0, color: '#F6F0FF' },
-  { id: 'r_acc',  nombre: 'Accesorio compatible', corto: 'Accesorio', tipo: 'real', premioNombre: 'Audífonos inalámbricos tipo Pro', peso: 12, requiereFondo: true, costoPesos: 240, color: '#DDD1FA' },
-  { id: 'r_mon2', nombre: '+150 Monedas', tipo: 'monedas', cantidad: 150, peso: 14, requiereFondo: false, costoPesos: 0, color: '#F2EEFC' },
-  { id: 'r_bono', nombre: 'Bono $250', tipo: 'real', premioNombre: 'Bono en efectivo de $250 (Ruleta)', peso: 8, requiereFondo: true, costoPesos: 250, color: '#D3C4F7' },
-  { id: 'r_esp',  nombre: 'Premio especial', corto: 'Premio Top', tipo: 'real', premioNombre: 'Premio especial del mes (Ruleta)', peso: 6, requiereFondo: true, costoPesos: 400, color: '#C6B4F4' }
+  { id: 'r_mon1', nombre: '+80 Monedas', tipo: 'monedas', cantidad: 80, peso: 26, requiereFondo: false, costoPesos: 0, color: '#F0F2F6' },
+  { id: 'r_gem',  nombre: '+5 Gemas', tipo: 'gemas', cantidad: 5, peso: 18, requiereFondo: false, costoPesos: 0, color: '#E9EBEF' },
+  { id: 'r_cof',  nombre: 'Cofre de Oro', tipo: 'cofre', cofre: 'oro', peso: 16, requiereFondo: false, costoPesos: 0, color: '#F5F8FB' },
+  { id: 'r_acc',  nombre: 'Accesorio compatible', corto: 'Accesorio', tipo: 'real', premioNombre: 'Audífonos inalámbricos tipo Pro', peso: 12, requiereFondo: true, costoPesos: 240, color: '#E3E5E9' },
+  { id: 'r_mon2', nombre: '+150 Monedas', tipo: 'monedas', cantidad: 150, peso: 14, requiereFondo: false, costoPesos: 0, color: '#F3F5F9' },
+  { id: 'r_bono', nombre: 'Bono $250', tipo: 'real', premioNombre: 'Bono en efectivo de $250 (Ruleta)', peso: 8, requiereFondo: true, costoPesos: 250, color: '#DBDEE1' },
+  { id: 'r_esp',  nombre: 'Premio especial', corto: 'Premio Top', tipo: 'real', premioNombre: 'Premio especial del mes (Ruleta)', peso: 6, requiereFondo: true, costoPesos: 400, color: '#D2D4D7' }
 ];
 
 JM.ligaDe = function (trofeos) {

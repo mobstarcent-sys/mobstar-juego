@@ -710,21 +710,21 @@ JM.vistaInicio = function (p) {
     }).join('') + '</div></div>';
 
   // Mi dinero resumen
-  mas += '<div class="item" style="padding:8px 0;border-top:1px solid #F0ECFA"><div><b>Mi dinero · tope de hoy</b><small>' + JM.money(tope.gastado) + ' de ' + JM.money(tope.tope) + '</small></div>' +
+  mas += '<div class="item" style="padding:8px 0;border-top:1px solid #F1F3F7"><div><b>Mi dinero · tope de hoy</b><small>' + JM.money(tope.gastado) + ' de ' + JM.money(tope.tope) + '</small></div>' +
     '<button class="btn mini" data-ir="personal" data-ptab="tope">Gasté</button></div>';
 
   // Dueño: Cochinito + Pronóstico rápido
   if (p.rol === 'dueno') {
     const c = JM.cochinito();
     const f = JM.pronosticoDueno();
-    mas += '<div class="item" style="padding:8px 0;border-top:1px solid #F0ECFA"><div><b>Cochinito · Nivel ' + c.actualNivel.n + '</b><small>' + JM.money(c.actualNivel.avance) + ' de ' + JM.money(c.actualNivel.meta) + '</small></div>' +
+    mas += '<div class="item" style="padding:8px 0;border-top:1px solid #F1F3F7"><div><b>Cochinito · Nivel ' + c.actualNivel.n + '</b><small>' + JM.money(c.actualNivel.avance) + ' de ' + JM.money(c.actualNivel.meta) + '</small></div>' +
       '<button class="btn mini sec" data-ir="finanzas">Finanzas</button></div>';
-    mas += '<div class="item" style="padding:8px 0;border-top:1px solid #F0ECFA"><div><b>Pronóstico del mes</b><small>' + (f.cierre >= 0 ? 'Cierre estimado +' + JM.money(f.cierre) : 'Cierre estimado -' + JM.money(-f.cierre)) + '</small></div>' +
+    mas += '<div class="item" style="padding:8px 0;border-top:1px solid #F1F3F7"><div><b>Pronóstico del mes</b><small>' + (f.cierre >= 0 ? 'Cierre estimado +' + JM.money(f.cierre) : 'Cierre estimado -' + JM.money(-f.cierre)) + '</small></div>' +
       '<button class="btn mini sec" data-ir="personal" data-ptab="pronostico">Ver</button></div>';
   }
 
   // Premio diario
-  mas += '<div style="padding-top:8px;border-top:1px solid #F0ECFA"><b style="font-size:12px">Premio diario (Día ' + Math.min(7, diaLogin + (loginPend ? 1 : 0)) + '/7)</b>' +
+  mas += '<div style="padding-top:8px;border-top:1px solid #F1F3F7"><b style="font-size:12px">Premio diario (Día ' + Math.min(7, diaLogin + (loginPend ? 1 : 0)) + '/7)</b>' +
     (loginPend ? ' <button class="btn mini" data-accion="reclamar-login" style="margin-left:6px">Reclamar</button>' : ' <span class="muted">Reclamado hoy</span>') + '</div>';
 
   // Estado nube
@@ -732,7 +732,7 @@ JM.vistaInicio = function (p) {
   const syncLbl = JM.sync.estado === 'conectado'
     ? 'Nube activa' + (JM.sync.ultimoSync ? ' · ' + JM.sync.ultimoSync : '')
     : (JM.sync.estado === 'offline' ? 'Sin conexión (guardado local)' : 'Guardado en este teléfono');
-  mas += '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;margin-top:8px;border-top:1px solid #F0ECFA">' +
+  mas += '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;margin-top:8px;border-top:1px solid #F1F3F7">' +
     '<span class="sync-pill ' + syncCls + '">' + syncLbl + '</span>' +
     '<button class="btn mini sec" data-accion="migrar-nube">Sincronizar</button></div>';
 
@@ -758,7 +758,7 @@ if (origAjustes) {
       html += '<section class="card"><h2 class="fut">PINs de acceso y nube</h2>' +
         '<p class="muted" style="margin:0 0 8px">Tú eliges y cambias cada PIN aquí. Nunca se muestran ni se envían por mensaje.</p>' +
         '<div class="lista">' + filasPin + '</div>' +
-        '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #EFEAF9">' +
+        '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #EFF2F5">' +
         '<b style="font-size:12.5px">Enlace separado para asesores externos</b>' +
         '<p class="muted" style="margin:4px 0 6px">Los asesores externos entran aquí, nunca al panel de inventario de Mario.</p>' +
         '<div class="enlace-box"><code>' + JM.esc(extUrl) + '</code><button class="check" data-copiar-texto="' + JM.esc(extUrl) + '">Copiar</button></div></div>' +

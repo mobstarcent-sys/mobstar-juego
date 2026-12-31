@@ -375,7 +375,7 @@ JM.objetivoCabecera=function(p){
     (sinConexion?'<a class="check v5-primario" href="../#juego" target="_top">Entrar por el panel</a>':'')+
     '<button class="check" data-accion="datos-reales">Empezar con mis datos reales</button></div></div>';
  }else{
-   h+='<p class="obj-guardado">'+(sinConexion?'Guardado en este teléfono. <a href="../#juego" target="_top" style="color:#E9D5FF">Entra por el panel</a> para guardarlo en la nube.':'Guardado en este teléfono; se sincroniza con la nube.')+'</p>';
+   h+='<p class="obj-guardado">'+(sinConexion?'Guardado en este teléfono. <a href="../#juego" target="_top" style="color:#E8EAEE">Entra por el panel</a> para guardarlo en la nube.':'Guardado en este teléfono; se sincroniza con la nube.')+'</p>';
  }
  h+='<details class="obj-metas" '+(pr?'open':'')+'><summary>'+(p.rol==='dueno'?'Objetivo: juntar dinero para tus pagos':'Objetivo: mover equipos y generar ventas')+'</summary>';
  if(pr&&pr.pagos)h+='<ul class="obj-lista">'+pr.pagos.map(x=>'<li><b>'+E(x.nombre)+'</b><span>'+E(x.detalle)+'</span></li>').join('')+'</ul>';

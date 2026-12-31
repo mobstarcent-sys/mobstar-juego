@@ -1,0 +1,135 @@
+
+#overlay.on{z-index:2000!important;overflow-y:auto!important;overscroll-behavior:contain}
+#overlay .leccion-guiada,#overlay .am-modal{
+ width:min(100%,720px)!important;max-width:720px!important;margin:0 auto!important;
+ padding:24px 22px 40px!important;box-sizing:border-box!important;color:#fff!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ max-height:none!important;overflow:visible!important;
+}
+#overlay .acad-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+#overlay .leccion-guiada h2,#overlay .am-modal h2{
+ font-family:Orbitron,'Space Grotesk',sans-serif!important;font-weight:600!important;
+ font-size:clamp(21px,3.4vw,30px)!important;line-height:1.3!important;
+ background:linear-gradient(180deg,#fff 0%,#e5e9e5 40%,#aeb8b1 52%,#fff 75%,#cbd3cd 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+ margin:24px 0 18px;padding:3px 0;
+}
+#overlay .leccion-guiada .lg-pregunta{font-family:'Space Grotesk',sans-serif!important;font-size:23px!important;line-height:1.4!important}
+#overlay .lg-texto{font-size:16px;line-height:1.75;margin:0 0 18px;color:#fff}
+#overlay .lg-nota,#overlay .lg-final{font-size:15px;line-height:1.65;margin:24px 0;color:#e5f4df}
+#overlay .lg-etapa,#overlay .am-rareza{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#e4ecdf;margin-top:24px}
+#overlay .lg-opciones{display:flex;flex-direction:column;gap:12px;margin:24px 0}
+#overlay .quiz-opt{
+ display:block;width:100%;text-align:left;padding:15px 22px!important;
+ border-radius:28px!important;background:rgba(12,55,32,.65)!important;
+ color:#fff!important;font-size:15px!important;line-height:1.5!important;border:0!important;white-space:normal;
+}
+#overlay .quiz-opt.sel{background:linear-gradient(180deg,#f5f6f1,#c5cfca)!important;color:#14251a!important;text-shadow:none!important}
+#overlay .leccion-guiada .quiz-opt:disabled{opacity:1!important}
+#overlay .lg-feedback{font-size:15px;line-height:1.65;margin:18px 0 0;color:#fff3c5}
+#overlay .lg-feedback:empty{display:none}
+#overlay .lg-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+#overlay .lg-nav .arena-btn-battle{margin-left:auto;padding:13px 28px!important;max-width:100%}
+#overlay .acad-textarea,#overlay .am-input{
+ display:block;width:100%;box-sizing:border-box;margin:10px 0 16px;
+ background:rgba(5,36,20,.65)!important;color:#fff!important;border:0!important;border-radius:18px!important;
+ padding:15px!important;font:inherit;font-size:16px;line-height:1.5;box-shadow:none!important;
+}
+#overlay .acad-field-lbl{display:block;font-size:14px;margin-top:12px}
+#overlay .am-modal{max-width:900px!important;width:min(100%,900px)!important;text-align:center}
+#overlay .am-modal .acad-textarea,#overlay .am-input{text-align:left}
+#overlay .am-modal .acad-field-lbl{text-align:left}
+#overlay button.am-item{
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;
+ background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ padding:12px 4px!important;min-width:0;text-align:center;color:#fff!important;white-space:normal;
+}
+.am-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;margin:22px 0}
+.am-item small{color:var(--am-color,#e2e8df);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.am-item b{font-size:15px;line-height:1.3;font-weight:600}
+.am-item>span:not(.am-art):not(.am-silueta){font-size:12px;line-height:1.4;color:#e0e9df}
+.am-art{position:relative;display:flex;align-items:center;justify-content:center;width:132px;height:140px;max-width:100%;isolation:isolate}
+.am-art img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,15,5,.45))}
+.am-halo{position:absolute;inset:5%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,240,.25),transparent 68%);z-index:0}
+.am-r2 .am-halo,.am-r3 .am-halo{background:radial-gradient(circle,rgba(145,240,175,.42),transparent 68%)}
+.am-r4 .am-halo{background:radial-gradient(circle,rgba(255,226,145,.5),transparent 68%)}
+.am-power{position:absolute;right:6px;bottom:8px;z-index:2;display:none;font-size:18px}
+.am-big .am-power{display:block;color:#fff;text-shadow:0 1px 5px #000}
+.am-silueta{display:flex;width:132px;height:140px;max-width:100%;align-items:center;justify-content:center}
+.am-silueta img{width:85%;height:85%;object-fit:contain;filter:brightness(0) drop-shadow(0 0 5px rgba(230,255,230,.35));opacity:.48}
+.am-misterio b{font-weight:400!important;opacity:.85}
+.am-actions,.am-filtros,.am-tareas>div{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0}
+.am-actions .arena-btn-battle{padding:12px 24px!important}
+.am-tareas{margin:24px 0}
+.am-tareas h3,.am-hitos h3{font-size:16px;font-weight:600;margin:0 0 10px}
+.am-tareas>div{margin:0}
+#overlay button:disabled:not(.quiz-opt){opacity:.55}
+.am-hitos{margin:30px 0 18px;font-size:14px;line-height:1.6}
+.am-hitos>div{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:12px;font-family:Orbitron,sans-serif;color:#d5ddd5}
+.am-hitos .alcanzado{color:#fff;text-shadow:0 0 12px #b7f5b0}
+.am-explicacion{font-size:13px;line-height:1.65;max-width:620px;margin:16px auto;color:#e2ebdf}
+.am-estado{font-size:12px;color:#dce6da;margin:14px 0}
+.am-ideas{text-align:left;max-width:600px;margin:20px auto}
+.am-reveal{text-align:center;padding:4px 0}
+.am-stage{position:relative;display:flex;justify-content:center;align-items:center;height:285px;margin:12px auto;perspective:800px}
+.am-art.am-big{width:235px;height:255px;animation:amCommon 1.1s ease-out both}
+.am-reveal-1 .am-big{animation:amRare 1.5s ease-out both}
+.am-reveal-2 .am-big{animation:amEpic 1.8s cubic-bezier(.2,.8,.2,1) both}
+.am-reveal-3 .am-big{animation:amMyth 2.1s ease-out both}
+.am-reveal-4 .am-big{animation:amLegend 2.4s ease-out both}
+.am-reveal h2{text-align:center}
+.am-material,.am-origen{font-size:13px;color:#dfe8dc}
+.am-bonus{font-size:18px!important;font-weight:600;color:#fff!important;margin:20px auto!important;max-width:480px;line-height:1.5}
+.am-frase{font-family:Georgia,serif;font-size:20px;font-style:italic;line-height:1.6;max-width:500px;margin:24px auto}
+.am-spark{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:var(--am-color);box-shadow:0 0 8px var(--am-color);opacity:0;animation:amSpark 2.2s var(--t) ease-out both;pointer-events:none}
+.am-reveal-3 .am-spark,.am-reveal-4 .am-spark{width:5px;height:10px;border-radius:100% 0 100% 0}
+.am-victory{display:block;margin:12px auto 0}
+@keyframes amCommon{from{opacity:0;transform:translateY(20px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes amRare{0%{opacity:0;transform:rotateY(180deg) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes amEpic{0%{opacity:0;transform:scale(.3) rotate(-25deg)}65%{opacity:1;transform:scale(1.1) rotate(4deg)}100%{transform:none}}
+@keyframes amMyth{0%{opacity:0;transform:translateY(50px) rotate(40deg);filter:blur(10px)}60%{opacity:1;filter:blur(0)}100%{transform:none}}
+@keyframes amLegend{0%{opacity:0;transform:scale(.2) rotateY(360deg)}55%{opacity:1;transform:scale(1.18) rotateY(0)}100%{transform:none}}
+@keyframes amSpark{0%{opacity:0;transform:rotate(var(--a)) translateX(20px)}30%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(150px)}}
+
+#app .nav{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;gap:8px!important}
+#app .nav::before,#app .nav::after{display:none!important;content:none!important}
+#app .nav button{border-radius:999px!important;background:rgba(14,55,32,.78)!important}
+#app .nav button.on{background:linear-gradient(180deg,#f5f6f1,#c5cfca)!important;color:#14251a!important}
+
+@media(max-width:700px){
+ .am-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6px}
+ #overlay .leccion-guiada,#overlay .am-modal{padding:18px 16px 32px!important}
+ #overlay .lg-texto{font-size:15px;line-height:1.7}
+ #app .ar-wrap>.tabs{flex-wrap:wrap!important;justify-content:center!important;gap:5px!important}
+ #app .ar-wrap>.tabs button{flex:0 0 auto!important;padding:7px 10px!important;font-size:11px!important}
+}
+@media(min-width:701px)and (max-width:900px){.am-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){
+ #overlay .am-art,#overlay .am-spark,#overlay .leccion-guiada{animation:none!important}
+}
+
+#overlay .acad-modal .arena-btn-battle{
+ width:auto!important;min-width:150px;max-width:100%!important;min-height:44px!important;
+ height:auto!important;padding:12px 24px!important;line-height:1.4!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ white-space:normal!important;flex:0 0 auto;margin-top:4px;margin-bottom:4px;
+}
+#overlay .acad-modal .arena-btn-battle-main{font-family:'Space Grotesk',sans-serif!important;letter-spacing:.01em!important;font-size:14px!important}
+#overlay .am-modal,#overlay .am-reveal{text-align:center!important}
+#overlay .am-reveal .lg-nav{justify-content:center}
+#overlay .am-reveal .arena-btn-battle{margin:0 auto}
+#overlay .am-art{display:block!important;margin:0 auto;flex:none}
+#overlay .am-art img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
+#overlay .lg-etapa{margin-top:28px!important}
+#overlay .ar-prog-bar{margin-bottom:20px}
+#overlay .am-reveal{max-width:650px;margin:0 auto}
+#overlay.on{align-items:start!important}
+#overlay .acad-modal{margin-top:2vh!important}
+
+#overlay .acad-modal.leccion-guiada h2,#overlay .acad-modal.am-modal h2{
+ background:linear-gradient(180deg,#ffffff 0%,#f1f3ef 35%,#c5ceca 52%,#ffffff 75%,#d0d7d3 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;
+ filter:drop-shadow(0 1px 2px rgba(0,12,5,.8));
+}
+#overlay .am-power{display:none!important}

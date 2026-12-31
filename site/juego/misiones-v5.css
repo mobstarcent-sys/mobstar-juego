@@ -1,65 +1,65 @@
 
 /* Misiones diarias v5 */
-.kicker-m{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#D8B4FE;font-weight:700}
-.v5-resumen{display:flex;align-items:center;gap:16px;padding:16px;margin:0 0 16px;border-radius:22px;background:linear-gradient(135deg,#180D3B,#35146F 65%,#50157E);border:1.5px solid rgba(216,180,254,.62);box-shadow:0 0 24px rgba(168,85,247,.32),inset 0 0 16px rgba(168,85,247,.14);color:#F6F2FF}
+.kicker-m{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#D7D9DC;font-weight:700}
+.v5-resumen{display:flex;align-items:center;gap:16px;padding:16px;margin:0 0 16px;border-radius:22px;background:linear-gradient(135deg,#232524,#424243 65%,#4A4A4B);border:1.5px solid rgba(215, 217, 220, .62);box-shadow:0 0 24px rgba(164, 166, 168, .32),inset 0 0 16px rgba(164, 166, 168, .14);color:#F6F8FC}
 .v5-resumen h2{font-size:16px;margin:4px 0;color:#fff}
-.v5-resumen p{font-size:12.5px;line-height:1.4;margin:0 0 7px;color:#E5DCFB}
+.v5-resumen p{font-size:12.5px;line-height:1.4;margin:0 0 7px;color:#E9ECEF}
 .v5-anillo{position:relative;width:86px;height:86px;flex:none;display:grid;place-items:center}
-.v5-anillo svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 5px rgba(232,121,249,.7))}
+.v5-anillo svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 5px rgba(183, 185, 188, .7))}
 .v5-anillo-fondo{fill:none;stroke:rgba(255,255,255,.13);stroke-width:6}
 .v5-anillo-valor{fill:none;stroke:url(#v5grad);stroke-width:6;stroke-linecap:round;transition:stroke-dasharray .4s ease}
 .v5-anillo b{font-family:'Orbitron',sans-serif;font-size:16px;color:#fff}
 .v5-racha{display:inline-block;font-size:11px;font-weight:700;color:#FDE047;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);border-radius:999px;padding:3px 9px}
 .v5-grupo{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 9px}
-.v5-grupo h2{font-size:12px;color:#F0ABFC}
-.v5-grupo span{font-size:12px;font-weight:700;color:#D8CEFA}
+.v5-grupo h2{font-size:12px;color:#D1D3D7}
+.v5-grupo span{font-size:12px;font-weight:700;color:#E2E4E7}
 .mision.v5-mision{grid-template-columns:62px minmax(0,1fr);padding:10px;animation:none}
 .mision.v5-mision img{width:62px;height:72px}
-.mision.v5-mision.rotativa{border-color:rgba(232,121,249,.55)!important;box-shadow:0 0 16px rgba(217,70,239,.16)!important}
-.mision.v5-mision.hecha{background:linear-gradient(150deg,rgba(28,17,60,.72),rgba(12,8,26,.9))!important;border-color:rgba(168,85,247,.25)!important;box-shadow:none!important}
+.mision.v5-mision.rotativa{border-color:rgba(183, 185, 188, .55)!important;box-shadow:0 0 16px rgba(153, 155, 157, .16)!important}
+.mision.v5-mision.hecha{background:linear-gradient(150deg,rgba(38, 39, 38, .72),rgba(17, 17, 17, .9))!important;border-color:rgba(164, 166, 168, .25)!important;box-shadow:none!important}
 .mision.v5-mision.hecha img{opacity:.55;filter:saturate(.6)}
-.v5-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#C1B5E6;font-weight:700}
-.v5-nueva{text-transform:none;letter-spacing:0;font-size:10.5px;font-weight:800;color:#F5D0FE;background:rgba(217,70,239,.2);border:1px solid rgba(232,121,249,.75);border-radius:999px;padding:1px 7px;box-shadow:0 0 9px rgba(232,121,249,.4);white-space:nowrap}
+.v5-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#CBCED1;font-weight:700}
+.v5-nueva{text-transform:none;letter-spacing:0;font-size:10.5px;font-weight:800;color:#E5E7EA;background:rgba(153, 155, 157, .2);border:1px solid rgba(183, 185, 188, .75);border-radius:999px;padding:1px 7px;box-shadow:0 0 9px rgba(183, 185, 188, .4);white-space:nowrap}
 .v5-copia{margin-top:7px;font-size:12px}
-.v5-copia summary{cursor:pointer;color:#D8B4FE;font-weight:600}
+.v5-copia summary{cursor:pointer;color:#D7D9DC;font-weight:600}
 .v5-acciones{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .v5-acciones .check{padding:7px 11px;font-size:12px}
-.v5-acciones .check.v5-primario{background:linear-gradient(135deg,#7C3AED,#A21CAF)!important;color:#fff!important;box-shadow:0 0 12px rgba(192,38,211,.4)}
+.v5-acciones .check.v5-primario{background:linear-gradient(135deg,#929496,#666768)!important;color:#fff!important;box-shadow:0 0 12px rgba(123, 124, 126, .4)}
 .v5-acciones .check.on{background:rgba(16,185,129,.18)!important;color:#A7F3D0!important;border-color:rgba(52,211,153,.5)!important;opacity:1}
 .v5-quiz-modelo{display:flex;align-items:center;gap:12px;margin-top:12px}
-.v5-quiz-modelo img{width:54px;height:66px;object-fit:contain;background:#120B26;border-radius:10px}
-.v5-tiempo{color:#F0ABFC;font-variant-numeric:tabular-nums}
+.v5-quiz-modelo img{width:54px;height:66px;object-fit:contain;background:#181918;border-radius:10px}
+.v5-tiempo{color:#D1D3D7;font-variant-numeric:tabular-nums}
 .ficha-v5{display:grid;gap:8px}
-.ficha-v5 div{display:flex;gap:10px;padding:9px;border:1px solid rgba(168,85,247,.3);border-radius:12px;font-size:13px}
-.ficha-v5 b{min-width:100px;color:#E9D5FF}
-.v5-cfg{margin:12px 0;padding:10px;border:1px solid rgba(168,85,247,.3);border-radius:14px}
+.ficha-v5 div{display:flex;gap:10px;padding:9px;border:1px solid rgba(164, 166, 168, .3);border-radius:12px;font-size:13px}
+.ficha-v5 b{min-width:100px;color:#E8EAEE}
+.v5-cfg{margin:12px 0;padding:10px;border:1px solid rgba(164, 166, 168, .3);border-radius:14px}
 .v5-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
-.v5-num{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#D8CEFA;margin:0}
+.v5-num{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#E2E4E7;margin:0}
 .v5-num input,.hoja input,.hoja select,.hoja textarea{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:11px}
 .hoja label{display:block;margin:10px 0 4px}
 .hoja .v5-check{display:flex;align-items:center;gap:8px}
-.hoja .v5-check input{width:18px;height:18px;accent-color:#A855F7}
+.hoja .v5-check input{width:18px;height:18px;accent-color:#A4A6A8}
 .v5-cat-item.inactiva{opacity:.65}
 .opciones button.ok{border-color:#34D399!important;background:rgba(16,185,129,.22)!important}
 .opciones button.mal{border-color:#FB7185!important;background:rgba(244,63,94,.22)!important}
 @media(prefers-reduced-motion:reduce){.v5-anillo-valor{transition:none}}
 
 /* Campaña de objetivos */
-.obj-cabecera{margin-bottom:14px;border:1px solid rgba(216,180,254,.45)}
+.obj-cabecera{margin-bottom:14px;border:1px solid rgba(215, 217, 220, .45)}
 .obj-cabecera h2{font-size:14px;margin:5px 0 9px;color:#fff}
-.obj-cabecera p{font-size:13px;line-height:1.45;color:#E5DCFB;margin:8px 0}
+.obj-cabecera p{font-size:13px;line-height:1.45;color:#E9ECEF;margin:8px 0}
 .obj-lista{list-style:none;padding:0;margin:8px 0}
-.obj-lista li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(216,180,254,.18);font-size:12.5px;color:#F6F2FF}
-.obj-lista li span{text-align:right;color:#E5DCFB}
-.obj-aviso{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:10px;padding:11px;border-radius:14px;background:rgba(168,85,247,.14);font-size:12.5px;line-height:1.4;color:#F6F2FF}
+.obj-lista li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(215, 217, 220, .18);font-size:12.5px;color:#F6F8FC}
+.obj-lista li span{text-align:right;color:#E9ECEF}
+.obj-aviso{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:10px;padding:11px;border-radius:14px;background:rgba(164, 166, 168, .14);font-size:12.5px;line-height:1.4;color:#F6F8FC}
 .obj-horario{display:inline-block;margin:1px 0 6px;font-size:11px;font-weight:700;color:#FDE047}
 .obj-items{display:grid;gap:10px;margin-top:8px}
-.obj-item{display:flex;flex-direction:column;gap:4px;padding:9px;border:1px solid rgba(216,180,254,.25);border-radius:12px;min-width:0}
-.v5-mision img.obj-img{width:100%;height:auto;max-height:320px;object-fit:contain;background:#120B26}
-.v5-acciones a.check{text-decoration:none;color:#F6F2FF;display:inline-flex;align-items:center}
+.obj-item{display:flex;flex-direction:column;gap:4px;padding:9px;border:1px solid rgba(215, 217, 220, .25);border-radius:12px;min-width:0}
+.v5-mision img.obj-img{width:100%;height:auto;max-height:320px;object-fit:contain;background:#181918}
+.v5-acciones a.check{text-decoration:none;color:#F6F8FC;display:inline-flex;align-items:center}
 .obj-aviso a{text-decoration:none}
 
 .obj-cabecera{padding:12px}
 .obj-cabecera .obj-aviso:first-child{margin-top:0}
-.obj-metas summary{cursor:pointer;font-size:13px;font-weight:700;color:#F0ABFC;margin-top:10px;line-height:1.4}
+.obj-metas summary{cursor:pointer;font-size:13px;font-weight:700;color:#D1D3D7;margin-top:10px;line-height:1.4}
 .obj-metas:first-child summary{margin-top:0}

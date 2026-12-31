@@ -9,7 +9,7 @@ function personaActiva() {
 function cerrarModalOverlay() {
   const ov = document.getElementById('overlay');
   if (ov) { ov.classList.remove('on', 'open'); ov.hidden = true; ov.innerHTML = ''; }
-  if (JM.cerrarOverlay) try { cerrarModalOverlay(); } catch (_) {}
+  
 }
 function abrirModalOverlay(html) {
   const ov = document.getElementById('overlay');
@@ -30,8 +30,8 @@ const ARENAS_ESTOICAS = [
     filosofo: 'Marco Aurelio',
     cita: '«Tienes poder sobre tu mente, no sobre los sucesos externos. Date cuenta de esto y encontrarás la fuerza.»',
     aplicacion: 'No controlas quién pregunta hoy, pero sí controlas tu rutina, el orden del local y el registro diario en el panel.',
-    color: '#a855f7',
-    glow: 'rgba(168,85,247,.38)',
+    color: '#A4A6A8',
+    glow: 'rgba(164, 166, 168, .38)',
     lecciones: [
       {
         titulo: 'Rutina diaria disciplinada: abrir, ejecutar, cerrar',
@@ -62,36 +62,56 @@ const ARENAS_ESTOICAS = [
       ]
     },
     examen: [
-      {
-        q: '¿Qué describe mejor la disciplina aplicada a la rutina diaria de Mobstar?',
-        opts: ['Trabajar mucho solo cuando hay ánimo o ventas', 'Cumplir la rutina de abrir, ejecutar y cerrar aunque el día esté lento', 'Esperar a que lleguen clientes para empezar'],
-        ok: 1,
-        exp: 'La disciplina estoica es sostener las acciones correctas todos los días, no solo cuando hay motivación.'
-      },
-      {
-        q: '¿Cuáles son las 5 funciones del proceso administrativo propuestas por Henri Fayol?',
-        opts: ['Publicar, contestar, cobrar, enviar y repetir', 'Planear, organizar, dirigir, coordinar y controlar', 'Comprar barato, vender caro, ahorrar, invertir y crecer'],
-        ok: 1,
-        exp: 'Fayol estableció Planear, Organizar, Dirigir, Coordinar y Controlar como la base de una administración ordenada.'
-      },
-      {
-        q: '¿Qué diferencia principal hay entre un negocio y una empresa?',
-        opts: ['El tamaño del local físico', 'El negocio depende del dueño todo el día; la empresa funciona con sistemas y equipo', 'La empresa solo vende por internet'],
-        ok: 1,
-        exp: 'Pasar de negocio a empresa implica documentar procesos, medir finanzas y formar gente (como Mario y nuevos asesores).'
-      },
-      {
-        q: '¿Por qué conviene documentar un proceso (por ejemplo, la entrega de un equipo)?',
-        opts: ['Para que cualquiera del equipo lo haga igual y con la misma calidad', 'Para tener más papeles guardados', 'Porque así se puede cobrar más sin explicación'],
-        ok: 0,
-        exp: 'Un proceso documentado permite delegar y crecer sin que todo dependa del dueño.'
-      },
-      {
-        q: 'Si hoy aplicas la disciplina estoica de Marco Aurelio en Mobstar, ¿en qué enfocas tu energía?',
-        opts: ['En preocuparte porque hoy llovió o hubo pocos mensajes', 'En lo que sí controlas: tu rutina, publicar y dar seguimiento', 'En bajar todos los precios por desesperación'],
-        ok: 1,
-        exp: 'La dicotomía del control estoica te mantiene enfocado en acciones diarias medibles, no en factores externos.'
-      }
+          {
+                "q": "Al abrir, dos clientes preguntan por el mismo modelo y entra una tercera consulta. ¿Cómo atiendes sin dejar a nadie esperando?",
+                "opts": [
+                      "Contestas solo al que parece tener más dinero",
+                      "Envías a cada uno un saludo breve, revisas disponibilidad y los atiendes en orden",
+                      "Cierras el chat hasta terminar las publicaciones"
+                ],
+                "ok": 1,
+                "exp": "Un saludo rápido hace que el cliente se sienta atendido. Después revisas existencia y respondes con orden."
+          },
+          {
+                "q": "Un cliente llega por un iPhone y otro asesor no recuerda si ya se preparó la entrega. ¿Qué ayuda a entregarlo sin errores?",
+                "opts": [
+                      "Usar la misma lista de entrega: revisar equipo, confirmar pago y entregar garantía",
+                      "Entregarlo rápido para no hacer fila",
+                      "Preguntarle al cliente qué quisiera que revisáramos"
+                ],
+                "ok": 0,
+                "exp": "Un proceso compartido mantiene la misma calidad de atención, sin importar quién entregue."
+          },
+          {
+                "q": "Es un mediodía lento y tienes clientes que preguntaron ayer sin comprar. ¿Qué haces?",
+                "opts": [
+                      "Esperas a mañana por si ellos vuelven",
+                      "Publicas cualquier cosa y das por terminado el día",
+                      "Les das seguimiento personal y confirmas si siguen interesados en un equipo disponible"
+                ],
+                "ok": 2,
+                "exp": "El tiempo tranquilo sirve para retomar conversaciones útiles y acercar ventas reales."
+          },
+          {
+                "q": "Vendiste un teléfono y tienes tres clientes esperando información. ¿Qué haces antes de cerrar el día?",
+                "opts": [
+                      "Registras la venta y dejas anotado el pendiente de cada cliente",
+                      "Guardas los datos en tu memoria para el día siguiente",
+                      "Registras solo las ventas de accesorios"
+                ],
+                "ok": 0,
+                "exp": "Registrar ventas y pendientes evita confusiones y permite continuar la atención al día siguiente."
+          },
+          {
+                "q": "Un cliente recibe un equipo con un detalle que no se le mencionó. ¿Cuál es la mejor prevención para futuras entregas?",
+                "opts": [
+                      "Mostrar solo fotos con el mejor ángulo",
+                      "Revisar y explicar siempre el estado, la batería y la garantía antes de cobrar",
+                      "Dejar de vender equipos seminuevos"
+                ],
+                "ok": 1,
+                "exp": "La revisión clara crea confianza y reduce reclamos después de la compra."
+          }
     ]
   },
   {
@@ -135,36 +155,56 @@ const ARENAS_ESTOICAS = [
       ]
     },
     examen: [
-      {
-        q: 'Según el método Profit First de Mike Michalowicz, ¿cuál es el orden correcto al recibir dinero de una venta?',
-        opts: ['Gastar primero y guardar lo que sobre al final del mes', 'Apartar primero ganancia, deuda y pagos fijos; operar con el resto', 'Reinvertir el 100% sin separar renta ni sueldos'],
-        ok: 1,
-        exp: 'Profit First invierte la fórmula tradicional: separas ganancia y compromisos prioritarios (como tu deuda de $7,500/sem y renta) antes de gastar.'
-      },
-      {
-        q: '¿Cuál es una buena regla de templanza ante un gasto no planeado cuando acaba de entrar una venta?',
-        opts: ['Comprarlo de inmediato porque hay dinero', 'Esperar 24 horas y revisar si ese gasto acerca tus metas o solo es un impulso', 'Pedir prestado para pagarlo'],
-        ok: 1,
-        exp: 'La pausa evita que el impulso se coma el dinero apartado para deuda, renta y sueldos.'
-      },
-      {
-        q: '¿Por qué conviene separar las finanzas personales de las del negocio?',
-        opts: ['Para saber cuánto gana realmente el negocio y no descapitalizarlo', 'Porque es obligatorio tener muchas cuentas', 'Para no registrar las ventas'],
-        ok: 0,
-        exp: 'Si mezclas el dinero, no sabes si el negocio gana y puedes quedarte sin efectivo para inventario o pagos.'
-      },
-      {
-        q: '¿Qué muestra el flujo de caja?',
-        opts: ['Solo las ventas del año', 'El dinero que entra y sale en un periodo y el saldo disponible', 'El número de seguidores'],
-        ok: 1,
-        exp: 'El flujo de caja te dice si tendrás efectivo para cubrir deuda, renta y sueldos a tiempo.'
-      },
-      {
-        q: 'En finanzas básicas de Mobstar, ¿cómo calculas tu ganancia real en un equipo?',
-        opts: ['Es todo el dinero que entra a la caja', 'Precio de venta menos costo del equipo (y descontando gastos del mes)', 'Solo el anticipo de apartado'],
-        ok: 1,
-        exp: 'El ingreso bruto no es ganancia: siempre resta el costo del proveedor/consigna y considera tus gastos fijos.'
-      }
+          {
+                "q": "Un cliente dice que su presupuesto es menor al precio del equipo que vio. ¿Qué le ofreces?",
+                "opts": [
+                      "El mismo equipo con cualquier descuento que pida",
+                      "Un modelo más caro para intentar convencerlo",
+                      "Otro equipo disponible que cubra sus necesidades dentro de su presupuesto"
+                ],
+                "ok": 2,
+                "exp": "Recomendar una opción adecuada respeta su presupuesto y mantiene el precio establecido."
+          },
+          {
+                "q": "Recibes el pago de una venta y quieres comprar una decoración nueva para la tienda. ¿Qué va primero?",
+                "opts": [
+                      "Separar el dinero de costos, pagos y compromisos, y luego decidir si sobra para la compra",
+                      "Comprar la decoración porque hubo ventas",
+                      "Usar el anticipo de otro cliente"
+                ],
+                "ok": 0,
+                "exp": "Apartar antes de gastar protege la operación y evita usar dinero comprometido."
+          },
+          {
+                "q": "Un cliente manda un comprobante de transferencia y quiere llevarse el teléfono de inmediato. ¿Qué haces?",
+                "opts": [
+                      "Lo entregas porque el comprobante se ve correcto",
+                      "Confirmas que el pago llegó a la cuenta y entonces entregas",
+                      "Pides que pague otra vez por seguridad"
+                ],
+                "ok": 1,
+                "exp": "Verificar el ingreso antes de entregar protege al negocio y permite dar certeza al cliente."
+          },
+          {
+                "q": "Vendiste un equipo en $10,000 y te costó $8,800. ¿Cuál es la diferencia antes de otros gastos?",
+                "opts": [
+                      "$10,000",
+                      "$8,800",
+                      "$1,200"
+                ],
+                "ok": 2,
+                "exp": "La diferencia entre el precio de venta y el costo es $1,200; todavía falta considerar otros gastos."
+          },
+          {
+                "q": "Quieres apartar un equipo a un cliente que dice que pagará mañana. ¿Qué le explicas?",
+                "opts": [
+                      "Las condiciones del apartado, el monto y la fecha para completar el pago",
+                      "Que solo aparte diciendo su nombre, sin registrar nada",
+                      "Que recibirá un descuento diferente cuando vuelva"
+                ],
+                "ok": 0,
+                "exp": "Dejar claras las condiciones desde el inicio evita malentendidos y protege a ambas partes."
+          }
     ]
   },
   {
@@ -175,8 +215,8 @@ const ARENAS_ESTOICAS = [
     filosofo: 'Séneca',
     cita: '«No es que tengamos poco tiempo, sino que perdemos mucho. La vida es suficientemente larga si se invierte bien.»',
     aplicacion: 'Protege tus horas de mayor energía (mediodía) para grabar contenido, cerrar clientes calientes y mover el 20% de equipos que más utilidad dejan.',
-    color: '#22d3ee',
-    glow: 'rgba(34,211,238,.36)',
+    color: '#87888A',
+    glow: 'rgba(135, 136, 138, .36)',
     lecciones: [
       {
         titulo: 'Matriz de Eisenhower (Urgente vs. Importante)',
@@ -207,36 +247,56 @@ const ARENAS_ESTOICAS = [
       ]
     },
     examen: [
-      {
-        q: 'En la Matriz de Eisenhower, ¿en qué cuadrante está grabar Reels semanales y entrenar a Mario?',
-        opts: ['Cuadrante 1: Urgente e importante', 'Cuadrante 2: Importante pero no urgente (se agenda)', 'Cuadrante 4: Ni urgente ni importante'],
-        ok: 1,
-        exp: 'El Cuadrante 2 es donde crece el negocio: si no lo agendas, las urgencias del día siempre se lo comen.'
-      },
-      {
-        q: '¿Cómo se aplica el Principio de Pareto (80/20) al inventario real de Mobstar?',
-        opts: ['Publicando todos los productos exactamente igual sin medir nada', 'Enfocando tu mejor energía en el 20% de modelos y canales que producen el 80% de la utilidad', 'Eliminando el 80% del inventario sin revisar demanda'],
-        ok: 1,
-        exp: 'Pareto te ayuda a concentrar pauta orgánica, guiones y combos en los equipos y canales de mayor retorno.'
-      },
-      {
-        q: '¿Cuál es la diferencia clave entre planeación y planificación?',
-        opts: ['Son exactamente lo mismo', 'Planeación define la dirección estratégica; planificación la convierte en calendario y pasos operativos', 'Planificación es solo para bancos'],
-        ok: 1,
-        exp: 'Primero planeas la meta (ej. segunda sucursal y red de asesores) y luego planificas qué pasa lunes, miércoles y viernes.'
-      },
-      {
-        q: '¿Cuál de estas metas cumple el criterio SMART?',
-        opts: ['Vender más teléfonos pronto', 'Cerrar 4 ventas con combo de accesorio antes del domingo a las 6:00 PM', 'Hacer muchos videos cuando tenga ganas'],
-        ok: 1,
-        exp: 'Una meta SMART es Específica, Medible, Alcanzable, Relevante y tiene fecha límite clara.'
-      },
-      {
-        q: 'En el marco OKR, ¿qué papel cumplen los KR (Key Results / Resultados Clave)?',
-        opts: ['Son frases motivacionales sin números', 'Son métricas concretas que demuestran si lograste el Objetivo', 'Son los gastos fijos del local'],
-        ok: 1,
-        exp: 'Los KR convierten un objetivo inspirador en números verificables cada semana.'
-      }
+          {
+                "q": "Tienes un cliente listo para comprar y otro que solo preguntó el precio. ¿A quién atiendes con prioridad?",
+                "opts": [
+                      "Al que escribió primero, siempre, sin revisar qué necesita",
+                      "Al cliente listo para comprar, avisando al otro que enseguida lo atiendes",
+                      "A ninguno hasta terminar de grabar el video"
+                ],
+                "ok": 1,
+                "exp": "Priorizar una compra lista no significa ignorar a los demás: avisar les da tranquilidad."
+          },
+          {
+                "q": "Un cliente dice: «Déjame pensarlo». ¿Cómo le das seguimiento?",
+                "opts": [
+                      "Le escribes cada hora hasta que conteste",
+                      "No vuelves a escribirle nunca",
+                      "Le preguntas qué le ayudaría a decidir y acuerdas cuándo retomar la conversación"
+                ],
+                "ok": 2,
+                "exp": "Un seguimiento acordado es útil y respetuoso; además revela si quedó alguna duda."
+          },
+          {
+                "q": "Solo tienes 20 minutos al mediodía. ¿Qué tarea acerca más una venta?",
+                "opts": [
+                      "Responder a clientes interesados y proponerles una hora para revisar el equipo",
+                      "Cambiar el diseño de todas las publicaciones anteriores",
+                      "Ordenar mensajes de hace varios meses"
+                ],
+                "ok": 0,
+                "exp": "Dedicar los bloques cortos a clientes interesados ayuda a convertir conversaciones en ventas."
+          },
+          {
+                "q": "¿Cuál de estas metas diarias puedes revisar fácilmente al cerrar?",
+                "opts": [
+                      "Ser más amable con todos",
+                      "Atender y dar seguimiento a 8 clientes interesados antes de las 6 PM",
+                      "Mejorar mucho las ventas algún día"
+                ],
+                "ok": 1,
+                "exp": "Una meta con cantidad y hora permite saber si se cumplió y ajustar el siguiente día."
+          },
+          {
+                "q": "Publicaste muchos anuncios y notas que pocos generan mensajes. Las recomendaciones de clientes sí traen ventas. ¿Qué haces?",
+                "opts": [
+                      "Sigues publicando igual para no perder la costumbre",
+                      "Dejas de hacer cualquier tipo de publicidad",
+                      "Das más tiempo a pedir recomendaciones y revisas qué anuncios sí funcionan"
+                ],
+                "ok": 2,
+                "exp": "Concentrarte en lo que da resultados, sin dejar de medir, mejora el uso de tu tiempo."
+          }
     ]
   },
   {
@@ -247,8 +307,8 @@ const ARENAS_ESTOICAS = [
     filosofo: 'Epicteto',
     cita: '«No expliques tu filosofía; encárnala. La constancia diaria pesa más que un impulso de un solo día.»',
     aplicacion: 'Construye sistemas pequeños que puedas sostener incluso en días lentos: tu constancia es la ventaja que la competencia no aguanta.',
-    color: '#c084fc',
-    glow: 'rgba(192,132,252,.38)',
+    color: '#BEC0C3',
+    glow: 'rgba(190, 192, 195, .38)',
     lecciones: [
       {
         titulo: 'Los 7 Hábitos (Stephen Covey): Proactividad y Sinergia',
@@ -278,36 +338,56 @@ const ARENAS_ESTOICAS = [
       ]
     },
     examen: [
-      {
-        q: 'Según Stephen Covey (Los 7 Hábitos), ¿qué significa actuar desde el "círculo de influencia"?',
-        opts: ['Quejarse de la economía y esperar mejores días', 'Enfocarse en las acciones concretas que sí puedes cambiar hoy', 'Copiar exactamente lo que hace cualquier competidor'],
-        ok: 1,
-        exp: 'La proactividad te mueve del círculo de preocupación al círculo de influencia: tus hábitos, contenido y seguimiento.'
-      },
-      {
-        q: '¿Qué es la sinergia según Covey aplicada a Mobstar?',
-        opts: ['Trabajar solo para no compartir comisiones', 'Combinar tu visión con la atención de Mario y los asesores para multiplicar ventas', 'Hacer la misma tarea dos veces'],
-        ok: 1,
-        exp: 'Sinergia es 1 + 1 = 3: cada quien aporta su fortaleza en un acuerdo Ganar-Ganar.'
-      },
-      {
-        q: 'En Hábitos Atómicos (James Clear), ¿cuál es la regla clave para no abandonar cuando fallas un día?',
-        opts: ['Esperar al próximo lunes para volver a empezar', 'Nunca fallar dos veces seguidas y hacer el hábito tan sencillo que puedas retomarlo hoy', 'Castigarte sin descansar toda la semana'],
-        ok: 1,
-        exp: 'Un tropiezo no arruina tu progreso; romper la racha dos veces empieza un nuevo hábito negativo.'
-      },
-      {
-        q: '¿Qué significa Kaizen en la operación de Mobstar?',
-        opts: ['Cambiar todo el negocio de golpe cada mes', 'Mejora continua diaria con pequeños ajustes medibles', 'Comprar inventario sin revisar demanda'],
-        ok: 1,
-        exp: 'Kaizen mejora 1% cada día: mejor foto, mejor guion, mejor seguimiento y entregas más limpias.'
-      },
-      {
-        q: 'En un Análisis FODA, las políticas de bloqueo de Meta en anuncios son:',
-        opts: ['Una Fortaleza interna', 'Una Amenaza externa que se previene cumpliendo reglas', 'Una Oportunidad de descuento'],
-        ok: 1,
-        exp: 'Es un factor externo (Amenaza) que mitigas usando nombres genéricos para accesorios no originales.'
-      }
+          {
+                "q": "Un cliente entra molesto porque su mensaje tardó en responderse. ¿Qué haces primero?",
+                "opts": [
+                      "Explicas que tenías muchas cosas que hacer",
+                      "Lo escuchas, reconoces la espera y resuelves lo que necesita",
+                      "Le dices que si quiere comprar debe tener paciencia"
+                ],
+                "ok": 1,
+                "exp": "Escuchar y hacerse responsable calma la situación y permite volver a la necesidad del cliente."
+          },
+          {
+                "q": "Un cliente quiere cambiar su teléfono porque la batería ya no le dura. ¿Qué le recomiendas?",
+                "opts": [
+                      "El equipo más caro, aunque no lo necesite",
+                      "Cualquier equipo que lleve más tiempo en inventario",
+                      "Un equipo disponible destacando su batería y cómo le ayudará en su día a día"
+                ],
+                "ok": 2,
+                "exp": "La mejor recomendación conecta las características del equipo con el problema real del cliente."
+          },
+          {
+                "q": "No conoces una característica del modelo por el que preguntan. ¿Cómo respondes?",
+                "opts": [
+                      "Dices que lo verificas y le das la información correcta en unos minutos",
+                      "Respondes algo aproximado para no perder tiempo",
+                      "Cambias de tema hacia otro producto"
+                ],
+                "ok": 0,
+                "exp": "Es mejor verificar que inventar. Una respuesta correcta genera confianza."
+          },
+          {
+                "q": "Después de varias ventas, notas que los clientes preguntan siempre lo mismo sobre la garantía. ¿Qué haces?",
+                "opts": [
+                      "Esperas a que otro asesor resuelva el problema",
+                      "Creas una respuesta clara y la incluyes desde la primera explicación",
+                      "Dejas de hablar de la garantía"
+                ],
+                "ok": 1,
+                "exp": "Una mejora pequeña y constante facilita la atención y ayuda a decidir."
+          },
+          {
+                "q": "Un compañero atiende muy bien a clientes que dudan. ¿Cómo aprovechas eso?",
+                "opts": [
+                      "Guardas distancia para competir con él",
+                      "Copias sus mensajes sin entender cuándo usarlos",
+                      "Le pides que te muestre cómo escucha y recomienda, y practican juntos"
+                ],
+                "ok": 2,
+                "exp": "Aprender entre compañeros mejora la atención de todo el equipo."
+          }
     ]
   },
   {
@@ -349,36 +429,56 @@ const ARENAS_ESTOICAS = [
       ]
     },
     examen: [
-      {
-        q: 'En la Ecuación de Valor de Alex Hormozi, ¿qué aumenta el valor percibido sin bajar tu precio?',
-        opts: ['Aumentar la certeza (garantía/revisión) y bajar tiempo y esfuerzo (entrega hoy + paso de datos)', 'Quitar la garantía para cobrar menos', 'Contestar dos días después'],
-        ok: 0,
-        exp: 'Subir probabilidad de éxito y reducir fricción/tiempo hace que el precio parezca pequeño frente al valor.'
-      },
-      {
-        q: 'Según Robert Cialdini, mostrar videos reales de entregas y reseñas de clientes en Guadalajara activa:',
-        opts: ['Prueba social', 'Reciprocidad negativa', 'Burocracia'],
-        ok: 0,
-        exp: 'La prueba social reduce el miedo a comprar seminuevos porque el prospecto ve a otros clientes felices.'
-      },
-      {
-        q: 'Cuando un cliente pide descuento, ¿qué técnica de Chris Voss protege tu margen sin pelear?',
-        opts: ['Bajar $500 de inmediato para no perderlo', 'Etiquetar su preocupación y hacer una pregunta calibrada ("¿Cómo hacemos para...?")', 'Dejarlo en visto'],
-        ok: 1,
-        exp: 'El etiquetado genera empatía y la pregunta calibrada devuelve el problema al cliente manteniendo firme el precio público.'
-      },
-      {
-        q: '¿Cuál es un ejemplo ético de "escasez" (Cialdini) en Mobstar?',
-        opts: ['Inventar que mañana cierra la tienda', 'Informar con verdad que solo hay 1 pieza física de ese color/capacidad en stock hoy', 'Presionar con mentiras al cliente'],
-        ok: 1,
-        exp: 'La escasez funciona y construye marca solo cuando es 100% real y verificable.'
-      },
-      {
-        q: 'En la regla de precios públicos de Mobstar, ¿qué debe hacer el asesor cuando le piden rebaja?',
-        opts: ['Vender debajo del precio público para cerrar rápido', 'Defender el valor (garantía, revisión, combo) o proponer otro modelo/apartado sin bajar el precio público', 'Cambiar el precio según la cara del cliente'],
-        ok: 1,
-        exp: 'El precio público fijo protege la confianza de la marca y la ganancia del equipo.'
-      }
+          {
+                "q": "Un cliente escribe: «¿Cuánto?» y no dice nada más. ¿Qué respuesta abre mejor la conversación?",
+                "opts": [
+                      "Das el precio claro y preguntas para qué usa el teléfono o qué modelo busca",
+                      "Respondes únicamente con el número",
+                      "Le mandas todo el catálogo sin escribir nada"
+                ],
+                "ok": 0,
+                "exp": "Dar información clara y hacer una pregunta sencilla permite orientar la recomendación."
+          },
+          {
+                "q": "Un cliente revisa el mismo precio con otra tienda y pide descuento. ¿Qué haces?",
+                "opts": [
+                      "Bajas el precio de inmediato",
+                      "Explicas con calma el estado del equipo, la garantía y lo que incluye, manteniendo el precio",
+                      "Le dices que la otra tienda vende productos malos"
+                ],
+                "ok": 1,
+                "exp": "Mostrar el valor real ayuda al cliente a comparar sin discutir ni reducir el margen."
+          },
+          {
+                "q": "El modelo que busca un cliente se acaba de vender. ¿Qué le dices?",
+                "opts": [
+                      "Que todavía hay, para que venga a la tienda",
+                      "Que no hay nada disponible",
+                      "Que ese modelo ya se vendió y le propones dos alternativas disponibles parecidas"
+                ],
+                "ok": 2,
+                "exp": "Ser honesto y ofrecer alternativas mantiene la confianza y la oportunidad de venta."
+          },
+          {
+                "q": "Un cliente duda porque nunca ha comprado en Mobstar. ¿Qué genera más confianza?",
+                "opts": [
+                      "Mostrarle videos reales del equipo, explicarle la garantía y proponerle revisarlo",
+                      "Insistir en que compre antes de que se acabe",
+                      "Prometerle beneficios que no están confirmados"
+                ],
+                "ok": 0,
+                "exp": "Las pruebas reales y una garantía clara reducen la inseguridad del cliente."
+          },
+          {
+                "q": "El cliente ya eligió modelo y color y pregunta cómo puede recibirlo. ¿Qué haces?",
+                "opts": [
+                      "Empiezas a mostrarle otros cinco modelos",
+                      "Le propones una hora de entrega o de visita y confirmas la forma de pago",
+                      "Le dices que te vuelva a escribir cuando pueda"
+                ],
+                "ok": 1,
+                "exp": "Cuando el cliente muestra intención de compra, facilita el siguiente paso para cerrar."
+          }
     ]
   },
   {
@@ -389,8 +489,8 @@ const ARENAS_ESTOICAS = [
     filosofo: 'Séneca',
     cita: '«Quien no sabe a qué puerto navega, ningún viento le es favorable.»',
     aplicacion: 'Habla directamente a tu cliente ideal en Guadalajara con un mensaje tan claro que en 5 segundos entienda por qué comprar en Mobstar.',
-    color: '#ec4899',
-    glow: 'rgba(236,72,153,.36)',
+    color: '#989A9C',
+    glow: 'rgba(152, 154, 156, .36)',
     lecciones: [
       {
         titulo: 'StoryBrand (Donald Miller): El cliente es el héroe',
@@ -420,36 +520,56 @@ const ARENAS_ESTOICAS = [
       ]
     },
     examen: [
-      {
-        q: 'En el marco StoryBrand de Donald Miller, ¿quién es el héroe de la historia?',
-        opts: ['La marca o tienda', 'El cliente; la marca actúa como el guía con un plan claro', 'El proveedor'],
-        ok: 1,
-        exp: 'Cuando pones al cliente como héroe y a Mobstar como guía confiable, tu mensaje conecta mucho más rápido.'
-      },
-      {
-        q: 'Según la Regla AMAI 2026 (basada en ENIGH 2024), ¿cuántos niveles socioeconómicos existen en México y qué variables ganaron más peso?',
-        opts: ['3 niveles (alto, medio, bajo) basados solo en salario', '7 niveles (A/B, C+, C, C-, D+, D, E), con mayor peso en escolaridad del jefe de hogar y personas ocupadas', '5 niveles basados únicamente en el código postal'],
-        ok: 1,
-        exp: 'La Regla AMAI 2026 mantiene 7 niveles (A/B a E) con 6 indicadores del hogar, dando mayor peso a educación y personas ocupadas.'
-      },
-      {
-        q: '¿Qué enseña Seth Godin con "Smallest Viable Audience" (audiencia mínima viable)?',
-        opts: ['Hablarle genéricamente a todo México desde el día 1', 'Enfocarte primero en un grupo específico al que puedas servir de forma excelente y que te recomiende', 'Vender solo a familiares'],
-        ok: 1,
-        exp: 'Servir muy bien a un nicho claro en Guadalajara/Zapopan genera boca a boca mucho más rápido que un mensaje genérico.'
-      },
-      {
-        q: 'En la teoría Jobs to be Done (Clayton Christensen), ¿qué investigas con una encuesta a clientes?',
-        opts: ['Solo su color favorito', 'El problema o progreso real que quieren lograr al comprar el equipo', 'Cuántos años tiene su edificio'],
-        ok: 1,
-        exp: 'Entender el "trabajo" (cámara para negocio, seguridad contra fraudes, rapidez) mejora tus guiones y combos.'
-      },
-      {
-        q: 'Para un segmento AMAI C+ en Guadalajara interesado en un iPhone 17 Pro Max, ¿qué mensaje suele convertir mejor?',
-        opts: ['Solo poner el número del precio sin contexto', 'Destacar revisión física en tienda, garantía escrita, entrega inmediata y atención profesional', 'Esconder la dirección hasta que paguen'],
-        ok: 1,
-        exp: 'En tickets altos, la confianza, transparencia y ahorro de tiempo pesan más que pelear $200 de descuento.'
-      }
+          {
+                "q": "Quieres vender unos audífonos inalámbricos que no son originales. ¿Cómo los anuncias?",
+                "opts": [
+                      "Con el nombre de una marca famosa para que la gente los encuentre",
+                      "Como «Audífonos inalámbricos tipo Pro», explicando sus características reales",
+                      "Usando fotos oficiales de otra marca"
+                ],
+                "ok": 1,
+                "exp": "Los nombres genéricos y la información real evitan confundir al cliente y cumplen las reglas de publicación."
+          },
+          {
+                "q": "Una mamá busca teléfono para su hijo y un fotógrafo busca otro para trabajar. ¿Qué haces?",
+                "opts": [
+                      "Les recomiendas exactamente el mismo equipo con el mismo mensaje",
+                      "Les das solo la lista de precios",
+                      "Preguntas qué necesitan y resaltas lo más útil para cada uno"
+                ],
+                "ok": 2,
+                "exp": "Adaptar la explicación al uso del cliente hace que la recomendación sea más valiosa."
+          },
+          {
+                "q": "Quieres entender por qué algunos clientes visitan la tienda y se van sin comprar. ¿Qué pregunta sirve más?",
+                "opts": [
+                      "«¿Qué te impidió decidirte hoy o qué te hubiera ayudado?»",
+                      "«¿Te gustó todo lo que viste?»",
+                      "«¿Cuántos seguidores tienes?»"
+                ],
+                "ok": 0,
+                "exp": "Una pregunta abierta permite conocer la razón real y mejorar la atención."
+          },
+          {
+                "q": "¿Qué frase comunica mejor el beneficio de un teléfono a alguien que toma muchas fotos?",
+                "opts": [
+                      "«Tiene una pantalla y varias cámaras»",
+                      "«Puedes tomar fotos nítidas de tus viajes y guardar muchas gracias a su capacidad»",
+                      "«Este es el teléfono del momento, cómpralo»"
+                ],
+                "ok": 1,
+                "exp": "Explicar el beneficio en palabras cotidianas ayuda al cliente a imaginar cómo usará el producto."
+          },
+          {
+                "q": "Un cliente no domina términos técnicos. ¿Cómo le explicas la diferencia entre dos modelos?",
+                "opts": [
+                      "Usas más términos para demostrar conocimiento",
+                      "Le dices que compre el más nuevo",
+                      "Comparas dos o tres diferencias prácticas según lo que él necesita"
+                ],
+                "ok": 2,
+                "exp": "Una comparación breve y sencilla facilita una buena decisión."
+          }
     ]
   },
   {
@@ -490,36 +610,56 @@ const ARENAS_ESTOICAS = [
       ]
     },
     examen: [
-      {
-        q: 'En el algoritmo de Reels 2025–2026, ¿qué dos factores pesan más para llegar a personas que aún no te siguen?',
-        opts: ['Poner 30 hashtags y un saludo de 10 segundos', 'Retención en los primeros 1–3 segundos y envíos por DM (Sends per Reach)', 'Subir videos con marca de agua de otra app'],
-        ok: 1,
-        exp: 'Abrir sin rodeos en el segundo 0 y crear contenido digno de reenviarse por DM dispara el alcance orgánico.'
-      },
-      {
-        q: 'Para aparecer en respuestas de IA (ChatGPT, Gemini, Perplexity — GEO local en 2026), ¿qué combinación es más fuerte?',
-        opts: ['Solo subir memes sin texto', 'Sitio propio claro (mobstarcenter.com con dirección, horarios, precios y garantía) + Google Business Profile con reseñas reales', 'Ocultar tus precios y dirección en internet'],
-        ok: 1,
-        exp: 'Las IA priorizan fuentes claras en tu propio dominio respaldadas por reseñas y datos consistentes en Google.'
-      },
-      {
-        q: '¿Qué regla de Meta debes respetar siempre al publicar accesorios no originales en grupos de Facebook, Marketplace, IG o WhatsApp?',
-        opts: ['Usar el nombre oficial de Apple para salir más rápido', 'Nunca usar nombres, logos ni fotos oficiales de Apple en accesorios no originales (usar nombres genéricos)', 'No poner precio nunca'],
-        ok: 1,
-        exp: 'Usar nombres genéricos ("Audífonos inalámbricos tipo Pro", "Cargador magnético compatible") protege tu cuenta y WhatsApp de bloqueos.'
-      },
-      {
-        q: '¿Para qué sirve un Canal o Comunidad de WhatsApp en Mobstar?',
-        opts: ['Para mandar spam sin relación', 'Para avisar primero cuando llegan equipos y combos, generando compras repetidas sin pagar pauta', 'Para reemplazar el inventario del panel'],
-        ok: 1,
-        exp: 'Es tráfico propio y gratuito que convierte rápido porque ya confía en tu marca.'
-      },
-      {
-        q: '¿Qué es contenido UGC (User-Generated Content) aplicado a Mobstar?',
-        opts: ['Videos y testimonios reales con clientes/entregas (cuidando privacidad) que generan confianza orgánica', 'Imágenes genéricas de catálogo bajadas de internet', 'Textos legales de garantía'],
-        ok: 0,
-        exp: 'El UGC real se ve auténtico, detiene el scroll y demuestra que entregas en Guadalajara sin trucos.'
-      }
+          {
+                "q": "Grabarás un video corto de un equipo disponible. ¿Cómo empiezas?",
+                "opts": [
+                      "Con varios segundos mostrando el letrero de la tienda",
+                      "Mostrando desde el inicio el equipo y una situación que le importe al cliente",
+                      "Leyendo toda la ficha técnica"
+                ],
+                "ok": 1,
+                "exp": "Los primeros segundos deben captar la atención y mostrar algo útil."
+          },
+          {
+                "q": "Un cliente feliz acepta compartir su experiencia. ¿Qué haces antes de publicar?",
+                "opts": [
+                      "Le pides permiso y proteges sus datos personales",
+                      "Publicas la conversación completa con su número",
+                      "Cambias su comentario para que suene mejor"
+                ],
+                "ok": 0,
+                "exp": "El permiso y la privacidad respetan al cliente y mantienen la autenticidad."
+          },
+          {
+                "q": "Alguien pregunta en Marketplace por un artículo publicado. ¿Cómo continúas?",
+                "opts": [
+                      "Le respondes días después con un mensaje automático genérico",
+                      "Le mandas repetidamente otros productos",
+                      "Le contestas con disponibilidad y lo invitas a WhatsApp para darle atención personal"
+                ],
+                "ok": 2,
+                "exp": "Una respuesta rápida y un canal claro facilitan continuar la conversación."
+          },
+          {
+                "q": "¿Cuándo conviene pedir una reseña a un cliente?",
+                "opts": [
+                      "Después de entregar y comprobar que quedó satisfecho",
+                      "Antes de saber qué producto busca",
+                      "Solo si compras una valoración"
+                ],
+                "ok": 0,
+                "exp": "Pedirla después de una buena experiencia es natural y respetuoso."
+          },
+          {
+                "q": "Tienes un equipo nuevo en inventario. ¿Qué publicación ayuda más a venderlo hoy?",
+                "opts": [
+                      "Una foto borrosa sin información",
+                      "Fotos reales, estado, batería, precio público y cómo apartarlo o verlo",
+                      "Una frase misteriosa sin mostrar el producto"
+                ],
+                "ok": 1,
+                "exp": "La información concreta responde dudas y permite que el interesado avance."
+          }
     ]
   },
   {
@@ -530,8 +670,8 @@ const ARENAS_ESTOICAS = [
     filosofo: 'Epicteto',
     cita: '«Ninguna cosa grande nace de repente; dale tiempo, sistema y repetición.»',
     aplicacion: 'Construye una empresa que crezca con procesos claros: valida rápido, diferencia tu oferta y forma líderes como Mario para escalar.',
-    color: '#818cf8',
-    glow: 'rgba(129,140,248,.4)',
+    color: '#BBBCBF',
+    glow: 'rgba(187, 188, 191, .4)',
     lecciones: [
       {
         titulo: '4P/7P, Business Model Canvas y Matriz BCG aplicada a tus 4 líneas',
@@ -562,36 +702,56 @@ const ARENAS_ESTOICAS = [
       ]
     },
     examen: [
-      {
-        q: 'En la Matriz BCG (Boston Consulting Group) aplicada a Mobstar, ¿cómo conviene tratar hoy a Mobstar Clothes y Fitness?',
-        opts: ['Meterles todo el capital de la deuda sin probar', 'Como productos "Interrogación": validar demanda con experimentos pequeños antes de invertir fuerte', 'Abandonar los celulares que generan el flujo actual'],
-        ok: 1,
-        exp: 'Las líneas nuevas son "Interrogación": se validan con pruebas Lean mientras Celulares y Accesorios financian el crecimiento.'
-      },
-      {
-        q: '¿Cuál es el ciclo central de Lean Startup (Eric Ries)?',
-        opts: ['Comprar mucho, esperar y rezar', 'Construir (mínimo viable) → Medir con fecha → Aprender y ajustar', 'Copiar un catálogo sin preguntar al cliente'],
-        ok: 1,
-        exp: 'Experimentar barato y con fecha límite protege tu caja y acelera el aprendizaje.'
-      },
-      {
-        q: '¿Qué busca la Estrategia del Océano Azul (Kim & Mauborgne) en lugar de competir en un "océano rojo"?',
-        opts: ['Bajar el precio más que todos aunque pierdas dinero', 'Diferenciarte en valor y experiencia (confianza, garantía, combos, comunidad) para hacer irrelevante la guerra de precios', 'Cerrar las redes sociales'],
-        ok: 1,
-        exp: 'En el océano rojo todos sangran bajando precios; en el océano azul ganas por valor percibido y confianza.'
-      },
-      {
-        q: 'En las 7P del marketing de servicios/retail, ¿qué 3 P se suman a Producto, Precio, Plaza y Promoción?',
-        opts: ['Paciencia, Prisa y Papel', 'Personas, Procesos y Evidencia física (tienda, empaque, garantía escrita)', 'Publicidad, Pauta y Pagos'],
-        ok: 1,
-        exp: 'En Mobstar, las Personas (tú y Mario), Procesos (revisión/seguimiento) y Evidencia física (tienda limpia y nota de garantía) cierran la venta.'
-      },
-      {
-        q: '¿Qué acción refleja mejor la persistencia después de una venta?',
-        opts: ['No volver a contactar al cliente para no molestar', 'Dar seguimiento con valor, pedir reseña y recomendación, y repetirlo cada semana', 'Esperar a que el cliente regrese solo'],
-        ok: 1,
-        exp: 'El seguimiento constante genera recompra, reseñas y referidos sin pagar publicidad.'
-      }
+          {
+                "q": "Un cliente dice que ya no quiere el equipo porque encontró otro. ¿Cómo respondes?",
+                "opts": [
+                      "Insistes en que el tuyo es mejor y el otro está mal",
+                      "Agradeces, le preguntas con respeto qué le gustó de la otra opción y quedas disponible",
+                      "Bloqueas al cliente"
+                ],
+                "ok": 1,
+                "exp": "Una respuesta cordial conserva la relación y te da información para mejorar."
+          },
+          {
+                "q": "Terminaste una venta. ¿Qué seguimiento aporta más?",
+                "opts": [
+                      "Preguntar al día siguiente si todo funciona bien y ofrecer ayuda",
+                      "Escribirle solo para venderle algo inmediatamente",
+                      "No contactarlo bajo ninguna circunstancia"
+                ],
+                "ok": 0,
+                "exp": "El seguimiento posventa demuestra atención y favorece recomendaciones."
+          },
+          {
+                "q": "Un cliente regresa porque tiene un problema dentro de la garantía. ¿Qué haces?",
+                "opts": [
+                      "Le dices que la garantía solo aplica si vuelve a comprar",
+                      "Lo envías con otra persona sin explicarle",
+                      "Lo escuchas, revisas el equipo y le explicas los pasos de su garantía"
+                ],
+                "ok": 2,
+                "exp": "Atender una garantía con claridad protege la confianza y la reputación."
+          },
+          {
+                "q": "Probaste un anuncio y casi nadie respondió. ¿Qué es mejor?",
+                "opts": [
+                      "Cambiar un elemento, como el inicio del video, y comparar resultados",
+                      "Repetir exactamente lo mismo durante un mes",
+                      "Abandonar todas las publicaciones"
+                ],
+                "ok": 0,
+                "exp": "Probar pequeños cambios permite aprender qué funciona sin perder constancia."
+          },
+          {
+                "q": "Un cliente lleva varios días interesado pero no decide entre dos equipos. ¿Qué haces?",
+                "opts": [
+                      "Le mandas más opciones cada día",
+                      "Le resumes las diferencias principales según su uso y le recomiendas uno",
+                      "Le dices que cualquiera sirve"
+                ],
+                "ok": 1,
+                "exp": "Reducir las opciones a lo importante ayuda a decidir sin presionar."
+          }
     ]
   },
   {
@@ -634,36 +794,56 @@ const ARENAS_ESTOICAS = [
       ]
     },
     examen: [
-      {
-        q: '¿Cuál es el orden correcto para que Mario pueda enseñar a otros asesores?',
-        opts: ['Enseñar desde el primer día sin practicar', 'Dominar primero modelos, objeciones y cierre, y luego enseñar con un checklist', 'Dejar que cada asesor invente su método'],
-        ok: 1,
-        exp: 'Primero se domina la ejecución; después se replica con un método claro.'
-      },
-      {
-        q: '¿Qué significa delegar con sistemas?',
-        opts: ['Pasar la tarea sin explicar nada', 'Entregar resultado esperado, proceso, fecha y forma de revisión', 'Hacer todo tú mismo'],
-        ok: 1,
-        exp: 'Un sistema permite que la tarea se haga bien sin depender de que el dueño esté presente.'
-      },
-      {
-        q: '¿Cómo es una retroalimentación útil para un asesor?',
-        opts: ['General y frente a los clientes', 'Específica, oportuna y respetuosa: lo que salió bien, una mejora concreta y el siguiente paso', 'Solo señalar errores'],
-        ok: 1,
-        exp: 'La retroalimentación específica ayuda a mejorar sin desmotivar.'
-      },
-      {
-        q: '¿Qué es la cultura de un equipo?',
-        opts: ['Un cartel en la pared', 'Lo que el equipo hace cuando nadie lo supervisa', 'El número de empleados'],
-        ok: 1,
-        exp: 'La cultura se nota en las decisiones diarias: honestidad, precio fijo, garantía y registro.'
-      },
-      {
-        q: '¿Qué ayuda a que crezca la red de revendedores de Mobstar?',
-        opts: ['Reglas claras, comisión justa, link personal y reconocimiento', 'Cambiar las reglas cada semana', 'No darles catálogo'],
-        ok: 0,
-        exp: 'Reglas claras y un beneficio justo motivan a los revendedores a vender de forma constante.'
-      }
+          {
+                "q": "Un asesor nuevo no sabe explicar la diferencia entre grados de un equipo. ¿Cómo lo ayudas?",
+                "opts": [
+                      "Le pides que lo aprenda solo durante una venta",
+                      "Le haces una demostración con equipos reales y luego practican una conversación",
+                      "Le llamas la atención frente a un cliente"
+                ],
+                "ok": 1,
+                "exp": "Mostrar y practicar permite aprender mejor y cuidar la experiencia del cliente."
+          },
+          {
+                "q": "Ves que un asesor interrumpió varias veces a un cliente. ¿Cómo le das retroalimentación?",
+                "opts": [
+                      "Lo corriges en voz alta frente al cliente",
+                      "Esperas hasta el final del mes",
+                      "Le hablas en privado, mencionas lo ocurrido y acuerdan cómo mejorar"
+                ],
+                "ok": 2,
+                "exp": "La retroalimentación privada, concreta y oportuna ayuda a corregir sin humillar."
+          },
+          {
+                "q": "Vas a delegar la entrega de un pedido. ¿Qué necesitas comunicar?",
+                "opts": [
+                      "Qué equipo entregar, los pasos a revisar, la hora y cómo confirmar que terminó",
+                      "Solo «encárgate de eso»",
+                      "Que lo haga como pueda y no pregunte"
+                ],
+                "ok": 0,
+                "exp": "Las instrucciones claras permiten delegar con confianza."
+          },
+          {
+                "q": "Un cliente recibió información distinta de dos asesores. ¿Cómo evitas que se repita?",
+                "opts": [
+                      "Dejas que cada asesor use sus propias condiciones",
+                      "Compartes una guía actualizada de precios, disponibilidad y garantía",
+                      "Dejas de dar información por mensaje"
+                ],
+                "ok": 1,
+                "exp": "Una misma información para todo el equipo da seguridad al cliente."
+          },
+          {
+                "q": "Un revendedor quiere empezar a ofrecer equipos. ¿Qué le compartes?",
+                "opts": [
+                      "Datos privados de los clientes",
+                      "Costos internos y conversaciones del equipo",
+                      "El catálogo para clientes y las reglas claras de comisión"
+                ],
+                "ok": 2,
+                "exp": "Compartir lo adecuado le permite vender y protege la información del negocio."
+          }
     ]
   }
 ];
@@ -725,7 +905,7 @@ function registrarActividadRacha(pid) {
   const st = getAcadState(pid);
   const hoy = hoyISO();
   if (st.ultimoDia === hoy) return st.racha;
-  if (st.ultimoDia === ayerISO()) {
+  if (st.ultimoDia === ayerISO() || (JM.amuletos && JM.amuletos.proteger(pid, st))) {
     st.racha = (st.racha || 0) + 1;
   } else {
     st.racha = 1;
@@ -742,11 +922,11 @@ JM.MISION_TRYHARD = MISION_TRYHARD;
 /* Ilustracion SVG para Arena 7 (Persistencia) y colores propios para las 7 Arenas Estoicas */
 JM.paisajeArena = function (n, tipo) {
   const k = Math.max(1, Math.min(ARENAS_ESTOICAS.length, Number(n) || 1));
-  return 'img/arenas/arena-' + k + '-' + (tipo || 'h') + '.webp';
+  return 'img/arenas/arena-' + k + '-' + (tipo || 'h') + '.webp?v=20';
 };
 JM.islaArena = function (n) {
   const k = Math.max(1, Math.min(ARENAS_ESTOICAS.length, Number(n) || 1));
-  return 'img/arenas/isla-' + k + '.webp';
+  return 'img/arenas/isla-' + k + '.webp?v=20';
 };
 JM.ilustracionArena = function (n) {
   const a = ARENAS_ESTOICAS[(n - 1)] || ARENAS_ESTOICAS[0];
@@ -836,8 +1016,8 @@ function renderCaminoDuolingo(p, jg) {
 
   /* Nota especial para Modo Mario */
   if (esMario) {
-    h += '<div class="arena-card" style="margin-top:12px;border-color:rgba(34,211,238,.4)">';
-    h += '<div class="arena-label" style="color:#67e8f9">RUTA DE LIDERAZGO · MARIO</div>';
+    h += '<div class="arena-card" style="margin-top:12px;border-color:rgba(135, 136, 138, .4)">';
+    h += '<div class="arena-label" style="color:#AEB0B3">RUTA DE LIDERAZGO · MARIO</div>';
     h += '<div class="arena-mission-title" style="margin-top:4px">Aprende primero, luego entrena a otros asesores</div>';
     h += '<div class="arena-mission-sub">Aprueba las Arenas 1 a 4 y domina tus talleres prácticos para desbloquear las misiones de mentoría y crecer el equipo.</div>';
     h += '</div>';
@@ -864,6 +1044,9 @@ function abrirModalLeccion(arenaNum, p) {
   h += '<div class="acad-stoic-app"><strong>En Mobstar:</strong> ' + JM.esc(ar.aplicacion) + '</div>';
   h += '</div>';
 
+  var ejemplosVenta = ["Ejemplo: abres la tienda y revisas los equipos disponibles con la misma lista de siempre. Llega una clienta, le muestras el estado y la batería del modelo que quiere, y registras la venta al terminar.", "Ejemplo: un cliente pide rebaja. Mantienes el precio público y le explicas la garantía. Al cobrar, separas el costo del equipo y los pagos pendientes antes de usar el resto.", "Ejemplo: a mediodía tienes un cliente listo para comprar y otro que apenas pregunta. Confirmas la entrega con el primero, avisas al segundo que vuelves en unos minutos y después le das seguimiento.", "Ejemplo: un cliente dice que necesita un teléfono que le aguante todo el día. En lugar de ofrecer el más caro, le muestras uno con buena batería y le explicas por qué le sirve.", "Ejemplo: una clienta pregunta solo el precio por Instagram. Se lo das con claridad y preguntas qué uso le dará. Como toma muchas fotos, le recomiendas un modelo adecuado y la acompañas a WhatsApp.", "Ejemplo: para un padre que busca su primer teléfono sencillo, explicas con pocas palabras la pantalla, la batería y la facilidad de uso. Evitas llenar la conversación de datos técnicos.", "Ejemplo: grabas un video de un equipo disponible mostrando primero su estado real. Cierras con el precio público y una invitación a escribir por WhatsApp para verlo en la tienda.", "Ejemplo: un cliente se va sin comprar porque quiere pensarlo. Al día siguiente le compartes un video del equipo que le gustó y preguntas si le quedó alguna duda, sin presionarlo.", "Ejemplo: Mario atiende a un cliente mientras un asesor nuevo observa. Después practican una objeción y Mario señala una cosa que salió bien y otra que puede mejorar."];
+  h += '<div class="acad-ejemplo"><div class="acad-lesson-t">Imagina esta venta</div><div class="acad-lesson-p">' + JM.esc(ejemplosVenta[ar.n - 1]) + '</div></div>';
+
   /* Lecciones cortas */
   h += '<div class="arena-label" style="margin:12px 0 6px">LECCIONES APLICADAS A MOBSTAR</div>';
   ar.lecciones.forEach((l, i) => {
@@ -876,7 +1059,7 @@ function abrirModalLeccion(arenaNum, p) {
 
   /* Taller practico editable que produce algo real */
   h += '<div class="acad-workshop">';
-  h += '<div class="acad-lesson-t" style="color:#67e8f9">' + JM.esc(ar.taller.titulo) + '</div>';
+  h += '<div class="acad-lesson-t" style="color:#AEB0B3">' + JM.esc(ar.taller.titulo) + '</div>';
   h += '<div class="acad-lesson-p">' + JM.esc(ar.taller.intro) + '</div>';
   ar.taller.campos.forEach(c => {
     const val = (guardado && guardado.campos && guardado.campos[c.k] !== undefined) ? guardado.campos[c.k] : c.def;
@@ -1062,7 +1245,7 @@ JM.vistaArena = function (p) {
         const desbl = jg.trofeos >= a.min;
         const ex = st.examenes[a.n];
         const tall = st.talleres[a.taller.id];
-        arHtml += '<div class="arena-tier-card' + (desbl ? ' unlocked' : ' locked') + '" style="border-color:' + (desbl ? a.color : 'rgba(168,85,247,.18)') + '">';
+        arHtml += '<div class="arena-tier-card' + (desbl ? ' unlocked' : ' locked') + '" style="border-color:' + (desbl ? a.color : 'rgba(164, 166, 168, .18)') + '">';
         arHtml += '<div class="arena-tier-stage">' + JM.ilustracionArena(a.n) + '</div>';
         arHtml += '<div class="arena-tier-meta">';
         arHtml += '<div class="arena-tier-top"><span class="arena-tier-num">ARENA ' + a.n + ' · ' + JM.esc(a.filosofo.toUpperCase()) + '</span><span class="arena-tier-req">' + a.min + ' trofeos</span></div>';
@@ -1086,7 +1269,8 @@ JM.vistaArena = function (p) {
 const origCompletar = JM.completarBatallaArena;
 JM.completarBatallaArena = function () {
   const p = personaActiva();
-  if (p) registrarActividadRacha(p.id);
+  const ba = JM.ui.batallaActiva;
+  if (p && ba && ba.hechos.every(Boolean)) registrarActividadRacha(p.id);
   return origCompletar ? origCompletar.apply(this, arguments) : undefined;
 };
 
@@ -1266,6 +1450,12 @@ document.addEventListener('input', e => {
   }
 });
 
+
+JM.academiaDe = getAcadState;
+JM.abrirTallerOriginal = abrirModalLeccion;
+JM.abrirExamenOriginal = abrirModalExamen;
+JM.registrarActividadLeccion = registrarActividadRacha;
+JM.ejemploVenta = ["Ejemplo: abres la tienda y revisas los equipos disponibles con la misma lista de siempre. Llega una clienta, le muestras el estado y la batería del modelo que quiere, y registras la venta al terminar.", "Ejemplo: un cliente pide rebaja. Mantienes el precio público y le explicas la garantía. Al cobrar, separas el costo del equipo y los pagos pendientes antes de usar el resto.", "Ejemplo: a mediodía tienes un cliente listo para comprar y otro que apenas pregunta. Confirmas la entrega con el primero, avisas al segundo que vuelves en unos minutos y después le das seguimiento.", "Ejemplo: un cliente dice que necesita un teléfono que le aguante todo el día. En lugar de ofrecer el más caro, le muestras uno con buena batería y le explicas por qué le sirve.", "Ejemplo: una clienta pregunta solo el precio por Instagram. Se lo das con claridad y preguntas qué uso le dará. Como toma muchas fotos, le recomiendas un modelo adecuado y la acompañas a WhatsApp.", "Ejemplo: para un padre que busca su primer teléfono sencillo, explicas con pocas palabras la pantalla, la batería y la facilidad de uso. Evitas llenar la conversación de datos técnicos.", "Ejemplo: grabas un video de un equipo disponible mostrando primero su estado real. Cierras con el precio público y una invitación a escribir por WhatsApp para verlo en la tienda.", "Ejemplo: un cliente se va sin comprar porque quiere pensarlo. Al día siguiente le compartes un video del equipo que le gustó y preguntas si le quedó alguna duda, sin presionarlo.", "Ejemplo: Mario atiende a un cliente mientras un asesor nuevo observa. Después practican una objeción y Mario señala una cosa que salió bien y otra que puede mejorar."];
 })(window.JM);
 
 /* Parallax e inclinación 3D de las islas flotantes */

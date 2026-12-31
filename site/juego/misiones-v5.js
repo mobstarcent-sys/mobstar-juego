@@ -403,7 +403,7 @@ JM.vistaMisionesV5 = function (p) {
   const pct = e.total ? e.hechas / e.total : 0;
   const racha = JM.racha(p.id);
   let html = '<section class="v5-resumen"><div class="v5-anillo" role="progressbar" aria-label="Misiones de hoy" aria-valuemin="0" aria-valuemax="' + e.total + '" aria-valuenow="' + e.hechas + '">' +
-    '<svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="v5grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#E879F9"/></linearGradient></defs><circle cx="40" cy="40" r="33" class="v5-anillo-fondo"/><circle cx="40" cy="40" r="33" class="v5-anillo-valor" pathLength="100" stroke-dasharray="' + (pct * 100).toFixed(1) + ' 100"/></svg>' +
+    '<svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="v5grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4A6A8"/><stop offset="1" stop-color="#B7B9BC"/></linearGradient></defs><circle cx="40" cy="40" r="33" class="v5-anillo-fondo"/><circle cx="40" cy="40" r="33" class="v5-anillo-valor" pathLength="100" stroke-dasharray="' + (pct * 100).toFixed(1) + ' 100"/></svg>' +
     '<b>' + e.hechas + '/' + e.total + '</b></div><div><div class="kicker-m">' + JM.fechaLarga(JM.hoy()) + '</div><h2 class="fut">' + (e.total ? 'Misiones de hoy' : 'Fin de semana') + '</h2>' +
     '<p>' + (e.total ? (e.racha ? 'Racha de hoy asegurada.' : 'Para tu racha: las ' + e.fijas.length + ' fijas y ' + e.req + ' del día.') : 'Hoy no hay misiones diarias de lunes a viernes.') + '</p>' +
     '<span class="v5-racha">Racha: ' + racha + (racha === 1 ? ' día' : ' días') + '</span></div></section>';
@@ -466,7 +466,7 @@ function editor(t, nueva) {
   const actual = t.grupo === 'rotativa' ? 'rotativa:' + t.bucket : (t.grupo || 'fija');
   JM.v5Opciones = opts;
   const owner = plan;
-  JM.modal('<h2 class="fut" style="color:#E9D5FF;font-size:13px">' + (nueva ? 'Nueva misión' : 'Editar misión') + '</h2>' +
+  JM.modal('<h2 class="fut" style="color:#E8EAEE;font-size:13px">' + (nueva ? 'Nueva misión' : 'Editar misión') + '</h2>' +
     '<label>Para quién</label><select id="v5e_plan">' + [['asesor','Mario y asesores'],['dueno','Dueño']].map(([k,l]) => '<option value="' + k + '"' + (owner === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
     '<label>Grupo</label><select id="v5e_grupo">' + opts(owner).map(([k,l]) => '<option value="' + k + '"' + (actual === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
     '<label>Título</label><input id="v5e_titulo" value="' + JM.esc(t.titulo || '') + '">' +

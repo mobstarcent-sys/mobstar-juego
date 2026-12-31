@@ -48,13 +48,13 @@ JM.inventarioRealActual = function () {
 /* ---------- 2. Ilustraciones SVG estilo Clash Royale para las 6 Arenas ---------- */
 JM.ilustracionArena = function (num) {
   const pal = {
-    1: ['#1E0E3F', '#0B0619', '#A855F7', '#22D3EE', 'ARENA 1 · LOCAL MOBSTAR'],
-    2: ['#0D1F3C', '#070B19', '#22D3EE', '#A855F7', 'ARENA 2 · FLUJO SEMANAL'],
-    3: ['#0B2A28', '#061214', '#10B981', '#C084FC', 'ARENA 3 · BÓVEDA COLCHÓN'],
-    4: ['#2E1B0A', '#110905', '#F59E0B', '#A855F7', 'ARENA 4 · INVENTARIO PROPIO'],
-    5: ['#310B2E', '#110514', '#EC4899', '#22D3EE', 'ARENA 5 · RED DE ASESORES'],
-    6: ['#261447', '#080412', '#FDE68A', '#C084FC', 'ARENA 6 · SEGUNDA SUCURSAL']
-  }[num] || ['#1E0E3F', '#0B0619', '#A855F7', '#22D3EE', 'ARENA MOBSTAR'];
+    1: ['#262727', '#0F1010', '#A4A6A8', '#87888A', 'ARENA 1 · LOCAL MOBSTAR'],
+    2: ['#242524', '#101010', '#87888A', '#A4A6A8', 'ARENA 2 · FLUJO SEMANAL'],
+    3: ['#1A1B1A', '#061214', '#10B981', '#BEC0C3', 'ARENA 3 · BÓVEDA COLCHÓN'],
+    4: ['#2E1B0A', '#110905', '#F59E0B', '#A4A6A8', 'ARENA 4 · INVENTARIO PROPIO'],
+    5: ['#1D1F1E', '#0C0D0C', '#989A9C', '#87888A', 'ARENA 5 · RED DE ASESORES'],
+    6: ['#2D2E2E', '#0B0B0B', '#FDE68A', '#BEC0C3', 'ARENA 6 · SEGUNDA SUCURSAL']
+  }[num] || ['#262727', '#0F1010', '#A4A6A8', '#87888A', 'ARENA MOBSTAR'];
 
   const id = 'arG' + num;
   return '<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + pal[4] + '">' +
@@ -75,12 +75,12 @@ JM.ilustracionArena = function (num) {
     '<line x1="112" y1="146" x2="528" y2="146" stroke="' + pal[3] + '" stroke-width="2" stroke-dasharray="8 6" opacity="0.7"/>' +
     '<line x1="320" y1="96" x2="320" y2="198" stroke="' + pal[2] + '" stroke-width="1.5" opacity="0.45"/>' +
     // Torres laterales (estilo Clash Royale)
-    '<rect x="148" y="64" width="44" height="58" rx="6" fill="#120926" stroke="' + pal[2] + '" stroke-width="2"/>' +
+    '<rect x="148" y="64" width="44" height="58" rx="6" fill="#171818" stroke="' + pal[2] + '" stroke-width="2"/>' +
     '<polygon points="142,66 170,42 198,66" fill="' + pal[2] + '" opacity="0.85"/>' +
-    '<rect x="448" y="64" width="44" height="58" rx="6" fill="#120926" stroke="' + pal[3] + '" stroke-width="2"/>' +
+    '<rect x="448" y="64" width="44" height="58" rx="6" fill="#171818" stroke="' + pal[3] + '" stroke-width="2"/>' +
     '<polygon points="442,66 470,42 498,66" fill="' + pal[3] + '" opacity="0.85"/>' +
     // Torre central / trono
-    '<rect x="282" y="42" width="76" height="74" rx="10" fill="#1A0D35" stroke="' + pal[2] + '" stroke-width="2.5"/>' +
+    '<rect x="282" y="42" width="76" height="74" rx="10" fill="#202221" stroke="' + pal[2] + '" stroke-width="2.5"/>' +
     '<polygon points="274,46 320,16 366,46" fill="' + pal[2] + '"/>' +
     '<circle cx="320" cy="78" r="16" fill="' + pal[3] + '" opacity="0.24" stroke="' + pal[3] + '" stroke-width="2"/>' +
     '<text x="320" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Orbitron,sans-serif" font-size="16" font-weight="800">' + num + '</text>' +
@@ -89,7 +89,7 @@ JM.ilustracionArena = function (num) {
     '<circle cx="545" cy="48" r="3" fill="' + pal[2] + '" opacity="0.8"/>' +
     '<circle cx="235" cy="30" r="2.2" fill="#FDE68A" opacity="0.85"/>' +
     '<circle cx="405" cy="30" r="2.2" fill="#FDE68A" opacity="0.85"/>' +
-    '<text x="320" y="212" text-anchor="middle" fill="#E9D5FF" font-family="Orbitron,sans-serif" font-size="11" letter-spacing="2" opacity="0.85">' + pal[4] + '</text>' +
+    '<text x="320" y="212" text-anchor="middle" fill="#E8EAEE" font-family="Orbitron,sans-serif" font-size="11" letter-spacing="2" opacity="0.85">' + pal[4] + '</text>' +
   '</svg>';
 };
 
@@ -776,7 +776,7 @@ JM.completarBatallaArena = function () {
       '</div>' +
       '<div class="ar-chest-pop">' +
         '<b style="color:#FDE68A;font-size:13px">' + (slotCofre >= 0 ? 'Recompensa: ' + JM.COFRES[cofreTipo].nombre + ' guardado en tu ranura' : 'Cofres llenos · Recompensa sumada a tus trofeos') + '</b>' +
-        '<div style="font-size:11.5px;color:#DDD6FE;margin-top:3px">Tus trofeos totales: <b>' + j.trofeos + '</b> · Guardado en la nube</div>' +
+        '<div style="font-size:11.5px;color:#E8EAEE;margin-top:3px">Tus trofeos totales: <b>' + j.trofeos + '</b> · Guardado en la nube</div>' +
       '</div>' +
       '<button class="ar-battle-btn" data-accion="cerrar-victoria-arena" style="padding:13px 16px;font-size:14px">CONTINUAR EN LA ARENA</button>' +
     '</div>';
@@ -805,7 +805,7 @@ function renderCombate(p, ba) {
     '</div>' +
     '<h2 class="ar-stage-name" style="font-size:18px;margin:0">' + JM.esc(b.titulo) + '</h2>' +
     '<div class="ar-timer-box">' +
-      '<div><div style="font-size:10px;color:#C4B5FD;text-transform:uppercase;letter-spacing:.08em">Tiempo restante</div><div id="arClock" class="ar-clock ' + (left <= 120 ? 'warn' : '') + '">' + fmtReloj(left) + '</div></div>' +
+      '<div><div style="font-size:10px;color:#D7D9DC;text-transform:uppercase;letter-spacing:.08em">Tiempo restante</div><div id="arClock" class="ar-clock ' + (left <= 120 ? 'warn' : '') + '">' + fmtReloj(left) + '</div></div>' +
       '<div id="arBonusPill" class="ar-bonus-pill ' + (bonusLeft > 0 ? '' : 'off') + '">' +
         (bonusLeft > 0 ? 'BONUS +' + b.bonusTrofeos + ' TROFEOS · ' + fmtReloj(bonusLeft) : 'Tiempo bonus terminado (+' + b.trofeos + ' trofeos)') +
       '</div>' +
@@ -816,7 +816,7 @@ function renderCombate(p, ba) {
   html += '<div class="ar-combat-cols">';
   // Columna 1: Objetivos
   html += '<div class="ar-steps">' +
-    '<b style="font-size:12px;color:#C084FC;text-transform:uppercase;letter-spacing:.08em">Objetivos de la misión</b>' +
+    '<b style="font-size:12px;color:#BEC0C3;text-transform:uppercase;letter-spacing:.08em">Objetivos de la misión</b>' +
     b.pasos.map((paso, idx) =>
       '<button type="button" class="ar-step ' + (ba.hechos[idx] ? 'done' : '') + '" data-ar-paso="' + idx + '">' +
         '<span class="ar-step-box">' + (ba.hechos[idx] ? '✓' : (idx + 1)) + '</span>' +
@@ -829,7 +829,7 @@ function renderCombate(p, ba) {
   html += '<div class="ar-kit">' +
     '<div class="ar-kit-prod">' +
       '<img src="' + JM.esc(b.img) + '" alt="' + JM.esc(b.prodNombre) + '">' +
-      '<div><b style="font-size:13px;color:#FFF;display:block">' + JM.esc(b.prodNombre) + '</b><small style="color:#C4B5FD">Todo listo para copiar y ejecutar</small></div>' +
+      '<div><b style="font-size:13px;color:#FFF;display:block">' + JM.esc(b.prodNombre) + '</b><small style="color:#D7D9DC">Todo listo para copiar y ejecutar</small></div>' +
     '</div>' +
     b.materiales.map((m, mi) =>
       '<div class="ar-copy-block">' +
@@ -876,7 +876,7 @@ JM.vistaArena = function (p) {
 
   // Logo Mobstar Center grande en el inicio de Arena
   html += '<section class="ar-brand">' +
-    '<img class="ar-brand-logo" src="img/logo-mobstar.svg" alt="Mobstar Center">' +
+    '<div class="mobstar-word ar-brand-logo" role="img" aria-label="MOBSTAR">MOBSTAR</div>' +
     '<div class="ar-brand-row">' +
       '<span class="ar-badge-live"><span class="ar-dot"></span>ARENA DE NEGOCIOS · ' + (p.rol === 'dueno' ? 'DUEÑO' : 'MODO MARIO') + '</span>' +
       '<button type="button" class="ar-snd-btn ' + (sonidoOn ? 'on' : '') + '" data-accion="toggle-sonido-arena">Sonido: ' + (sonidoOn ? 'ON' : 'OFF') + '</button>' +
@@ -940,7 +940,7 @@ JM.vistaArena = function (p) {
           '<span>INICIAR BATALLA</span>' +
           '<small>' + b.pasos.length + ' objetivos con textos listos para copiar · +' + (b.trofeos + b.bonusTrofeos) + ' trofeos máx.</small>' +
         '</button>' +
-        '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#C4B5FD;padding:0 4px">' +
+        '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#D7D9DC;padding:0 4px">' +
           '<span>Batallas ganadas: <b>' + nextInfo.hechas + '</b></span>' +
           '<span>Banco activo: <b>' + nextInfo.total + ' misiones</b></span>' +
         '</div>' +
@@ -957,8 +957,8 @@ JM.vistaArena = function (p) {
         '<div class="ar-road-art">' + JM.ilustracionArena(a.num) + '</div>' +
         '<p class="ar-stage-sub" style="margin:0">' + JM.esc(a.hito) + '</p>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
-          '<small style="color:#C4B5FD">Premio: +' + a.premio.monedas + ' mon · +' + a.premio.gemas + ' gem · ' + JM.COFRES[a.premio.cofre].nombre + '</small>' +
-          (desb && !recl ? '<button class="btn mini" data-reclamar-arena="' + a.id + '">Reclamar</button>' : (recl ? '<span class="ar-tag meta">Reclamado</span>' : '<span style="font-size:11px;color:#9CA3AF">Faltan ' + Math.max(0, a.trofeos - j.trofeos) + ' trofeos</span>')) +
+          '<small style="color:#D7D9DC">Premio: +' + a.premio.monedas + ' mon · +' + a.premio.gemas + ' gem · ' + JM.COFRES[a.premio.cofre].nombre + '</small>' +
+          (desb && !recl ? '<button class="btn mini" data-reclamar-arena="' + a.id + '">Reclamar</button>' : (recl ? '<span class="ar-tag meta">Reclamado</span>' : '<span style="font-size:11px;color:#A4A6A8">Faltan ' + Math.max(0, a.trofeos - j.trofeos) + ' trofeos</span>')) +
         '</div></div>';
     }).join('') + '</section>';
   } else if (sub === 'banco') {
@@ -995,7 +995,7 @@ JM.vistaArena = function (p) {
           '</div>' +
           '<b style="font-size:13px;color:#FFF;display:block;line-height:1.25">' + JM.esc(b.titulo) + '</b>' +
           '<div class="ar-bcard-foot">' +
-            '<small style="color:#C4B5FD">' + b.durMin + ' min · +' + b.trofeos + '/+' + b.bonusTrofeos + ' bonus</small>' +
+            '<small style="color:#D7D9DC">' + b.durMin + ' min · +' + b.trofeos + '/+' + b.bonusTrofeos + ' bonus</small>' +
             (bloq ? '' : '<button type="button" class="btn mini" data-accion="iniciar-batalla-arena" data-batalla-id="' + JM.esc(b.id) + '">Jugar</button>') +
           '</div>' +
         '</div>' +

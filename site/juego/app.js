@@ -50,6 +50,7 @@ JM.cerrarModal = function () { $modal().classList.remove('on'); $modal().hidden 
 JM.cerrarOverlay = function () {
   const o = $overlay();
   o.classList.remove('on');
+  o.hidden = true;
   o.innerHTML = '';
 };
 
