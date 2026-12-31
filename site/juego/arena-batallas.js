@@ -803,7 +803,7 @@ function renderCombate(p, ba) {
       '</div>' +
       '<button class="ar-snd-btn" data-accion="salir-batalla-arena">Salir</button>' +
     '</div>' +
-    '<h2 class="ar-stage-name" style="font-size:18px;margin:0">' + JM.esc(b.titulo) + '</h2>' +
+    '<h2 class="ar-stage-name" style="font-size:18px;margin:0"><span class="md-titulo">' + JM.esc(b.titulo) + '</span></h2>' +
     '<div class="ar-timer-box">' +
       '<div><div style="font-size:10px;color:#D7D9DC;text-transform:uppercase;letter-spacing:.08em">Tiempo restante</div><div id="arClock" class="ar-clock ' + (left <= 120 ? 'warn' : '') + '">' + fmtReloj(left) + '</div></div>' +
       '<div id="arBonusPill" class="ar-bonus-pill ' + (bonusLeft > 0 ? '' : 'off') + '">' +
@@ -909,7 +909,7 @@ JM.vistaArena = function (p) {
         '<span class="ar-trophy-pill" id="arTrophyCount">' + j.trofeos + ' TROFEOS</span>' +
       '</div>' +
       '<div class="ar-art-box">' + JM.ilustracionArena(ar.num) + '</div>' +
-      '<h2 class="ar-stage-name">' + JM.esc(ar.nombre) + '</h2>' +
+      '<h2 class="ar-stage-name"><span class="md-titulo">' + JM.esc(ar.nombre) + '</span></h2>' +
       '<p class="ar-stage-sub">' + JM.esc(ar.hito) + '</p>' +
       '<div class="ar-prog-row"><span>' + (sig ? 'Siguiente: Arena ' + sig.num + ' · ' + JM.esc(sig.nombre) : 'Arena máxima alcanzada') + '</span><b>' + (sig ? j.trofeos + ' / ' + sig.trofeos : '100%') + '</b></div>' +
       '<div class="ar-prog-bar"><i data-w="' + pctArena + '"></i></div>' +
@@ -938,7 +938,7 @@ JM.vistaArena = function (p) {
       '<div class="ar-cta-zone">' +
         '<button type="button" class="ar-battle-btn" id="btnIniciarBatalla" data-accion="iniciar-batalla-arena" data-batalla-id="' + JM.esc(b.id) + '">' +
           '<span>INICIAR BATALLA</span>' +
-          '<small>' + b.pasos.length + ' objetivos con textos listos para copiar · +' + (b.trofeos + b.bonusTrofeos) + ' trofeos máx.</small>' +
+          '<small>' + b.pasos.length + ' objetivos · hasta +' + (b.trofeos + b.bonusTrofeos) + ' trofeos</small>' +
         '</button>' +
         '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#D7D9DC;padding:0 4px">' +
           '<span>Batallas ganadas: <b>' + nextInfo.hechas + '</b></span>' +

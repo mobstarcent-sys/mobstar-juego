@@ -376,7 +376,7 @@
   if ('IntersectionObserver' in window && !reduce) {
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('md-visto'); io.unobserve(en.target); }
+        if (en.isIntersecting) { var elVisto = en.target; elVisto.classList.add('md-visto'); io.unobserve(en.target); setTimeout(function () { elVisto.classList.add('md-nitido'); }, 1600); }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   }
@@ -391,8 +391,12 @@
       io.observe(el);
     });
     /* seguridad: nada queda invisible */
-    setTimeout(function () { els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('md-visto'); }); }, 1400);
+    setTimeout(function () { els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { el.classList.add('md-visto'); setTimeout(function () { el.classList.add('md-nitido'); }, 1600); } }); }, 1400);
   }
+
+  document.addEventListener('transitionend', function (e) {
+    if (e.propertyName === 'filter' && e.target.classList && e.target.classList.contains('md-visto')) e.target.classList.add('md-nitido');
+  });
 
   /* ================= PARALAJE POR CAPAS ================= */
   var px = 0, py = 0, tx = 0, ty = 0, rafP = 0;

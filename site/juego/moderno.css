@@ -80,7 +80,7 @@
 .md-revela.md-visto{opacity:1;transform:none;filter:blur(0)}
 
 /* Transición suave entre vistas */
-#app > .app{animation:mdVista .55s cubic-bezier(.2,.7,.2,1) both}
+#app > .app{animation:mdVista .55s cubic-bezier(.2,.7,.2,1) backwards}
 @keyframes mdVista{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 
 /* Barra inferior de vidrio con 3 elementos */
@@ -163,3 +163,84 @@ body:has(.ar-combat) #app nav.nav{display:none!important}
 #overlay .am-reveal.md-amuleto-show::before{content:""!important;display:block!important}
 #overlay .am-reveal.md-amuleto-show::after{content:""!important;display:block!important}
 #app .ar-combat .ar-stage-name{background:none!important;-webkit-text-fill-color:#f7f9f3!important;color:#f7f9f3!important;filter:none!important;text-shadow:0 1px 2px rgba(0,12,5,.95),0 2px 14px rgba(0,14,6,.9)!important;font-weight:700!important}
+
+/* Ajustes de legibilidad y espacio inferior */
+#app h2.ar-stage-name,#app .ar-combat h2.ar-stage-name{
+ position:relative;isolation:isolate;background:none!important;
+ -webkit-background-clip:border-box!important;background-clip:border-box!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;
+ text-shadow:none!important;filter:none!important;opacity:1!important;
+ padding:8px 6px!important;line-height:1.25!important;text-wrap:balance;
+}
+#app h2.ar-stage-name::before{
+ content:""!important;display:block!important;position:absolute;z-index:-1;pointer-events:none;
+ left:-4%;right:-4%;top:-22px;bottom:-22px;
+ background:radial-gradient(ellipse closest-side,rgba(2,12,6,.88) 0%,rgba(2,12,6,.76) 45%,rgba(2,12,6,.40) 75%,rgba(2,12,6,0) 100%)!important;
+ border:0!important;
+}
+#app h2.ar-stage-name .md-titulo,#app .ar-combat h2.ar-stage-name .md-titulo{
+ display:inline;font:inherit;letter-spacing:inherit;line-height:inherit;text-transform:inherit;
+ background:linear-gradient(180deg,#ffffff 0%,#ffffff 22%,#e1e6e3 40%,#929d98 49%,#dfe5e1 51%,#ffffff 59%,#d5ddd8 76%,#b1bcb6 87%,#f7f9f7 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ background-size:100% 100%!important;background-repeat:no-repeat!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;
+ -webkit-text-stroke:.45px #101713!important;paint-order:stroke fill;
+ text-shadow:none!important;
+ filter:drop-shadow(0 1px 0 #050a06) drop-shadow(0 2px 2px rgba(0,0,0,.95))!important;
+ padding:1px 0!important;
+}
+#app [data-arena] h2.ar-stage-name{margin:2px 0 6px!important}
+@media(max-width:699px){
+ #app [data-arena] .ar-stage h2.ar-stage-name{font-size:clamp(17px,5.3vw,21px)!important}
+ #app [data-arena="6"] .ar-stage h2.ar-stage-name,#app [data-arena="9"] .ar-stage h2.ar-stage-name{font-size:clamp(16px,4.6vw,19px)!important}
+}
+@media(min-width:700px){
+ #app [data-arena] .ar-stage h2.ar-stage-name{font-size:34px!important}
+ #app [data-arena="6"] .ar-stage h2.ar-stage-name,#app [data-arena="9"] .ar-stage h2.ar-stage-name{font-size:28px!important}
+ #app h2.ar-stage-name::before{left:5%;right:5%}
+ #app .ar-combat h2.ar-stage-name::before{left:-8px;right:0}
+}
+#app [data-arena] .ar-combat h2.ar-stage-name,#app .ar-combat h2.ar-stage-name{text-align:left;font-size:22px!important;margin:6px 0 8px!important;padding-left:0!important}
+@media(min-width:700px){#app [data-arena] .ar-combat h2.ar-stage-name,#app .ar-combat h2.ar-stage-name{font-size:28px!important}}
+#app .ar-combat h2.ar-stage-name::before{left:-12px;right:-12px;background:radial-gradient(ellipse closest-side at 35% 50%,rgba(2,12,6,.86) 0%,rgba(2,12,6,.72) 48%,rgba(2,12,6,.32) 78%,rgba(2,12,6,0) 100%)!important}
+
+/* Quita el desenfoque residual para que el texto termine nítido */
+.md-revela.md-visto{filter:blur(0px)}
+.md-revela.md-nitido{filter:none!important}
+
+#app #btnIniciarBatalla small,#app .md-cta small,#app .md-secundario small{
+ display:block;white-space:nowrap!important;font-size:13px!important;line-height:1.3!important;
+ max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+@media(max-width:350px){#app #btnIniciarBatalla small,#app .md-cta small,#app .md-secundario small{font-size:11.5px!important}}
+
+#app,#app:has(.ar-wrap){padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}
+#app .ar-wrap{padding-bottom:16px!important}
+#app nav.nav::before{
+ content:""!important;display:block!important;position:absolute;z-index:-1;pointer-events:none;
+ top:-36px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
+ background:linear-gradient(180deg,rgba(3,18,10,0) 0%,rgba(3,18,10,.55) 35%,rgba(3,18,10,.90) 70%,rgba(3,18,10,.96) 100%)!important;
+}
+#app nav.nav{isolation:isolate}
+#app nav.nav .md-nav{background:rgba(7,30,18,.72)!important}
+html{scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+
+/* Separación entre el contador, la isla y las tarjetas de Inicio */
+#app .ar-art-box{padding-top:10px!important;box-sizing:border-box}
+#app .neon-fan{height:auto!important;min-height:86px;gap:8px;align-items:center;transform:none}
+#app .neon-fan .fan-card{flex:1 1 0;width:auto!important;max-width:180px;height:auto!important;min-height:68px;margin:0!important;padding:8px 4px!important;transform:none!important;gap:6px;align-items:center;justify-content:center;text-align:center;font-size:12px!important;line-height:1.3}
+#app .neon-fan .fan-card small{font-size:10px!important}
+
+/* Nitidez final */
+.md-revela.md-nitido{transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter 0s;filter:none!important}
+@media(min-width:700px){
+ #app .ar-stage h2.ar-stage-name{font-size:34px!important}
+ #app [data-arena="6"].ar-stage-name,#app h2.ar-stage-name[data-arena="9"],
+ #app [data-arena="6"] .ar-stage h2.ar-stage-name,#app [data-arena="9"] .ar-stage h2.ar-stage-name{font-size:28px!important}
+ #app .ar-art-box .isla-escena{height:clamp(300px,calc(50svh - 80px),500px)!important}
+}
+#app h2.ar-stage-name .md-titulo,#app .ar-combat h2.ar-stage-name .md-titulo{
+ background:linear-gradient(180deg,#ffffff 0%,#ffffff 32%,#dce3df 46%,#b7c1bc 51%,#737f79 54%,#eef2ef 58%,#ffffff 68%,#d7dfda 84%,#ffffff 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-stroke:.5px #0b100c!important;paint-order:stroke fill;
+}
