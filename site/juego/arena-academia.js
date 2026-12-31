@@ -860,7 +860,7 @@ JM.vistaArena = function (p) {
 
   /* 3) Si el tab activo es "duolingo", renderizar Camino estilo Duolingo + Mision Tryhard Dorada */
   if (sub === 'duolingo') {
-    const marker = '<div class="ar-tabs">';
+    const marker = '<div class="tabs">';
     const idx = html.indexOf(marker);
     if (idx >= 0) {
       const endTabs = html.indexOf('</div>', idx) + 6;
@@ -870,7 +870,7 @@ JM.vistaArena = function (p) {
 
   /* 4) Si el tab activo es "camino" (Arenas 7), mostrar las 7 Arenas Estoicas con botones de Leccion+Taller y Examen */
   if (sub === 'camino') {
-    const marker = '<div class="ar-tabs">';
+    const marker = '<div class="tabs">';
     const idx = html.indexOf(marker);
     if (idx >= 0) {
       const endTabs = html.indexOf('</div>', idx) + 6;
