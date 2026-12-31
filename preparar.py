@@ -13,8 +13,18 @@ for rel, meta in manifest['files'].items():
     if rel in data:
         content = base64.b64decode(data[rel])
     else:
-        with urllib.request.urlopen(meta['url'], timeout=60) as r:
-            content = r.read()
+        content = None
+        for url in [meta['url'], 'https://mobstarcent-sys.github.io/mobstar-juego/' + rel]:
+            try:
+                with urllib.request.urlopen(url, timeout=60) as r:
+                    candidate = r.read()
+                if hashlib.sha256(candidate).hexdigest() == meta['sha256']:
+                    content = candidate
+                    break
+            except Exception:
+                pass
+        if content is None:
+            raise SystemExit('No se pudo obtener: ' + rel)
     if hashlib.sha256(content).hexdigest() != meta['sha256']:
         raise SystemExit('Archivo distinto: ' + rel)
     out.write_bytes(content)
