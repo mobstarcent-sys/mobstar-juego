@@ -34,6 +34,12 @@
    "binary-assets/part-101.txt",
    "binary-assets/part-102.txt",
    "binary-assets/part-103.txt"
+  ],
+  [
+   "binary-assets/audio-moderno-00.txt",
+   "binary-assets/audio-moderno-01.txt",
+   "binary-assets/audio-moderno-02.txt",
+   "binary-assets/audio-moderno-03.txt"
   ]
  ],
  "files": {
@@ -484,6 +490,34 @@
   "juego/img/arenas/paraiso.webp": {
    "sha256": "8296089760a0ca14a88d81987c768610e507f325724a61dff7bfd5a686f9f286",
    "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/paraiso.webp"
+  },
+  "juego/audio/ambiente.m4a": {
+   "sha256": "4cb610d78aeccb5edec43ba2fd490dd08b8ba0492efefc24b4367465e87d3cec",
+   "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/audio/ambiente.m4a"
+  },
+  "juego/audio/ambiente.mp3": {
+   "sha256": "f565651cd8e5e2fa07ee9453bde7f67c01116261c544ad75cc5e8891a6034bad",
+   "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/audio/ambiente.mp3"
+  },
+  "juego/audio/amuleto.m4a": {
+   "sha256": "7d0bfc4e2c40697561c77762d321a01416ec5b48c3865912670cf06e47a1a5ce",
+   "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/audio/amuleto.m4a"
+  },
+  "juego/audio/noche.m4a": {
+   "sha256": "4cf4a6916642d59fb0440e71dd6e8c864713c45918894977e019ac0026292ca4",
+   "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/audio/noche.m4a"
+  },
+  "juego/audio/noche.mp3": {
+   "sha256": "a3ea41662a7b6d5c4458415510a0b23db1a171575308af6e56c478f86bcefcfe",
+   "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/audio/noche.mp3"
+  },
+  "juego/audio/toque.m4a": {
+   "sha256": "03c06d4d3d93f5527db5c6818207e2b2d9cc76dc35483409c362f36b369dda89",
+   "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/audio/toque.m4a"
+  },
+  "juego/audio/trofeo.m4a": {
+   "sha256": "11277446ecf1d24b6a16d7e19f73f90270bc1d2afde8d3e0260fba62726aafba",
+   "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/audio/trofeo.m4a"
   }
  }
 }
