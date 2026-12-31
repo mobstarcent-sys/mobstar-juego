@@ -157,8 +157,9 @@
  #app .ar-stage-name{font-size:19px!important}
 }
 #app .ar-prog-bar{background:rgba(255,255,255,.30)!important}
-body:has(.ar-combat) nav.nav{display:none!important}
+body:has(.ar-combat) #app nav.nav{display:none!important}
 #app .ar-combat .ar-stage-name,#app .ar-combat h2{filter:drop-shadow(0 1px 0 #f4f6f2) drop-shadow(0 2px 8px rgba(0,10,4,.95))!important}
 #app .md-principal .ar-cta-zone > div:last-child{gap:14px}
 #overlay .am-reveal.md-amuleto-show::before{content:""!important;display:block!important}
 #overlay .am-reveal.md-amuleto-show::after{content:""!important;display:block!important}
+#app .ar-combat .ar-stage-name{background:none!important;-webkit-text-fill-color:#f7f9f3!important;color:#f7f9f3!important;filter:none!important;text-shadow:0 1px 2px rgba(0,12,5,.95),0 2px 14px rgba(0,14,6,.9)!important;font-weight:700!important}
