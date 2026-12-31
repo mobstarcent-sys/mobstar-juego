@@ -40,6 +40,7 @@ JM.normalizar = function (s) {
   s.config = Object.assign(JM.configBase(), s.config || {});
   s.config.trofeos = Object.assign(JM.configBase().trofeos, s.config.trofeos || {});
   s.config.tiemposCofreMin = Object.assign(JM.configBase().tiemposCofreMin, s.config.tiemposCofreMin || {});
+  if (!Array.isArray(s.equipo) || !s.equipo.length) s.equipo = [{ id: 'per_dueno', nombre: 'Mobstar', rol: 'dueno', sucursalId: 'suc_centro', activo: true, ajustePuntos: 0 }, { id: 'per_asesor', nombre: 'Mario', rol: 'asesor', sucursalId: 'suc_centro', activo: true, ajustePuntos: 0 }];
   s.juego = s.juego || {};
   (s.equipo || []).forEach(p => { if (!s.juego[p.id]) s.juego[p.id] = JM.perfilJuegoVacio(); });
   s.partidas = s.partidas || [];
@@ -47,6 +48,38 @@ JM.normalizar = function (s) {
   s.premios = s.premios || JM.premiosBase();
   s.canjes = s.canjes || [];
   s.equipos = s.equipos || [];
+  // Purga automática de datos de ejemplo viejos en localStorage (sin tocar trofeos ni pagos reales)
+  const teniaEjemplos = !!s.ejemploActivo || !s.modoReal ||
+    (s.ventas || []).some(x => x && x.ejemplo) ||
+    (s.equipos || []).some(x => x && x.ejemplo);
+  if (teniaEjemplos) {
+    const eraModoEjemplo = !s.modoReal || !!s.ejemploActivo;
+    s.ventas = (s.ventas || []).filter(x => x && !x.ejemplo);
+    s.gastos = (s.gastos || []).filter(x => x && !x.ejemplo);
+    s.movimientos = (s.movimientos || []).filter(x => x && !x.ejemplo);
+    s.apartados = (s.apartados || []).filter(x => x && !x.ejemplo);
+    s.equipos = (s.equipos || []).filter(x => x && !x.ejemplo);
+    s.cumplidos = (s.cumplidos || []).filter(x => x && !x.ejemplo);
+    s.partidas = (s.partidas || []).filter(x => x && !x.ejemplo);
+    s.feed = (s.feed || []).filter(x => x && !x.ejemplo);
+    if (s.personal) {
+      s.personal.gastos = (s.personal.gastos || []).filter(x => x && !x.ejemplo);
+      s.personal.pagosHechos = (s.personal.pagosHechos || []).filter(x => x && !x.ejemplo);
+      (s.personal.pagos || []).forEach(pg => { if (pg && pg.ambito === 'negocio') pg.ejemplo = false; });
+    }
+    if (eraModoEjemplo) {
+      // Solo limpia los trofeos/monedas sembrados de ejemplo exactos (235/310); nunca borra progreso real
+      const jd = s.juego && s.juego.per_dueno;
+      if (jd && jd.trofeos === 235 && jd.monedas === 280 && jd.xp === 340) s.juego.per_dueno = JM.perfilJuegoVacio();
+      const jm = s.juego && s.juego.per_asesor;
+      if (jm && jm.trofeos === 310 && jm.monedas === 340 && jm.xp === 430) s.juego.per_asesor = JM.perfilJuegoVacio();
+    }
+    s.ejemploActivo = false;
+    s.modoReal = true;
+  }
+  if (!s.equipos.length && JM.INVENTARIO_REAL_BASE) {
+    s.equipos = JM.INVENTARIO_REAL_BASE();
+  }
   return s;
 };
 

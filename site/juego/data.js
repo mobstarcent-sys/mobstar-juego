@@ -223,7 +223,7 @@ JM.configBase = function () {
       quiz: 15
     },
     tiemposCofreMin: { madera: 0.25, plata: 1, oro: 3, magico: 5, clan: 0.1 }, // minutos (cortos para probar; editables)
-    sonido: true,
+    sonido: false,
     nivelesPersona: JSON.parse(JSON.stringify(JM.NIVELES_PERSONA)),
     metasLargo: [
       { id: 'sucursal2', nombre: 'Segunda sucursal', avance: 0 },
@@ -266,7 +266,8 @@ JM.semilla = function () {
   const st = {
     version: 3,
     prngSeed: 20261230,
-    ejemploActivo: true,
+    ejemploActivo: false,
+    modoReal: true,
     sucursales: [{ id: 'suc_centro', nombre: 'Mobstar Center', ciudad: 'Guadalajara', activa: true }],
     equipo: [
       { id: 'per_dueno', nombre: 'Mobstar', rol: 'dueno', sucursalId: 'suc_centro', activo: true, ajustePuntos: 0 },
@@ -280,7 +281,7 @@ JM.semilla = function () {
     gastos: [],
     movimientos: [],
     apartados: [],
-    equipos: JM.equiposEjemplo(),
+    equipos: (JM.INVENTARIO_REAL_BASE ? JM.INVENTARIO_REAL_BASE() : []),
     retos: [],
     penalizaciones: [],
     partidas: [], // log de acciones con trofeos
@@ -292,106 +293,7 @@ JM.semilla = function () {
     config: JM.configBase()
   };
 
-  // Ventas de ejemplo del mes (con precio base y ganancia de Mario)
-  const diasMes = [];
-  for (let i = 1; i < JM.parseD(h).getDate(); i++) diasMes.push(mes + '-' + JM.pad(i));
-  const habiles = diasMes.filter(JM.esHabil);
-  const pick = k => habiles.length ? habiles[Math.min(habiles.length - 1, Math.floor(k * habiles.length))] : JM.addDias(h, -1);
-  const V = [
-    [0.05, 'iPhone 16 Pro', 'm16p', 12800, 12500, 11800, true, 250, 'Transferencia', 'per_asesor', 'venta', true],
-    [0.18, 'iPhone 15 Plus', 'm15', 7000, 7000, 7200, false, 0, 'Efectivo', 'per_asesor', 'venta', false],
-    [0.30, 'iPhone 17 Pro', 'm17p', 18500, 18500, 17600, true, 300, 'Tarjeta', 'per_dueno', 'venta', false],
-    [0.42, 'iPhone 14 Pro', 'm14p', 8200, 7800, 7400, false, 0, 'Transferencia', 'per_asesor', 'venta', true],
-    [0.55, 'iPhone 17', 'm17', 12200, 11900, 11500, false, 0, 'Efectivo', 'per_asesor', 'venta', false],
-    [0.66, 'iPhone 15 Pro Max', 'm15pm', 10500, 10150, 9600, true, 200, 'Transferencia', 'per_asesor', 'encargo', false],
-    [0.78, 'iPhone 16 Plus', 'm16plus', 11900, 11900, 11100, false, 0, 'Tarjeta', 'per_dueno', 'venta', false],
-    [0.90, 'iPhone 17 Pro Max', 'm17pm', 20800, 20350, 19600, true, 350, 'Transferencia', 'per_asesor', 'venta', true]
-  ];
-  V.forEach((v, i) => st.ventas.push({
-    id: 'v_ej' + i, fecha: pick(v[0]), modelo: v[1], modeloId: v[2], precio: v[3], precioBase: v[4], costo: v[5],
-    accesorio: v[6], gananciaAccesorio: v[7], pago: v[8], vendedorId: v[9], tipo: v[10], seguimiento: v[11],
-    sucursalId: 'suc_centro', ejemplo: true
-  }));
-  [
-    [JM.addDias(lunes, -4), 'iPhone 16 Pro Max', 'm16pm', 15900, 15500, 14700, true, 250, 'Transferencia', 'per_asesor', 'venta', true],
-    [JM.addDias(lunes, -3), 'iPhone 15', 'm15', 9400, 9100, 8600, false, 0, 'Efectivo', 'per_asesor', 'venta', false],
-    [lunes, 'iPhone 17 Pro', 'm17p', 18200, 17850, 17100, true, 300, 'Transferencia', 'per_asesor', 'venta', true],
-    [JM.addDias(lunes, 1), 'iPhone 14 Plus', 'm14plus', 7300, 7300, 6800, false, 0, 'Efectivo', 'per_dueno', 'venta', false]
-  ].forEach((v, i) => {
-    if (v[0] <= h && v[0].slice(0, 7) === mes) st.ventas.push({
-      id: 'v_ejs' + i, fecha: v[0], modelo: v[1], modeloId: v[2], precio: v[3], precioBase: v[4], costo: v[5],
-      accesorio: v[6], gananciaAccesorio: v[7], pago: v[8], vendedorId: v[9], tipo: v[10], seguimiento: v[11],
-      sucursalId: 'suc_centro', ejemplo: true
-    });
-  });
-
-  st.gastos.push({ id: 'g_ej1', fecha: pick(0.25), concepto: 'Gasolina', categoria: 'Transporte', monto: 450, sucursalId: 'suc_centro', ejemplo: true });
-  st.gastos.push({ id: 'g_ej2', fecha: pick(0.6), concepto: 'Bolsas y etiquetas', categoria: 'Otros', monto: 180, sucursalId: 'suc_centro', ejemplo: true });
-  st.apartados.push({ id: 'ap_ej1', fecha: JM.addDias(h, -2), modelo: 'iPhone 16 Pro', cliente: 'Cliente de ejemplo', anticipo: 1000, vence: JM.addDias(h, 5), personaId: 'per_asesor', estatus: 'apartado', ejemplo: true });
-
-  // Partidas, cumplidos y cofres de ejemplo para probar todo de inmediato
-  const dPrev = [];
-  for (let d = JM.addDias(lunes, -7); d < h; d = JM.addDias(d, 1)) if (JM.esHabil(d)) dPrev.push(d);
-  const mIds = ['hist_wa', 'hist_ig', 'seg_24h', 'registro', 'quiz'];
-  dPrev.forEach((d, idx) => {
-    mIds.forEach((mid, j) => {
-      if (idx === 1 && j === 2) return;
-      const pl = st.plantillas.find(x => x.id === mid);
-      st.cumplidos.push({ id: JM.uid('c'), plantillaId: mid, personaId: 'per_asesor', fecha: d, puntos: pl.puntos, evidencia: '', ejemplo: true });
-      st.partidas.push({ id: JM.uid('p'), personaId: 'per_asesor', fecha: d, tipo: pl.accion, trofeos: st.config.trofeos[pl.accion] || 10, xp: pl.puntos * 2, detalle: pl.titulo, ejemplo: true });
-    });
-    if (idx % 2 === 0) {
-      st.cumplidos.push({ id: JM.uid('c'), plantillaId: 'dueno_registro', personaId: 'per_dueno', fecha: d, puntos: 15, evidencia: '', ejemplo: true });
-      st.partidas.push({ id: JM.uid('p'), personaId: 'per_dueno', fecha: d, tipo: 'venta', trofeos: 25, xp: 40, detalle: 'Registro diario', ejemplo: true });
-    }
-  });
-
-  // Estado de juego de ejemplo: Dueño (Arena 2) y Mario (Arena 2) con cofres listos para abrir
-  const now = Date.now();
-  st.juego.per_dueno = {
-    trofeos: 235, monedas: 280, gemas: 9, xp: 340,
-    cofres: [
-      { id: 'cf_d1', tipo: 'oro', estado: 'listo', desbloqueaEn: 0, ejemplo: true },
-      { id: 'cf_d2', tipo: 'plata', estado: 'abriendo', desbloqueaEn: now + 45000, ejemplo: true },
-      { id: 'cf_d3', tipo: 'madera', estado: 'bloqueado', desbloqueaEn: 0, ejemplo: true },
-      null
-    ],
-    cartas: {
-      m17pm: { copias: 3, nivel: 2 }, m17p: { copias: 4, nivel: 2 }, m16pm: { copias: 2, nivel: 1 },
-      m16p: { copias: 5, nivel: 2 }, m16plus: { copias: 2, nivel: 1 }, m15: { copias: 4, nivel: 2 },
-      m14p: { copias: 2, nivel: 1 }, m17: { copias: 2, nivel: 1 }
-    },
-    arenasReclamadas: ['a1'], paseReclamado: [1, 2], logros: ['primera_venta', 'combo_pro'],
-    loginRacha: 3, ultimoLogin: JM.addDias(h, -1), clanReclamadoSemana: null
-  };
-  st.juego.per_asesor = {
-    trofeos: 310, monedas: 340, gemas: 11, xp: 430,
-    cofres: [
-      { id: 'cf_m1', tipo: 'magico', estado: 'listo', desbloqueaEn: 0, ejemplo: true },
-      { id: 'cf_m2', tipo: 'plata', estado: 'listo', desbloqueaEn: 0, ejemplo: true },
-      { id: 'cf_m3', tipo: 'madera', estado: 'bloqueado', desbloqueaEn: 0, ejemplo: true },
-      null
-    ],
-    cartas: {
-      m17pm: { copias: 2, nivel: 1 }, m17p: { copias: 5, nivel: 2 }, m16p: { copias: 4, nivel: 2 },
-      m15pm: { copias: 1, nivel: 1 }, m15: { copias: 3, nivel: 2 }, m14p: { copias: 2, nivel: 1 },
-      m17: { copias: 3, nivel: 2 }, m17air: { copias: 1, nivel: 1 }
-    },
-    arenasReclamadas: ['a1'], paseReclamado: [1, 2, 3], logros: ['primera_venta', 'seg_10', 'combo_pro'],
-    loginRacha: 4, ultimoLogin: JM.addDias(h, -1), clanReclamadoSemana: null
-  };
-
-  st.feed = [
-    { id: 'f1', fecha: h, texto: 'Mario cerró venta de iPhone 17 Pro con accesorio (+40 trofeos)', personaId: 'per_asesor', ejemplo: true },
-    { id: 'f2', fecha: JM.addDias(h, -1), texto: 'Mobstar desbloqueó Arena 2 · Gastos Cubiertos', personaId: 'per_dueno', ejemplo: true },
-    { id: 'f3', fecha: JM.addDias(h, -1), texto: 'Mario subió su carta iPhone 16 Pro a Nivel 2', personaId: 'per_asesor', ejemplo: true },
-    { id: 'f4', fecha: JM.addDias(h, -2), texto: 'Mario logró seguimiento convertido en venta', personaId: 'per_asesor', ejemplo: true }
-  ];
-
-  st.canjes = [
-    { id: 'cj_ej1', fecha: JM.addDias(h, -1), personaId: 'per_asesor', premioId: 'pr_libre', premioNombre: 'Medio día libre con goce de sueldo', monedas: 400, costoPesos: 0, requiereFondo: false, estatus: 'pendiente', ejemplo: true }
-  ];
-
+  // Sin datos de ejemplo: inicia con inventario real y ventas reales en cero.
   return st;
 };
 })(window.JM);

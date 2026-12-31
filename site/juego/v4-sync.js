@@ -271,6 +271,15 @@ function definiciones(p) {
     filtroLocal: x => dueno || x.personaId === p.id,
     puedeEscribir: (id, row) => dueno || (row && row.persona_id === p.id)
   }));
+  defs.push(coleccion('batallasArena', 'juego_misiones', () => S.partidas, [
+    ['personaId','persona_id','s',''], ['fecha','fecha','s',''],
+    ['tipo','clase','s','batalla_arena'], ['refId','ref_id','s',''],
+    ['trofeos','trofeos','n',0], ['xp','xp','n',0], ['detalle','detalle','s','']
+  ], {
+    filtroLocal: x => x && !x.ejemplo && x.tipo === 'batalla_arena' && x.personaId === p.id,
+    filtroRemoto: row => row && row.clase === 'batalla_arena' && (dueno || row.persona_id === p.id),
+    puedeEscribir: (id, row) => row && row.persona_id === p.id
+  }));
   return defs;
 }
 
@@ -336,6 +345,75 @@ async function ejecutarSync(silencioso) {
       try { JM.empezarDatosReales(); } finally { aplicandoNube = false; }
       cambio = true;
     }
+    // Sincroniza inventario real (18 productos) desde Supabase sin exponer costos a Mario
+    try {
+      const basePorId = {};
+      if (JM.INVENTARIO_REAL_BASE) JM.INVENTARIO_REAL_BASE().forEach(x => { basePorId[x.id] = x; });
+      if (p.rol === 'dueno') {
+        const prods = await leerTabla('productos', '&estado=eq.activo');
+        if (Array.isArray(prods) && prods.length) {
+          S.equipos = prods.map(row => {
+            const d = row.data || {};
+            const base = basePorId[row.id] || {};
+            const foto = (Array.isArray(d.fotos) && d.fotos[0]) || base.img || 'img/campana/c10-cuadrado.jpg';
+            return {
+              id: row.id,
+              nombre: d.nombre || base.nombre || row.id,
+              modelo: d.nombre || d.modelo || base.nombre || row.id,
+              capacidad: d.capacidad || base.capacidad || '',
+              color: d.color || base.color || '',
+              precio: numero(d.precio) || base.precio || 0,
+              stock: numero(d.stock) || 1,
+              categoria: d.categoria || base.categoria || 'celulares',
+              consigna: !!d.consigna,
+              compania: d.compania || base.compania || '',
+              bateria: d.bateria != null ? d.bateria : (base.bateria ?? null),
+              garantia: base.garantia || (d.garantiaDias ? d.garantiaDias + ' días' : ''),
+              img: base.img || foto,
+              foto: foto,
+              fechaEntrada: String(d.creado || '2026-12-30').slice(0, 10),
+              estatus: 'disponible',
+              metaSeguro: base.metaSeguro !== undefined ? base.metaSeguro : !/sin señal|imei reportado/i.test(String(d.descripcion || '')),
+              ejemplo: false
+            };
+          });
+          cambio = true;
+        }
+      } else {
+        const catRes = await JM.sbRpc('catalogo_empleado', {});
+        if (catRes.ok && Array.isArray(catRes.data) && catRes.data.length) {
+          const vistos = new Map();
+          catRes.data.forEach(c => {
+            const pid = c.producto_id;
+            const base = basePorId[pid] || {};
+            if (vistos.has(pid)) { vistos.get(pid).stock += 1; return; }
+            vistos.set(pid, {
+              id: pid,
+              nombre: c.nombre || base.nombre || pid,
+              modelo: c.nombre || c.modelo || base.nombre || pid,
+              capacidad: c.capacidad || base.capacidad || '',
+              color: c.color || base.color || '',
+              precio: numero(c.precio_publico) || base.precio || 0,
+              stock: 1,
+              categoria: c.categoria || base.categoria || 'celulares',
+              consigna: /^inv20261230-c/.test(pid),
+              compania: (c.compania || base.compania || '').trim(),
+              bateria: c.bateria != null ? c.bateria : (base.bateria ?? null),
+              garantia: base.garantia || (c.garantia_dias ? c.garantia_dias + ' días' : ''),
+              img: base.img || c.foto || 'img/campana/c10-cuadrado.jpg',
+              foto: c.foto || base.img || 'img/campana/c10-cuadrado.jpg',
+              fechaEntrada: '2026-12-30',
+              estatus: 'disponible',
+              metaSeguro: base.metaSeguro !== undefined ? base.metaSeguro : !/sin señal|imei reportado/i.test(String(c.descripcion || '')),
+              ejemplo: false
+            });
+          });
+          S.equipos = Array.from(vistos.values());
+          cambio = true;
+        }
+      }
+    } catch (_) {}
+
     if (!S.modoReal) {
       JM.sync.estado = 'conectado';
       JM.sync.ultimoSync = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });

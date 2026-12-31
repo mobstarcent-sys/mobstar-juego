@@ -33,7 +33,7 @@ JM.vistaFinanzas = function (p) {
     const ventasMes = JM.S.ventas.filter(v => JM.mesDe(v.fecha) === JM.mesDe(JM.hoy())).length;
     const C = 2 * Math.PI * 46;
     const lentos = JM.equiposLentos();
-    const disp = JM.S.equipos.filter(e => e.estatus === 'disponible');
+    const disp = (JM.inventarioRealActual ? JM.inventarioRealActual() : JM.S.equipos.filter(e => e.estatus === 'disponible' && !e.ejemplo));
     const nDias = JM.num(JM.S.config.diasAlertaEquipo) || 5;
 
     html += '<section class="hero"><div class="kicker fut">Cochinito Mobstar · ' + JM.MESES[new Date().getMonth()] + '</div>' +
@@ -49,9 +49,18 @@ JM.vistaFinanzas = function (p) {
     // Equipos sin vender
     html += '<section class="card ' + (lentos.length ? 'alerta-lenta' : '') + '"><h2 class="fut">Equipos sin vender</h2>' +
       (lentos.length ? '<p style="margin:0 0 8px;font-size:13px"><b>' + lentos.length + ' equipos llevan ' + nDias + ' días o más sin venderse.</b> Muévelos con historias o combo.</p>' : '<p class="muted">Ningún equipo pasa de ' + nDias + ' días.</p>') +
+      '<p class="muted" style="margin:0 0 8px;font-size:12px">' + disp.length + ' productos activos en inventario real.</p>' +
       '<div class="lista">' + disp.map(e => {
-        const d = JM.diasEntre(e.fechaEntrada, JM.hoy());
-        return '<div class="item"><div style="display:flex;gap:8px;align-items:center"><img src="' + e.foto + '" alt="" style="width:36px;height:48px;object-fit:cover;border-radius:7px"><div><b>' + JM.esc(e.modelo) + '</b> ' + (e.ejemplo ? '<span class="ejemplo">Ejemplo</span>' : '') + '<small class="' + (d >= nDias ? 'neg' : '') + '">' + d + ' días sin venderse</small></div></div><button class="check" data-equipo-vendido="' + e.id + '">Vendido</button></div>';
+        const d = JM.diasEntre(e.fechaEntrada || e.fechaIngreso || '2026-12-30', JM.hoy());
+        const foto = e.foto || e.img || 'img/campana/c10-cuadrado.jpg';
+        const nombre = e.nombre || e.modelo;
+        const metaTxt = [
+          e.precio ? JM.money(e.precio) : '',
+          e.stock > 1 ? e.stock + ' pzas' : '',
+          e.consigna ? 'Consigna' : 'Propio',
+          d + ' d'
+        ].filter(Boolean).join(' · ');
+        return '<div class="item"><div style="display:flex;gap:8px;align-items:center"><img src="' + JM.esc(foto) + '" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;flex:0 0 40px"><div><b>' + JM.esc(nombre) + '</b><small class="' + (d >= nDias ? 'neg' : '') + '">' + JM.esc(metaTxt) + '</small></div></div><button class="check" data-equipo-vendido="' + JM.esc(e.id) + '">Vendido</button></div>';
       }).join('') + '</div>' +
       '<details style="margin-top:8px"><summary>Agregar equipo disponible</summary><label for="eq_modelo">Modelo</label><input id="eq_modelo" placeholder="iPhone 16 Pro 128 GB"><label for="eq_fecha">Fecha de entrada</label><input id="eq_fecha" type="date" value="' + JM.hoy() + '"><button class="btn sec" style="margin-top:8px" data-accion="agregar-equipo">Agregar</button></details></section>';
 
