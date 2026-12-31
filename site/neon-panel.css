@@ -1,0 +1,68 @@
+/* Mobstar Panel Preview - Marco oscuro neón morado & negro alrededor de Juego */
+body.neon-juego-shell,
+body.emp-modo.neon-juego-shell{
+  background:#07050F!important;
+  color:#F6F2FF!important;
+}
+body.neon-juego-shell header.top{
+  background:linear-gradient(180deg,#080512 0%,#120A26 100%)!important;
+  border-bottom:1px solid rgba(168,85,247,.38)!important;
+  box-shadow:0 6px 24px rgba(124,58,237,.22)!important;
+}
+body.neon-juego-shell #tabs{border-top:1px solid rgba(168,85,247,.2)!important}
+body.neon-juego-shell #tabs button{color:#C1B5E6!important}
+body.neon-juego-shell #tabs button.active{
+  color:#F0ABFC!important;
+  border-bottom-color:#D946EF!important;
+  text-shadow:0 0 12px rgba(232,121,249,.65);
+}
+body.neon-juego-shell main,
+body.neon-juego-shell #v-juego{
+  background:#07050F!important;
+}
+body.neon-juego-shell .juego-bar{
+  background:linear-gradient(135deg,#120A29,#201045)!important;
+  border:1.5px solid rgba(168,85,247,.52)!important;
+  box-shadow:0 0 22px rgba(139,92,246,.32),inset 0 0 14px rgba(168,85,247,.12)!important;
+  border-radius:16px!important;
+  padding:10px 12px!important;
+  margin-bottom:10px!important;
+  display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+body.neon-juego-shell .juego-bar .jbtn{
+  padding:8px 13px;border-radius:11px;font-weight:700;font-size:12px;cursor:pointer;
+  background:rgba(28,17,60,.92);color:#EDE4FF;border:1px solid rgba(168,85,247,.46);
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  transition:transform .13s ease,box-shadow .18s ease;
+}
+body.neon-juego-shell .juego-bar .jbtn:active{transform:scale(.96)}
+body.neon-juego-shell .juego-bar .jbtn.on{
+  background:linear-gradient(135deg,#7C3AED,#C026D3);color:#FFFFFF;
+  border-color:#F0ABFC;box-shadow:0 0 18px rgba(217,70,239,.55);
+}
+body.neon-juego-shell iframe.juego-frame{
+  border:1.5px solid rgba(168,85,247,.45)!important;
+  border-radius:18px!important;
+  background:#07050F!important;
+  box-shadow:0 0 28px rgba(124,58,237,.24)!important;
+}
+/* Marco oscuro neón para el panel de Mario al abrir Juego */
+body.emp-modo.neon-juego-shell .emp-top{
+  background:linear-gradient(180deg,#080512,#140B2C)!important;
+  border-bottom:1px solid rgba(168,85,247,.42)!important;
+  color:#F6F2FF!important;
+}
+body.emp-modo.neon-juego-shell .emp-logo{color:#E9D5FF!important;text-shadow:0 0 14px rgba(192,132,252,.65)}
+body.emp-modo.neon-juego-shell .emp-link{color:#F0ABFC!important}
+body.emp-modo.neon-juego-shell .emp-main{background:#07050F!important}
+body.emp-modo.neon-juego-shell .emp-tabs{
+  background:#0B071A!important;
+  border-top:1px solid rgba(168,85,247,.42)!important;
+  box-shadow:0 -8px 24px rgba(124,58,237,.25)!important;
+}
+body.emp-modo.neon-juego-shell .emp-tabs button{color:#A99CCE!important}
+body.emp-modo.neon-juego-shell .emp-tabs button.on{
+  color:#F0ABFC!important;
+  border-top-color:#D946EF!important;
+  text-shadow:0 0 10px rgba(232,121,249,.6);
+}
