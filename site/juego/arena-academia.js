@@ -10,7 +10,8 @@ function abrirModalOverlay(html) {
   const ov = document.getElementById('overlay');
   if (ov) {
     ov.innerHTML = html;
-    ov.classList.add('open');
+    ov.hidden = false;
+    ov.classList.add('on');
   }
 }
 
