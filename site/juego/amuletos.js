@@ -68,7 +68,7 @@ function describir(a){
  case 'multiplicador':return 'Multiplica los trofeos: +'+a.valor+'% en tu siguiente batalla ganada.';
  case 'racha':return (a.valor===1?'Protege automáticamente tu racha si faltas un día.':'Protege automáticamente tu racha si faltas hasta '+a.valor+' días.');
  case 'extra':return 'Desbloquea una misión extra que da '+a.valor+' trofeos.';
- case 'pista':return a.valor+(a.valor===1?' pista gratis':' pistas gratis')+' para lecciones y exámenes.';
+ case 'pista':return a.valor+(a.valor===1?' pista gratis':' pistas gratis')+' para las lecciones.';
  case 'tiempo':return '+'+a.valor+' minutos para tu siguiente batalla, incluido el tiempo de bonus.';
  }
  return '';
