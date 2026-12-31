@@ -26,17 +26,17 @@ const ARENAS_ESTOICAS = [
     n: 1,
     nombre: 'Arena de la Disciplina',
     min: 0,
-    sub: 'Orden diario, Profit First y control de caja',
+    sub: 'Rutina diaria, orden y proceso administrativo (Fayol)',
     filosofo: 'Marco Aurelio',
     cita: '«Tienes poder sobre tu mente, no sobre los sucesos externos. Date cuenta de esto y encontrarás la fuerza.»',
-    aplicacion: 'No controlas quién pregunta hoy, pero sí controlas separar tus pagos primero, registrar cada peso y cumplir tu rutina diaria.',
+    aplicacion: 'No controlas quién pregunta hoy, pero sí controlas tu rutina, el orden del local y el registro diario en el panel.',
     color: '#a855f7',
     glow: 'rgba(168,85,247,.38)',
     lecciones: [
       {
-        titulo: 'Profit First (Mike Michalowicz) — Prioridad por tu deuda',
-        resumen: 'En vez de gastar primero y ahorrar "si sobra", separas tus compromisos en cuanto entra una venta: abono semanal de deuda ($7,500/sem), renta ($6,500/mes), sueldo de Mario ($1,500/jue) y ganancia/cochinito. Fórmula real: Ventas − Pagos y Ganancia = Lo que puedes gastar.',
-        accion: 'Cada venta que cierres hoy, aparta inmediatamente su parte al sobre de deuda y renta antes de comprar nada.'
+        titulo: 'Rutina diaria disciplinada: abrir, ejecutar, cerrar',
+        resumen: 'La disciplina es hacer lo importante aunque no tengas ganas. En Mobstar se traduce en una rutina fija: abrir con la meta del día y el inventario revisado, trabajar en bloques (contenido a mediodía, seguimiento en la tarde) y cerrar con el registro de ventas, apartados y equipos sin mover en el panel.',
+        accion: 'Escribe hoy tu rutina de 3 momentos (abrir, mediodía, cerrar) y cúmplela aunque el día esté lento.'
       },
       {
         titulo: 'Proceso Administrativo (Henri Fayol)',
@@ -44,29 +44,29 @@ const ARENAS_ESTOICAS = [
         accion: 'Aplica el ciclo de 5 minutos cada mañana al abrir: meta de hoy, stock listo, tarea de Mario y corte al cerrar.'
       },
       {
-        titulo: 'Finanzas básicas y Emprendimiento vs. Negocio vs. Empresa',
-        resumen: 'Un emprendimiento prueba una idea; un negocio ya vende pero depende de ti todo el día; una empresa opera con procesos, métricas y equipo. Tu ganancia real no es el total de la venta: es precio público menos costo del equipo y gastos fijos.',
-        accion: 'Revisa siempre tu punto de equilibrio mensual y registra cada venta en el panel para medir tu margen real.'
+        titulo: 'Emprendimiento vs. Negocio vs. Empresa',
+        resumen: 'Un emprendimiento prueba una idea; un negocio ya vende pero depende de ti todo el día; una empresa opera con procesos, métricas y equipo. La disciplina de documentar procesos y medir es lo que convierte un negocio que depende de ti en una empresa.',
+        accion: 'Documenta hoy un proceso repetible (por ejemplo, cómo se revisa y entrega un equipo) para que otra persona pueda hacerlo igual.'
       }
     ],
     taller: {
-      id: 'profit_first_fayol',
-      titulo: 'Taller práctico: Plan semanal Profit First + Control Fayol',
-      intro: 'Define tus montos semanales reales para que cada venta tenga destino claro antes de gastarse.',
+      id: 'rutina_fayol',
+      titulo: 'Taller práctico: Tu rutina diaria con el proceso de Fayol',
+      intro: 'Define qué haces al abrir, a mediodía y al cerrar, y deja tu proceso documentado para que Mario u otro asesor lo repita igual.',
       campos: [
-        { k: 'deuda', label: 'Meta semanal abono de deuda ($)', placeholder: '7500', def: '7500' },
-        { k: 'renta', label: 'Apartado semanal para renta ($6,500/mes ÷ 4)', placeholder: '1625', def: '1625' },
-        { k: 'nomina', label: 'Apartado semanal sueldo Mario ($)', placeholder: '1500', def: '1500' },
-        { k: 'cochinito', label: 'Porcentaje o monto semanal a cochinito', placeholder: '15% de cada ganancia neta', def: '15% de cada ganancia neta' },
-        { k: 'control', label: 'Regla de control Fayol al cerrar el día', placeholder: 'Corte diario a las 6:00 PM en el panel', def: 'Corte diario a las 6:00 PM: revisar ventas, apartados y equipos sin mover.' }
+        { k: 'planear', label: 'Planear · Meta del día al abrir', placeholder: 'Meta de hoy...', def: 'Al abrir (11:00): revisar inventario y precios públicos, definir la meta del día y elegir la batalla de la Arena.' },
+        { k: 'organizar', label: 'Organizar · Qué debe estar listo', placeholder: 'Fotos, equipos cargados...', def: 'Equipos cargados y limpios, fotos y videos listos, guiones del día preparados la noche anterior.' },
+        { k: 'dirigir', label: 'Dirigir y coordinar · Tarea de Mario y contenido', placeholder: 'Tarea de Mario...', def: 'Mario: historias del día, seguimiento a interesados y registro de apartados. Miércoles: grabar 3 Reels.' },
+        { k: 'controlar', label: 'Controlar · Corte al cerrar', placeholder: 'Corte diario...', def: 'Corte diario a las 6:00 PM en el panel: ventas, apartados, equipos sin mover y pendientes para mañana.' },
+        { k: 'proceso', label: 'Proceso documentado hoy (paso a paso)', placeholder: 'Ej. revisión y entrega de un equipo...', def: 'Entrega de equipo: revisar batería, cámaras y estética frente al cliente, entregar nota con garantía y registrar la venta en el panel.' }
       ]
     },
     examen: [
       {
-        q: 'Según el método Profit First de Mike Michalowicz, ¿cuál es el orden correcto al recibir dinero de una venta?',
-        opts: ['Gastar primero y guardar lo que sobre al final del mes', 'Apartar primero pagos fijos, deuda y ganancia; operar con el resto', 'Reinvertir el 100% sin separar renta ni sueldos'],
+        q: '¿Qué describe mejor la disciplina aplicada a la rutina diaria de Mobstar?',
+        opts: ['Trabajar mucho solo cuando hay ánimo o ventas', 'Cumplir la rutina de abrir, ejecutar y cerrar aunque el día esté lento', 'Esperar a que lleguen clientes para empezar'],
         ok: 1,
-        exp: 'Profit First invierte la fórmula tradicional: separas ganancia y compromisos prioritarios (como tu deuda de $7,500/sem y renta) antes de gastar.'
+        exp: 'La disciplina estoica es sostener las acciones correctas todos los días, no solo cuando hay motivación.'
       },
       {
         q: '¿Cuáles son las 5 funciones del proceso administrativo propuestas por Henri Fayol?',
@@ -81,14 +81,14 @@ const ARENAS_ESTOICAS = [
         exp: 'Pasar de negocio a empresa implica documentar procesos, medir finanzas y formar gente (como Mario y nuevos asesores).'
       },
       {
-        q: 'En finanzas básicas de Mobstar, ¿cómo calculas tu ganancia real en un equipo?',
-        opts: ['Es todo el dinero que entra a la caja', 'Precio de venta menos costo del equipo (y descontando gastos del mes)', 'Solo el anticipo de apartado'],
-        ok: 1,
-        exp: 'El ingreso bruto no es ganancia: siempre resta el costo del proveedor/consigna y considera tus gastos fijos.'
+        q: '¿Por qué conviene documentar un proceso (por ejemplo, la entrega de un equipo)?',
+        opts: ['Para que cualquiera del equipo lo haga igual y con la misma calidad', 'Para tener más papeles guardados', 'Porque así se puede cobrar más sin explicación'],
+        ok: 0,
+        exp: 'Un proceso documentado permite delegar y crecer sin que todo dependa del dueño.'
       },
       {
         q: 'Si hoy aplicas la disciplina estoica de Marco Aurelio en Mobstar, ¿en qué enfocas tu energía?',
-        opts: ['En preocuparte porque hoy llovió o hubo pocos mensajes', 'En lo que sí controlas: publicar, dar seguimiento y apartar tus pagos', 'En bajar todos los precios por desesperación'],
+        opts: ['En preocuparte porque hoy llovió o hubo pocos mensajes', 'En lo que sí controlas: tu rutina, publicar y dar seguimiento', 'En bajar todos los precios por desesperación'],
         ok: 1,
         exp: 'La dicotomía del control estoica te mantiene enfocado en acciones diarias medibles, no en factores externos.'
       }
@@ -96,8 +96,81 @@ const ARENAS_ESTOICAS = [
   },
   {
     n: 2,
+    nombre: 'Arena de la Templanza',
+    min: 120,
+    sub: 'Dinero, Profit First, apartar antes de gastar y flujo de caja',
+    filosofo: 'Séneca',
+    cita: '«No es pobre el que tiene poco, sino el que desea más.»',
+    aplicacion: 'La templanza con el dinero es decidir antes de cobrar: apartar deuda, renta, sueldo y ganancia, y no mezclar el dinero del negocio con el personal.',
+    color: '#2dd4bf',
+    glow: 'rgba(45,212,191,.36)',
+    lecciones: [
+      {
+        titulo: 'Profit First (Mike Michalowicz) — Prioridad por tu deuda',
+        resumen: 'En vez de gastar primero y ahorrar "si sobra", separas tus compromisos en cuanto entra una venta: abono semanal de deuda ($7,500/sem), renta ($6,500/mes), sueldo de Mario ($1,500/jue) y ganancia/cochinito. La idea central: Ventas − Ganancia y pagos apartados = Lo que puedes gastar para operar.',
+        accion: 'Cada venta que cierres hoy, aparta inmediatamente su parte para deuda y renta antes de comprar nada.'
+      },
+      {
+        titulo: 'Apartar antes de gastar y controlar impulsos',
+        resumen: 'El impulso de compra aparece justo cuando entra dinero. La templanza estoica propone una pausa: esperar 24 horas antes de cualquier gasto no planeado y preguntarte si acerca el pago de la deuda o solo da gusto momentáneo. Define porcentajes fijos por venta para que la decisión ya esté tomada.',
+        accion: 'Escribe tus porcentajes por venta y aplica la regla de 24 horas a cualquier compra no planeada.'
+      },
+      {
+        titulo: 'Finanzas personales vs. finanzas del negocio y flujo de caja',
+        resumen: 'El dinero del negocio no es tu sueldo: asígnate un monto fijo y no tomes de la caja para gastos personales. El flujo de caja registra lo que entra y sale por semana; puedes tener ganancia en papel y aun así quedarte sin efectivo si no apartas. Revisa cada semana entradas, salidas y saldo disponible.',
+        accion: 'Separa hoy una cuenta o sobre personal y otro del negocio, y haz tu flujo de caja semanal.'
+      }
+    ],
+    taller: {
+      id: 'templanza_profit_first',
+      titulo: 'Taller práctico: Tu reparto Profit First + flujo de caja semanal',
+      intro: 'Define cuánto apartas de cada venta y arma tu flujo de caja de la semana con tus compromisos reales.',
+      campos: [
+        { k: 'deuda', label: 'Meta semanal abono de deuda ($)', placeholder: '7500', def: '7500' },
+        { k: 'renta', label: 'Apartado semanal para renta ($6,500/mes ÷ 4)', placeholder: '1625', def: '1625' },
+        { k: 'nomina', label: 'Apartado semanal sueldo Mario ($)', placeholder: '1500', def: '1500' },
+        { k: 'cochinito', label: 'Porcentaje o monto a ganancia/cochinito', placeholder: '15% de cada ganancia neta', def: '15% de cada ganancia neta' },
+        { k: 'personal', label: 'Monto fijo semanal para gastos personales (sin tomar de la caja)', placeholder: 'Ej. $1,000', def: 'Monto fijo semanal definido el lunes; nada de gastos personales desde la caja del negocio.' },
+        { k: 'flujo', label: 'Flujo de caja de esta semana (entradas − salidas = saldo)', placeholder: 'Entradas, salidas, saldo...', def: 'Entradas: ventas de la semana. Salidas: deuda $7,500 + renta $1,625 + Mario $1,500 + compras de inventario. Saldo: lo que queda para operar.' }
+      ]
+    },
+    examen: [
+      {
+        q: 'Según el método Profit First de Mike Michalowicz, ¿cuál es el orden correcto al recibir dinero de una venta?',
+        opts: ['Gastar primero y guardar lo que sobre al final del mes', 'Apartar primero ganancia, deuda y pagos fijos; operar con el resto', 'Reinvertir el 100% sin separar renta ni sueldos'],
+        ok: 1,
+        exp: 'Profit First invierte la fórmula tradicional: separas ganancia y compromisos prioritarios (como tu deuda de $7,500/sem y renta) antes de gastar.'
+      },
+      {
+        q: '¿Cuál es una buena regla de templanza ante un gasto no planeado cuando acaba de entrar una venta?',
+        opts: ['Comprarlo de inmediato porque hay dinero', 'Esperar 24 horas y revisar si ese gasto acerca tus metas o solo es un impulso', 'Pedir prestado para pagarlo'],
+        ok: 1,
+        exp: 'La pausa evita que el impulso se coma el dinero apartado para deuda, renta y sueldos.'
+      },
+      {
+        q: '¿Por qué conviene separar las finanzas personales de las del negocio?',
+        opts: ['Para saber cuánto gana realmente el negocio y no descapitalizarlo', 'Porque es obligatorio tener muchas cuentas', 'Para no registrar las ventas'],
+        ok: 0,
+        exp: 'Si mezclas el dinero, no sabes si el negocio gana y puedes quedarte sin efectivo para inventario o pagos.'
+      },
+      {
+        q: '¿Qué muestra el flujo de caja?',
+        opts: ['Solo las ventas del año', 'El dinero que entra y sale en un periodo y el saldo disponible', 'El número de seguidores'],
+        ok: 1,
+        exp: 'El flujo de caja te dice si tendrás efectivo para cubrir deuda, renta y sueldos a tiempo.'
+      },
+      {
+        q: 'En finanzas básicas de Mobstar, ¿cómo calculas tu ganancia real en un equipo?',
+        opts: ['Es todo el dinero que entra a la caja', 'Precio de venta menos costo del equipo (y descontando gastos del mes)', 'Solo el anticipo de apartado'],
+        ok: 1,
+        exp: 'El ingreso bruto no es ganancia: siempre resta el costo del proveedor/consigna y considera tus gastos fijos.'
+      }
+    ]
+  },
+  {
+    n: 3,
     nombre: 'Arena del Tiempo',
-    min: 150,
+    min: 280,
     sub: 'Prioridades 80/20, Eisenhower, OKR y Metas SMART',
     filosofo: 'Séneca',
     cita: '«No es que tengamos poco tiempo, sino que perdemos mucho. La vida es suficientemente larga si se invierte bien.»',
@@ -167,9 +240,9 @@ const ARENAS_ESTOICAS = [
     ]
   },
   {
-    n: 3,
-    nombre: 'Arena de la Virtud',
-    min: 350,
+    n: 4,
+    nombre: 'Arena de la Sabiduría',
+    min: 480,
     sub: 'Hábitos atómicos, Covey, Kaizen y tu FODA real',
     filosofo: 'Epicteto',
     cita: '«No expliques tu filosofía; encárnala. La constancia diaria pesa más que un impulso de un solo día.»',
@@ -238,9 +311,9 @@ const ARENAS_ESTOICAS = [
     ]
   },
   {
-    n: 4,
+    n: 5,
     nombre: 'Arena de la Comunicación',
-    min: 600,
+    min: 720,
     sub: 'Oferta Hormozi, Persuasión Cialdini y Negociación Chris Voss',
     filosofo: 'Marco Aurelio',
     cita: '«Habla con claridad, serenidad y verdad: quien aporta certeza no necesita rogar ni regalar su trabajo.»',
@@ -309,9 +382,9 @@ const ARENAS_ESTOICAS = [
     ]
   },
   {
-    n: 5,
+    n: 6,
     nombre: 'Arena de la Expresión',
-    min: 950,
+    min: 1000,
     sub: 'StoryBrand, Jobs to be Done, Nicho y AMAI 2026 en GDL',
     filosofo: 'Séneca',
     cita: '«Quien no sabe a qué puerto navega, ningún viento le es favorable.»',
@@ -380,9 +453,9 @@ const ARENAS_ESTOICAS = [
     ]
   },
   {
-    n: 6,
+    n: 7,
     nombre: 'Arena Publicidad Casi Gratis',
-    min: 1350,
+    min: 1320,
     sub: 'Tendencias 2025–2026: Ganchos 3s, UGC, DM, WhatsApp, GBP e IA (GEO)',
     filosofo: 'Epicteto',
     cita: '«Haz el mejor uso de lo que está en tu poder, y toma lo demás como venga.»',
@@ -450,10 +523,10 @@ const ARENAS_ESTOICAS = [
     ]
   },
   {
-    n: 7,
+    n: 8,
     nombre: 'Arena de la Persistencia',
-    min: 1800,
-    sub: 'Canvas, Matriz BCG, 4P/7P, Lean Startup, Océano Azul y Escala con Asesores',
+    min: 1680,
+    sub: 'Canvas, Matriz BCG, 4P/7P, Lean Startup, Océano Azul y seguimiento constante',
     filosofo: 'Epicteto',
     cita: '«Ninguna cosa grande nace de repente; dale tiempo, sistema y repetición.»',
     aplicacion: 'Construye una empresa que crezca con procesos claros: valida rápido, diferencia tu oferta y forma líderes como Mario para escalar.',
@@ -471,21 +544,21 @@ const ARENAS_ESTOICAS = [
         accion: 'Diseña cada nueva idea como experimento de 7 días con presupuesto mínimo y meta clara.'
       },
       {
-        titulo: 'Escala exponencial: Mario aprende y luego enseña a otros asesores',
-        resumen: 'El cuello de botella del dueño desaparece cuando Mario domina modelos, precios públicos, objeciones y cierre, y usa ese mismo guion para entrenar a nuevos asesores externos con su link personal.',
-        accion: 'Usa el checklist de mentoría de 15 minutos para evaluar y formar al próximo asesor.'
-      }
+        titulo: 'Persistir en el seguimiento post-venta',
+        resumen: 'La mayoría de las ventas se pierde por dejar de dar seguimiento. Persistir es volver a escribir con valor (estado del equipo, accesorio útil, garantía) sin presionar, y pedir reseña y recomendación después de cada entrega. La constancia semanal vence al esfuerzo de un solo día.',
+        accion: 'Haz hoy seguimiento a 5 clientes anteriores: pregunta cómo va su equipo y ofréceles un accesorio compatible o que te recomienden.'
+      },
     ],
     taller: {
       id: 'canvas_bcg_escala',
       titulo: 'Taller práctico: Business Model Canvas + Matriz BCG + Plan Lean de Mobstar',
-      intro: 'Tu mapa ejecutivo de 1 hoja para dirigir las 4 líneas y escalar la red de asesores.',
+      intro: 'Tu mapa ejecutivo de 1 hoja para dirigir las 4 líneas y sostener el crecimiento con seguimiento.',
       campos: [
         { k: 'canvas_vp', label: 'Canvas · Propuesta de valor + Segmento + Canales', placeholder: 'iPhones revisados con garantía...', def: 'Propuesta: iPhones revisados con garantía escrita y entrega inmediata en GDL. Segmento: C+ y C en GDL/Zapopan. Canales: Reels, Marketplace, Google/IA → cierre en WhatsApp y tienda física.' },
         { k: 'canvas_ing', label: 'Canvas · Fuentes de ingreso y estructura de costos', placeholder: 'Venta directa, combos, encargos ($1,000), asesores...', def: 'Ingresos: venta inmediata, combos con accesorios, encargos con $1,000 de apartado y red de asesores. Costos clave: renta $6,500, nómina Mario $1,500/sem, abono deuda $7,500/sem.' },
         { k: 'bcg', label: 'Matriz BCG de tus 4 líneas (Celulares, Accesorios, Ropa, Fitness)', placeholder: 'Vaca/Estrella: Celulares...', def: 'Estrella/Vaca: Celulares seminuevos (flujo principal). Estrella margen: Accesorios en combo. Interrogación 1: Mobstar Clothes (validar con preventa Lean). Interrogación 2: Fitness (probar demanda antes de meter capital).' },
         { k: 'lean', label: 'Experimento Lean Startup de 7 días (sin quemar capital)', placeholder: 'Preventa de 10 piezas...', def: 'Experimento 7 días: lanzar 3 diseños de Mobstar Clothes en historias/WhatsApp con apartado; solo producir si hay ≥8 interesados confirmados.' },
-        { k: 'asesor', label: 'Checklist para que Mario entrene a un asesor nuevo', placeholder: '1) Catálogo y precios públicos...', def: '1) Dominar precios públicos fijos y regla Meta. 2) Practicar 3 respuestas Chris Voss. 3) Compartir catálogo con link personal. 4) Cerrar su primer encargo con $1,000 de apartado.' }
+        { k: 'seguimiento', label: 'Plan de seguimiento post-venta de esta semana', placeholder: 'A quién escribir y qué decir...', def: 'Escribir a 5 clientes anteriores: preguntar cómo va su equipo, ofrecer accesorio compatible y pedir reseña en Google y recomendación.' },
       ]
     },
     examen: [
@@ -514,10 +587,82 @@ const ARENAS_ESTOICAS = [
         exp: 'En Mobstar, las Personas (tú y Mario), Procesos (revisión/seguimiento) y Evidencia física (tienda limpia y nota de garantía) cierran la venta.'
       },
       {
-        q: '¿Cuál es el paso clave para que Mario pueda entrenar a otros asesores y escalar Mobstar?',
-        opts: ['Que improvise cada día sin guía', 'Dominar primero el sistema (modelos, objeciones, cierre) y replicarlo con un checklist práctico paso a paso', 'Darles el costo del proveedor'],
+        q: '¿Qué acción refleja mejor la persistencia después de una venta?',
+        opts: ['No volver a contactar al cliente para no molestar', 'Dar seguimiento con valor, pedir reseña y recomendación, y repetirlo cada semana', 'Esperar a que el cliente regrese solo'],
         ok: 1,
-        exp: 'Primero se domina la ejecución, luego se enseña con un método repetible sin exponer información sensible.'
+        exp: 'El seguimiento constante genera recompra, reseñas y referidos sin pagar publicidad.'
+      }
+    ]
+  },
+  {
+    n: 9,
+    nombre: 'Arena del Liderazgo',
+    min: 2100,
+    sub: 'Formar asesores, delegar con sistemas, retroalimentación, cultura y red de revendedores',
+    filosofo: 'Marco Aurelio',
+    cita: '«Lo que no beneficia al enjambre, tampoco beneficia a la abeja.»',
+    aplicacion: 'Liderar es hacer crecer a otros: Mario aprende, luego enseña a nuevos asesores, y la red de revendedores crece con reglas claras y buen trato.',
+    color: '#f59e0b',
+    glow: 'rgba(245,158,11,.38)',
+    lecciones: [
+      {
+        titulo: 'Formar y guiar asesores: Mario aprende y luego enseña',
+        resumen: 'Un asesor nuevo aprende mejor con un método: observar, practicar y recibir corrección. Mario primero domina modelos, precios públicos, objeciones y cierre; después acompaña a otros asesores con el mismo checklist, sin compartir costos de proveedor.',
+        accion: 'Agenda esta semana una sesión de 15 minutos donde Mario explique un modelo y practique una objeción.'
+      },
+      {
+        titulo: 'Delegar con sistemas y dar retroalimentación',
+        resumen: 'Delegar no es soltar la tarea: es entregar resultado esperado, proceso, fecha y forma de revisar. La retroalimentación útil es específica, oportuna y respetuosa: primero lo que salió bien, luego una mejora concreta y el siguiente paso acordado.',
+        accion: 'Delega hoy una tarea a Mario con resultado, proceso y hora de revisión, y dale retroalimentación al final del día.'
+      },
+      {
+        titulo: 'Cultura del equipo y red de revendedores',
+        resumen: 'La cultura es lo que el equipo hace cuando nadie lo supervisa: trato honesto, precio público fijo, garantía clara y registro en el panel. La red de revendedores crece si cada asesor tiene reglas claras, comisión justa, su link personal y reconocimiento por resultados.',
+        accion: 'Escribe 5 reglas de cultura Mobstar y el plan para sumar 2 revendedores este mes.'
+      }
+    ],
+    taller: {
+      id: 'liderazgo_asesores',
+      titulo: 'Taller práctico: Plan para formar asesores y crecer la red de revendedores',
+      intro: 'Define cómo Mario aprende, cómo enseña y cómo delegas con sistemas.',
+      campos: [
+        { k: 'formar', label: 'Plan de formación de Mario (qué domina y qué practica)', placeholder: 'Modelos, objeciones, cierre...', def: 'Semana 1: modelos y precios públicos. Semana 2: objeciones y respuestas anti-descuento. Semana 3: cierre y registro de venta en el panel.' },
+        { k: 'delegar', label: 'Tarea delegada con sistema (resultado, proceso, revisión)', placeholder: 'Tarea...', def: 'Historias diarias: 3 historias con producto real y precio público, proceso en checklist, revisión a las 6:00 PM.' },
+        { k: 'feedback', label: 'Retroalimentación de hoy (bien + mejora + siguiente paso)', placeholder: 'Lo que salió bien...', def: 'Bien: contestó rápido a los clientes. Mejora: mencionar garantía escrita. Siguiente paso: practicar mañana con 2 clientes.' },
+        { k: 'cultura', label: '5 reglas de cultura Mobstar', placeholder: '1) ...', def: '1) Precio público fijo. 2) Honestidad sobre el estado del equipo. 3) Garantía por escrito. 4) Registrar todo en el panel. 5) Seguimiento después de cada venta.' },
+        { k: 'red', label: 'Plan para sumar revendedores este mes', placeholder: 'Meta y acciones...', def: 'Sumar 2 revendedores: invitar a conocidos que venden, explicar comisión y link personal, capacitarlos con el checklist de Mario.' }
+      ]
+    },
+    examen: [
+      {
+        q: '¿Cuál es el orden correcto para que Mario pueda enseñar a otros asesores?',
+        opts: ['Enseñar desde el primer día sin practicar', 'Dominar primero modelos, objeciones y cierre, y luego enseñar con un checklist', 'Dejar que cada asesor invente su método'],
+        ok: 1,
+        exp: 'Primero se domina la ejecución; después se replica con un método claro.'
+      },
+      {
+        q: '¿Qué significa delegar con sistemas?',
+        opts: ['Pasar la tarea sin explicar nada', 'Entregar resultado esperado, proceso, fecha y forma de revisión', 'Hacer todo tú mismo'],
+        ok: 1,
+        exp: 'Un sistema permite que la tarea se haga bien sin depender de que el dueño esté presente.'
+      },
+      {
+        q: '¿Cómo es una retroalimentación útil para un asesor?',
+        opts: ['General y frente a los clientes', 'Específica, oportuna y respetuosa: lo que salió bien, una mejora concreta y el siguiente paso', 'Solo señalar errores'],
+        ok: 1,
+        exp: 'La retroalimentación específica ayuda a mejorar sin desmotivar.'
+      },
+      {
+        q: '¿Qué es la cultura de un equipo?',
+        opts: ['Un cartel en la pared', 'Lo que el equipo hace cuando nadie lo supervisa', 'El número de empleados'],
+        ok: 1,
+        exp: 'La cultura se nota en las decisiones diarias: honestidad, precio fijo, garantía y registro.'
+      },
+      {
+        q: '¿Qué ayuda a que crezca la red de revendedores de Mobstar?',
+        opts: ['Reglas claras, comisión justa, link personal y reconocimiento', 'Cambiar las reglas cada semana', 'No darles catálogo'],
+        ok: 0,
+        exp: 'Reglas claras y un beneficio justo motivan a los revendedores a vender de forma constante.'
       }
     ]
   }
@@ -566,7 +711,14 @@ function getAcadState(pid) {
       tryhard: { pasos: [false, false, false, false, false], ventasCerradas: 0, dorada: false, completada: false, fecha: null }
     };
   }
-  return JM.S.academia[pid];
+  const st = JM.S.academia[pid];
+  if (!st.v9 && st.examenes) {
+    const viejos = st.examenes, nuevos = {};
+    Object.keys(viejos).forEach(k => { const n = Number(k); nuevos[n >= 2 && n <= 7 ? n + 1 : n] = viejos[k]; });
+    st.examenes = nuevos;
+  }
+  st.v9 = true;
+  return st;
 }
 
 function registrarActividadRacha(pid) {
@@ -583,20 +735,38 @@ function registrarActividadRacha(pid) {
 }
 
 /* Reemplazar JM.ARENAS con las 7 Arenas Estoicas para que todo el juego las comparta */
-JM.ARENAS = ARENAS_ESTOICAS.map(a => ({ n: a.n, num: a.n, nombre: a.nombre, min: a.min, trofeos: a.min, sub: a.sub, nota: a.sub }));
+JM.ARENAS = ARENAS_ESTOICAS.map(a => ({ id: 'a' + a.n, n: a.n, num: a.n, nombre: a.nombre, min: a.min, trofeos: a.min, sub: a.sub, nota: a.sub, hito: a.sub, premio: { monedas: 40 + a.n * 30, gemas: 2 + a.n, cofre: a.n < 3 ? 'madera' : a.n < 6 ? 'plata' : a.n < 9 ? 'oro' : 'magico' } }));
 JM.ARENAS_ESTOICAS = ARENAS_ESTOICAS;
 JM.MISION_TRYHARD = MISION_TRYHARD;
 
 /* Ilustracion SVG para Arena 7 (Persistencia) y colores propios para las 7 Arenas Estoicas */
-const origIlust = JM.ilustracionArena;
+JM.paisajeArena = function (n, tipo) {
+  const k = Math.max(1, Math.min(ARENAS_ESTOICAS.length, Number(n) || 1));
+  return 'img/arenas/arena-' + k + '-' + (tipo || 'h') + '.webp';
+};
+JM.islaArena = function (n) {
+  const k = Math.max(1, Math.min(ARENAS_ESTOICAS.length, Number(n) || 1));
+  return 'img/arenas/isla-' + k + '.webp';
+};
 JM.ilustracionArena = function (n) {
   const a = ARENAS_ESTOICAS[(n - 1)] || ARENAS_ESTOICAS[0];
-  const baseIdx = ((n - 1) % 6) + 1;
-  let svg = origIlust ? origIlust(baseIdx) : '';
-  if (svg) {
-    svg = svg.replace(/ARENA d+ · [A-ZÁÉÍÓÚÑ0-9 ]+/, 'ARENA ' + a.n + ' · ' + a.nombre.replace(/^Arenas+(des+las+|dels+)?/i, '').toUpperCase());
-  }
-  return svg;
+  const ave = '<svg viewBox="0 0 36 14" aria-hidden="true"><path d="M1 8c5-6 9-5 16 0 7-5 11-6 18 0-6-2-11-1-18 3C10 7 5 6 1 8z"/></svg>';
+  return '<div class="isla-escena" data-isla="' + a.n + '">' +
+    '<picture class="ar-paisaje-pic">' +
+    '<source media="(min-width: 700px)" srcset="' + JM.paisajeArena(a.n, 'h') + '">' +
+    '<img class="ar-paisaje-img" src="' + JM.paisajeArena(a.n, 'v') + '" alt="" loading="lazy" decoding="async">' +
+    '</picture>' +
+    '<span class="isla-niebla" aria-hidden="true"></span>' +
+    '<span class="isla-luz" aria-hidden="true"></span>' +
+    '<div class="isla-mundo">' +
+      '<span class="isla-sombra" aria-hidden="true"></span>' +
+      '<img class="isla-img" src="' + JM.islaArena(a.n) + '" alt="' + JM.esc(a.nombre) + ': diorama flotante" loading="lazy" decoding="async">' +
+    '</div>' +
+    '<span class="isla-ave isla-ave-1">' + ave + '</span>' +
+    '<span class="isla-ave isla-ave-2">' + ave + '</span>' +
+    '<span class="isla-ave isla-ave-3">' + ave + '</span>' +
+    '<span class="ar-paisaje-cap">ARENA ' + a.n + ' · ' + JM.esc(a.nombre.toUpperCase()) + '</span>' +
+  '</div>';
 };
 
 /* ---------- 4. Render del Camino estilo Duolingo + Mision Tryhard Dorada ---------- */
@@ -614,7 +784,7 @@ function renderCaminoDuolingo(p, jg) {
   h += '<div class="duo-streak-flame">' + (st.racha || 0) + '</div>';
   h += '<div class="duo-streak-info">';
   h += '<div class="duo-streak-title">Racha diaria: ' + (st.racha || 0) + (st.racha === 1 ? ' día' : ' días') + '</div>';
-  h += '<div class="duo-streak-sub">' + aprobados + '/7 exámenes aprobados · ' + talleresHechos + '/7 talleres guardados' + (th.dorada ? ' · Tryhard DORADA' : '') + '</div>';
+  h += '<div class="duo-streak-sub">' + aprobados + '/' + ARENAS_ESTOICAS.length + ' exámenes aprobados · ' + talleresHechos + '/' + ARENAS_ESTOICAS.length + ' talleres guardados' + (th.dorada ? ' · Tryhard DORADA' : '') + '</div>';
   h += '</div>';
   h += '<button class="arena-mini-btn" data-accion="abrir-tryhard">' + (th.dorada ? '★ Dorada' : 'Tryhard') + '</button>';
   h += '</div>';
@@ -648,7 +818,8 @@ function renderCaminoDuolingo(p, jg) {
     h += '<div class="duo-node-circle" style="border-color:' + ar.color + ';box-shadow:0 0 18px ' + ar.glow + '">';
     h += '<span class="duo-node-num">' + (ex && ex.aprobado ? '✓' : ar.n) + '</span>';
     h += '</div>';
-    h += '<div class="duo-node-card">';
+    h += '<div class="duo-node-card duo-node-paisaje">';
+    h += '<div class="duo-node-art">' + JM.ilustracionArena(ar.n) + '</div>';
     h += '<div class="duo-node-top">';
     h += '<span class="duo-node-tag" style="color:' + ar.color + '">ARENA ' + ar.n + ' · ' + ar.min + ' TROFEOS</span>';
     h += '<span class="duo-node-st">' + (ex && ex.aprobado ? 'Aprobada (' + ex.mejorPct + '%)' : (desbl ? 'Disponible' : 'Faltan ' + (ar.min - jg.trofeos))) + '</span>';
@@ -835,6 +1006,12 @@ function abrirModalTryhard(p) {
 const origVistaArena = JM.vistaArena;
 JM.vistaArena = function (p) {
   let html = origVistaArena(p);
+  try {
+    const jj = JM.juegoDe(p.id);
+    const cur = JM.arenaActual(jj.trofeos).arena;
+    const cn = cur.num || 1;
+    html = html.replace('<div class="ar-wrap">', '<div class="ar-wrap ar-paisaje-fondo" style="--fondo-v:url(\'' + JM.paisajeArena(cn, 'v') + '\');--fondo-h:url(\'' + JM.paisajeArena(cn, 'h') + '\')">' + '<div class="ar-particulas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>');
+  } catch (_) {}
   if (JM.ui.batallaActiva) return html;
 
   const jg = JM.juegoDe(p.id);
@@ -845,7 +1022,7 @@ JM.vistaArena = function (p) {
   html = html.replace(
     '<button class="' + (sub === 'camino' ? 'on' : '') + '" data-arenasub="camino">Arenas</button>',
     '<button class="' + (sub === 'duolingo' ? 'on' : '') + '" data-arenasub="duolingo">Camino</button>' +
-    '<button class="' + (sub === 'camino' ? 'on' : '') + '" data-arenasub="camino">Arenas (7)</button>'
+    '<button class="' + (sub === 'camino' ? 'on' : '') + '" data-arenasub="camino">Arenas (' + ARENAS_ESTOICAS.length + ')</button>'
   );
 
   /* 2) En pestaña Batalla (default): agregar cita estoica de la arena actual + racha y acceso directo a Taller/Examen/Tryhard */
@@ -1090,3 +1267,36 @@ document.addEventListener('input', e => {
 });
 
 })(window.JM);
+
+/* Parallax e inclinación 3D de las islas flotantes */
+(function () {
+  if (window.__islaParallax) return;
+  window.__islaParallax = true;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var activo = null;
+  function mover(e) {
+    var esc = e.target && e.target.closest ? e.target.closest('.isla-escena') : null;
+    if (!esc) {
+      if (activo) { activo.style.setProperty('--px', '0'); activo.style.setProperty('--py', '0'); activo.style.setProperty('--rx', '0deg'); activo.style.setProperty('--ry', '0deg'); activo = null; }
+      return;
+    }
+    activo = esc;
+    var r = esc.getBoundingClientRect();
+    var x = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+    var y = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+    esc.style.setProperty('--px', x.toFixed(3));
+    esc.style.setProperty('--py', y.toFixed(3));
+    esc.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+    esc.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
+  }
+  document.addEventListener('pointermove', mover, { passive: true });
+  document.addEventListener('pointerleave', function () {
+    if (!activo) return;
+    activo.style.setProperty('--px', '0');
+    activo.style.setProperty('--py', '0');
+    activo.style.setProperty('--rx', '0deg');
+    activo.style.setProperty('--ry', '0deg');
+    activo = null;
+  }, true);
+})();

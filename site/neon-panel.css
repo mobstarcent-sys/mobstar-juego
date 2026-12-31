@@ -66,3 +66,22 @@ body.emp-modo.neon-juego-shell .emp-tabs button.on{
   border-top-color:#D946EF!important;
   text-shadow:0 0 10px rgba(232,121,249,.6);
 }
+
+/* Marco cromo / mármol / negro para Juego, sin morado */
+body.neon-juego-shell, body.emp-modo.neon-juego-shell{background:#101210!important;color:#f4f2ee!important}
+body.neon-juego-shell header.top{background:linear-gradient(180deg,#1c1e20,#0e1010)!important;border-bottom:1px solid rgba(210,214,218,.35)!important;box-shadow:0 8px 22px rgba(0,0,0,.35)!important}
+body.neon-juego-shell #tabs{border-top:1px solid rgba(210,214,218,.22)!important}
+body.neon-juego-shell #tabs button{color:#d5d8dc!important}
+body.neon-juego-shell #tabs button.active{color:#f4f6f8!important;border-bottom-color:#d7dbe0!important;text-shadow:none!important}
+body.neon-juego-shell main, body.neon-juego-shell #v-juego{background:#101210!important}
+body.neon-juego-shell .juego-bar{background:linear-gradient(180deg,#2a2d30,#141618)!important;border:1px solid rgba(214,219,224,.38)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 22px rgba(0,0,0,.35)!important}
+body.neon-juego-shell .juego-bar .jbtn{background:linear-gradient(180deg,#3a3e42,#1a1c1e)!important;color:#f2f3f4!important;border:1px solid rgba(220,224,228,.4)!important}
+body.neon-juego-shell .juego-bar .jbtn.on{background:linear-gradient(180deg,#f4f6f8,#b7bec6 55%,#8e969e)!important;color:#111!important;border-color:#f2f4f6!important;box-shadow:inset 0 1px 0 #fff!important}
+body.neon-juego-shell iframe.juego-frame{border:1px solid rgba(214,219,224,.4)!important;background:#101210!important;box-shadow:0 16px 32px rgba(0,0,0,.4)!important}
+body.emp-modo.neon-juego-shell .emp-top{background:linear-gradient(180deg,#1c1e20,#0e1010)!important;border-bottom:1px solid rgba(210,214,218,.35)!important;color:#f4f2ee!important}
+body.emp-modo.neon-juego-shell .emp-logo{color:#f4f6f8!important;text-shadow:none!important}
+body.emp-modo.neon-juego-shell .emp-link{color:#d7dbe0!important}
+body.emp-modo.neon-juego-shell .emp-main{background:#101210!important}
+body.emp-modo.neon-juego-shell .emp-tabs{background:#141618!important;border-top:1px solid rgba(210,214,218,.3)!important;box-shadow:0 -8px 22px rgba(0,0,0,.35)!important}
+body.emp-modo.neon-juego-shell .emp-tabs button{color:#c9ced3!important}
+body.emp-modo.neon-juego-shell .emp-tabs button.on{color:#fff!important;border-top-color:#d7dbe0!important;text-shadow:none!important}

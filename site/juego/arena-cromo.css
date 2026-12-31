@@ -1,0 +1,393 @@
+@font-face{font-family:'Spectre';src:url('fonts/spectre.woff') format('woff');font-weight:400 900;font-display:swap}
+
+:root{
+  --cromo-1:#f7f8fa;
+  --cromo-2:#c5cbd3;
+  --cromo-3:#8b939c;
+  --negro:#0b0c0d;
+  --marmol:#e7e4de;
+  --piedra:#b7b3ab;
+  --verde:#1d4a32;
+}
+body{
+  background:#101210 !important;
+  color:#f3f1ec !important;
+}
+.fut, .ar-stage-name, .ar-victory-title, .duo-node-name, .arena-tier-name, .ar-brand-logo{
+  font-family:'Spectre','Orbitron',sans-serif !important;
+}
+
+/* Títulos en cromo */
+.ar-stage-name, .ar-victory-title, .duo-node-name, .arena-tier-name, .tryhard-title, .ar-next-title{
+  font-family:'Spectre','Orbitron',sans-serif !important;
+  letter-spacing:.08em;
+  background:linear-gradient(180deg,#ffffff 0%,#e6eaee 22%,#9aa3ad 46%,#f4f6f8 58%,#7d858e 78%,#d5dbe1 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent !important;
+  text-shadow:none !important;
+  filter:drop-shadow(0 1px 0 #111) drop-shadow(0 2px 6px rgba(0,0,0,.55));
+}
+
+/* Greca */
+.greca, .ar-brand, .ar-stage, .arena-tier-card, .duo-node-card, .tryhard-card, .ar-victory, .arena-stoic-strip{
+  border-image: none;
+}
+.ar-brand::before, .ar-stage::before, .arena-tier-card::before{
+  content:"";
+  display:block;
+  height:10px;
+  margin:-2px -2px 8px;
+  background:
+    repeating-linear-gradient(90deg,
+      #d7dbe0 0 8px, transparent 8px 10px,
+      #d7dbe0 10px 12px, transparent 12px 18px,
+      #8d949c 18px 20px, transparent 20px 22px);
+  opacity:.85;
+  pointer-events:none;
+}
+
+.ar-brand, .ar-stage, .arena-tier-card, .duo-node-card, .tryhard-card, .duo-streak-bar, .ar-next-card, .arena-card, .ar-road-card{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.18)),
+    url('img/arenas/granito-negro.webp') center/cover !important;
+  border:1px solid rgba(214,219,224,.38) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -2px 0 rgba(0,0,0,.45),
+    0 14px 28px rgba(0,0,0,.38) !important;
+  color:#f4f2ee !important;
+}
+.ar-brand{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.55), rgba(230,228,222,.35)),
+    url('img/arenas/marmol-blanco.webp') center/cover !important;
+  border:1px solid #c9c5bc !important;
+}
+.ar-brand-logo{
+  filter:brightness(0) drop-shadow(0 1px 0 rgba(255,255,255,.7)) !important;
+  width:min(250px,74%);
+}
+.ar-badge-live, .ar-stage-kicker, .duo-node-tag, .arena-tier-top, .arena-tier-num{
+  color:#e8eaed !important;
+  text-shadow:0 1px 2px #000;
+}
+.ar-stage-sub, .duo-node-quote, .arena-tier-sub, .tryhard-sub, .ar-next-meta{
+  color:#e4e0d8 !important;
+}
+
+.tabs{
+  background:linear-gradient(180deg,#2a2d30,#141618) !important;
+  border:1px solid rgba(210,214,218,.35) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+.tabs button{ color:#d5d8dc !important; }
+.tabs button.on{
+  color:#111 !important;
+  background:linear-gradient(180deg,#f4f6f8,#b7bec6 55%,#8e969e) !important;
+  box-shadow:inset 0 1px 0 #fff, 0 2px 0 #3a3e42 !important;
+  text-shadow:none !important;
+}
+
+.ar-battle-btn, .arena-btn-battle, .ar-win-btn{
+  background:linear-gradient(180deg,#f8f9fb 0%,#c9d0d6 38%,#8d959d 52%,#e7ebef 70%,#6f767e 100%) !important;
+  color:#111 !important;
+  border:1px solid #f2f4f6 !important;
+  box-shadow:inset 0 1px 0 #fff, 0 6px 0 #2a2d30, 0 14px 24px rgba(0,0,0,.4) !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.45) !important;
+}
+.ar-battle-btn span, .arena-btn-battle-main{
+  font-family:'Spectre','Orbitron',sans-serif !important;
+  letter-spacing:.12em;
+  color:#111 !important;
+}
+.arena-mini-btn, .ar-snd-btn{
+  background:linear-gradient(180deg,#3a3e42,#1a1c1e) !important;
+  border:1px solid rgba(220,224,228,.45) !important;
+  color:#f2f3f4 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+.arena-bar-fill, .ar-prog-bar i{
+  background:linear-gradient(90deg,#8d959d,#f4f6f8,#6f8f72) !important;
+}
+.ar-trophy-pill, .ar-tag{
+  background:rgba(12,14,14,.55) !important;
+  border-color:rgba(220,224,228,.4) !important;
+  color:#f3f1ec !important;
+}
+
+/* Fondo paisaje: velo oscuro neutro, sin morado */
+.ar-wrap.ar-paisaje-fondo::after{
+  background:
+    linear-gradient(180deg, rgba(8,10,9,.42) 0%, rgba(8,10,9,.62) 48%, rgba(6,8,7,.86) 100%),
+    radial-gradient(90% 50% at 50% 0%, rgba(255,255,255,.10), transparent 70%) !important;
+}
+.ar-particulas i{
+  background:rgba(236,232,214,.8) !important;
+  box-shadow:0 0 8px rgba(220,230,200,.55) !important;
+}
+.ar-particulas i:nth-child(3), .ar-particulas i:nth-child(6){
+  background:rgba(186,206,150,.8) !important;
+}
+
+/* Isla flotante, sin recuadro */
+.ar-art-box, .arena-tier-stage, .duo-node-art, .ar-road-art{
+  position:relative;
+  overflow:visible !important;
+  border:0 !important;
+  background:transparent !important;
+  border-radius:0 !important;
+}
+.ar-art-box{ min-height:0; aspect-ratio:auto; }
+.arena-tier-stage{ aspect-ratio:auto; }
+.duo-node-art{ aspect-ratio:auto; margin:0 0 8px; }
+.ar-art-box::after, .arena-tier-stage::after, .duo-node-art::after{ display:none !important; }
+
+.isla-escena{
+  --px:0; --py:0; --rx:0deg; --ry:0deg;
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  aspect-ratio: 4 / 5;
+  max-height: 560px;
+  overflow:hidden;
+  border-radius:18px;
+  background:#1a3324;
+  box-shadow: inset 0 0 0 1px rgba(230,232,228,.28), 0 18px 36px rgba(0,0,0,.4);
+  perspective: 900px;
+}
+.duo-node-art .isla-escena, .arena-tier-stage .isla-escena{ aspect-ratio: 5 / 4; max-height: 420px; }
+.isla-escena .ar-paisaje-pic, .isla-escena .ar-paisaje-img{
+  position:absolute; inset:0; width:100%; height:100%;
+}
+.isla-escena .ar-paisaje-img{
+  object-fit:cover;
+  transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -8px), 0) scale(1.08);
+  transition: transform .18s ease-out;
+}
+.isla-niebla{
+  position:absolute; left:-10%; right:-10%; bottom:8%; height:42%;
+  z-index:2; pointer-events:none;
+  background: radial-gradient(60% 80% at 50% 80%, rgba(236,240,236,.42), transparent 72%);
+  animation: islaNiebla 16s ease-in-out infinite alternate;
+}
+.isla-luz{
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  background: radial-gradient(42% 28% at 50% 18%, rgba(255,248,230,.28), transparent 70%);
+  animation: islaLuz 9s ease-in-out infinite alternate;
+}
+.isla-mundo{
+  position:absolute;
+  left:50%; top:46%;
+  z-index:3;
+  width:min(78%, 340px);
+  transform: translate(-50%, -50%) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(calc(var(--px) * 8px), calc(var(--py) * 6px), 0);
+  transform-style: preserve-3d;
+  transition: transform .16s ease-out;
+  pointer-events:none;
+}
+.duo-node-art .isla-mundo, .arena-tier-stage .isla-mundo{ width:min(72%, 280px); }
+.isla-img{
+  display:block;
+  width:100%;
+  height:auto;
+  animation: islaFlota 5.6s ease-in-out infinite;
+  filter: drop-shadow(0 18px 16px rgba(0,0,0,.38));
+}
+.isla-sombra{
+  position:absolute;
+  left:18%; right:18%; bottom:2%;
+  height:12%;
+  border-radius:50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.42), transparent 70%);
+  animation: islaSombra 5.6s ease-in-out infinite;
+  z-index:-1;
+}
+@keyframes islaFlota{
+  0%,100%{ transform: translate3d(0,0,0); }
+  50%{ transform: translate3d(0,-12px,0); }
+}
+@keyframes islaSombra{
+  0%,100%{ transform: scale(1); opacity:.7; }
+  50%{ transform: scale(.86); opacity:.42; }
+}
+@keyframes islaNiebla{
+  from{ transform: translate3d(-3%,0,0); opacity:.55; }
+  to{ transform: translate3d(4%,-4%,0); opacity:.9; }
+}
+@keyframes islaLuz{
+  from{ opacity:.55; }
+  to{ opacity:1; }
+}
+.isla-ave{
+  position:absolute;
+  z-index:4;
+  width:28px;
+  height:12px;
+  pointer-events:none;
+  color:#1c1c1c;
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,.35));
+}
+.isla-ave svg{ width:100%; height:100%; fill:currentColor; display:block; }
+.isla-ave-1{ top:18%; left:-8%; animation: aveCruza 11s linear infinite; }
+.isla-ave-2{ top:28%; left:-12%; width:20px; animation: aveCruza 15s linear infinite 3s; opacity:.85; }
+.isla-ave-3{ top:12%; left:-6%; width:16px; animation: aveCruza 18s linear infinite 7s; opacity:.75; }
+@keyframes aveCruza{
+  0%{ transform: translate3d(0,0,0) scaleX(1); }
+  50%{ transform: translate3d(58vw, -16px, 0); }
+  100%{ transform: translate3d(120vw, 8px, 0); }
+}
+.isla-escena .ar-paisaje-cap{
+  z-index:5;
+  font-family:'Spectre','Orbitron',sans-serif !important;
+  color:#f7f5f0 !important;
+  letter-spacing:.14em;
+  text-shadow:0 1px 2px #000, 0 0 10px rgba(0,0,0,.6) !important;
+  background: linear-gradient(90deg, rgba(8,8,8,.55), rgba(8,8,8,.15));
+  padding:4px 8px;
+  border-left:2px solid #d7dbe0;
+}
+
+.ar-victory{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.72), rgba(226,224,218,.55)),
+    url('img/arenas/marmol-blanco.webp') center/cover !important;
+  border:2px solid #c8cdd3 !important;
+  color:#161616 !important;
+  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 #fff !important;
+}
+.ar-victory::before, .ar-victory::after{
+  content:"";
+  position:absolute;
+  top:18px;
+  width:54px; height:90px;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 46%, #8d939a 48% 54%, transparent 56%);
+  opacity:.0;
+}
+.ar-victory-title{ color:transparent !important; }
+.ar-victory-sub{ color:#2a2a2a !important; }
+.ar-rew{
+  background:linear-gradient(180deg,#2c2f32,#121416) !important;
+  border:1px solid rgba(220,224,228,.4) !important;
+}
+.ar-chest-pop{
+  background:linear-gradient(180deg,#f3f4f6,#b9c0c6) !important;
+  border:1px solid #eef0f2 !important;
+  color:#111 !important;
+}
+.ar-spark{ background:#f4f1e6 !important; box-shadow:0 0 10px #d7dbe0 !important; }
+
+/* laureles decorativos en victoria */
+.ar-victory-title::before{
+  content:"❧";
+  display:block;
+  font-size:22px;
+  color:#6d7468;
+  -webkit-text-fill-color:#8a9186;
+  margin-bottom:2px;
+}
+
+@media (max-width: 420px){
+  .isla-escena{ aspect-ratio: 3 / 4; }
+  .isla-mundo{ width:min(86%, 300px); }
+  .isla-ave{ width:22px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .isla-img, .isla-sombra, .isla-niebla, .isla-luz, .isla-ave{ animation:none !important; }
+}
+
+/* Ajustes: isla sin caja, greca real, sin morado en navegación */
+.duo-node-paisaje, .duo-node-card, .arena-tier-card, .ar-stage { overflow: visible !important; }
+.duo-node-art, .arena-tier-stage, .ar-art-box { overflow: visible !important; }
+.isla-escena {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.6;
+  max-height: 620px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 92%, transparent 100%);
+}
+.duo-node-art .isla-escena, .arena-tier-stage .isla-escena {
+  aspect-ratio: 4 / 4.2;
+  max-height: 460px;
+}
+.isla-mundo {
+  top: 42%;
+  width: min(86%, 380px);
+}
+.duo-node-art .isla-mundo, .arena-tier-stage .isla-mundo { width: min(84%, 320px); top: 44%; }
+
+.ar-brand::before, .ar-stage::before, .arena-tier-card::before {
+  height: 14px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'><path d='M1 13 V1 H27 V13 H7 V5 H21 V9 H13' fill='none' stroke='%23d5d9de' stroke-width='1.6'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 28px 14px;
+  opacity: .9;
+}
+.ar-badge-live {
+  color: #1a1c1e !important;
+  background: linear-gradient(180deg, #f7f8fa, #c5cbd3) !important;
+  border: 1px solid #eef0f2 !important;
+}
+.ar-dot { background: #2f6b45 !important; box-shadow: none !important; }
+.nav {
+  background: linear-gradient(180deg, #1c1e20, #0c0d0d) !important;
+  border-top: 1px solid rgba(214,219,224,.35) !important;
+}
+.nav button { color: #c5cbd3 !important; }
+.nav button.on {
+  color: #111 !important;
+  background: linear-gradient(180deg, #f4f6f8, #b7bec6) !important;
+  box-shadow: inset 0 1px 0 #fff !important;
+}
+.duo-node-circle {
+  background: linear-gradient(180deg, #f4f6f8, #9aa3ad) !important;
+  border-color: #e6eaee !important;
+  color: #111 !important;
+  box-shadow: 0 6px 14px rgba(0,0,0,.35) !important;
+}
+.duo-node-num { color: #111 !important; }
+.isla-mundo { top: 50%; width: min(72%, 320px); }
+.duo-node-art .isla-mundo, .arena-tier-stage .isla-mundo { width: min(70%, 290px); top: 50%; }
+.nav, .nav button.on { background-image: none; }
+.nav{
+  background:#0e1010 !important;
+  border-top:1px solid rgba(214,219,224,.35) !important;
+  box-shadow:0 -10px 24px rgba(0,0,0,.45) !important;
+}
+.nav button{ color:#c5cbd3 !important; }
+.nav button.on{
+  color:#111 !important;
+  background:linear-gradient(180deg,#f4f6f8,#b7bec6) !important;
+  box-shadow:inset 0 1px 0 #fff !important;
+}
+.arena-stoic-strip{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.25)), url('img/arenas/granito-negro.webp') center/cover !important;
+  border:1px solid rgba(214,219,224,.4) !important;
+}
+.arena-stoic-top{ color:#e6eaee !important; }
+.arena-stoic-q{ color:#f3f1ec !important; }
+.hoja, .modal .hoja{
+  background:linear-gradient(180deg,#2a2d30,#121416) !important;
+  border-top:1px solid rgba(214,219,224,.4) !important;
+  color:#f4f2ee !important;
+  box-shadow:0 -12px 32px rgba(0,0,0,.5) !important;
+}
+.ar-combat, .ar-step, .ar-kit, .ar-copy-block, .ar-proof, .ar-bcard, .ar-timer-box {
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.22)), url('img/arenas/granito-negro.webp') center/cover !important;
+  border-color: rgba(214,219,224,.32) !important;
+  color: #f4f2ee !important;
+}
+.ar-step { border: 1px solid rgba(214,219,224,.28) !important; }
+.ar-copy-head b, .ar-proof label { color: #e6eaee !important; }
+.ar-copy-btn {
+  background: linear-gradient(180deg, #f4f6f8, #b7bec6) !important;
+  color: #111 !important;
+  border-color: #eef0f2 !important;
+}
+.ar-chip { background: #1a1c1e !important; border-color: rgba(214,219,224,.35) !important; color: #e6eaee !important; }
+.ar-chip.on { background: linear-gradient(180deg, #f4f6f8, #b7bec6) !important; color: #111 !important; }

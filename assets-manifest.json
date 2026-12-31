@@ -21,6 +21,13 @@
     ],
     [
       "binary-assets/arena-fotos.json"
+    ],
+    [
+      "binary-assets/islas-00.txt",
+      "binary-assets/islas-01.txt",
+      "binary-assets/islas-02.txt",
+      "binary-assets/islas-03.txt",
+      "binary-assets/islas-04.txt"
     ]
   ],
   "files": {
@@ -279,6 +286,130 @@
     "juego/img/campana/u-ugreen-cuadrado.jpg": {
       "sha256": "8e02008234bd20cf60816f68245857c9c005ba97ead30cd6afdde822ed948009",
       "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/campana/u-ugreen-cuadrado.jpg"
+    },
+    "juego/img/arenas/arena-1-h.webp": {
+      "sha256": "96f97148c1a4016f7b3e8be461831c9be8a2d09ee8560898738941f8c9f8a5a9",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-1-h.webp"
+    },
+    "juego/img/arenas/arena-1-v.webp": {
+      "sha256": "f02861bb9a77f816958c129dd7e327bf0226d631f47b747e966c452b756b9ecd",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-1-v.webp"
+    },
+    "juego/img/arenas/arena-2-h.webp": {
+      "sha256": "0e136c2467351f82a7e48143b0546bca5a77a5e6c29cb33d9a95e57e6954294c",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-2-h.webp"
+    },
+    "juego/img/arenas/arena-2-v.webp": {
+      "sha256": "55da2fe45c828f42f33be0e0a4cba45c48f889fe788f09a43b1618adcb1a4bf9",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-2-v.webp"
+    },
+    "juego/img/arenas/arena-3-h.webp": {
+      "sha256": "32b7ab7d688b61c3e230ff97da426a89fedd0b792f70f8c94b4480e6075fd8ad",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-3-h.webp"
+    },
+    "juego/img/arenas/arena-3-v.webp": {
+      "sha256": "1ada413b87c915df9bda01b3aec993da1f6e889b7fa40299a80c0402dc5c5b10",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-3-v.webp"
+    },
+    "juego/img/arenas/arena-4-h.webp": {
+      "sha256": "a6e1215072f519e2493ab19b84015228a5c00548cbe74adbec4917a3f08f5184",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-4-h.webp"
+    },
+    "juego/img/arenas/arena-4-v.webp": {
+      "sha256": "c887036252df276916f6044c1723c05cf7046ed35b7b671fd9228a74ead4b121",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-4-v.webp"
+    },
+    "juego/img/arenas/arena-5-h.webp": {
+      "sha256": "832aec9bbff6e57c99dd293f82c61211aa64b34f4a1234523bbac0f1a8e3b8c9",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-5-h.webp"
+    },
+    "juego/img/arenas/arena-5-v.webp": {
+      "sha256": "1e617c7fdba4fedf598070e49003c831e982ba6fb40e111b4a9fff69058f1b12",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-5-v.webp"
+    },
+    "juego/img/arenas/arena-6-h.webp": {
+      "sha256": "189b18cbea788c90b6eebd52e1db3614de45e404812766e5c8143e5e9f2c3369",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-6-h.webp"
+    },
+    "juego/img/arenas/arena-6-v.webp": {
+      "sha256": "904a326ff765f01fe3cf075329717765d33f8bd1374caa68eec7cf6ce4db78cf",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-6-v.webp"
+    },
+    "juego/img/arenas/arena-7-h.webp": {
+      "sha256": "e7bdebd074aaa956710515d8cfb43bfbe7514baf21ffdcf0c986ddb6bf24d20f",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-7-h.webp"
+    },
+    "juego/img/arenas/arena-7-v.webp": {
+      "sha256": "9beffaf7621e1ddcd307466ce7748ae8b0af5c557770546c417706c4b43cd623",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-7-v.webp"
+    },
+    "juego/img/arenas/arena-8-h.webp": {
+      "sha256": "7eee7d9e804731198fa7f5632fd5e096796a4e7a850ce1bbbe8fe19807578f92",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-8-h.webp"
+    },
+    "juego/img/arenas/arena-8-v.webp": {
+      "sha256": "9ecb90a8600b8f81b59d5878e4d712d2e93a5b2968453dc26af383a7dfa9936d",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-8-v.webp"
+    },
+    "juego/img/arenas/arena-9-h.webp": {
+      "sha256": "9f07e8d6a97b173250cc9a78b4e32ab2734f299b211d54b414876e795f52c2f1",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-9-h.webp"
+    },
+    "juego/img/arenas/arena-9-v.webp": {
+      "sha256": "28a36437d32ee1282432b6ae9ffac95ff238b1979ee6263ae8676765864d6e1e",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/arena-9-v.webp"
+    },
+    "juego/img/arenas/cemento-gris.webp": {
+      "sha256": "a787ddeb5cb51ac3cad640d01f14c5358da3c7527f6892d4779578d8a23cffef",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/cemento-gris.webp"
+    },
+    "juego/img/arenas/granito-negro.webp": {
+      "sha256": "347b750d6a6eac2667506368863cc9bf2dbe0bcbd10c478d289e3e5408427329",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/granito-negro.webp"
+    },
+    "juego/img/arenas/isla-1.webp": {
+      "sha256": "d68adb0a1e0820282530ffbae0147400a5ad413914df4603ac1b2ecc3902db59",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/isla-1.webp"
+    },
+    "juego/img/arenas/isla-2.webp": {
+      "sha256": "d81afad1312d4a02072af7333e222ecdae8243fe2196797b5472066f4f3fdcf6",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/isla-2.webp"
+    },
+    "juego/img/arenas/isla-3.webp": {
+      "sha256": "5574bbb5f83d38efb672119adce5b5d5a2a98f7028d0c26a559c70b74cd7e314",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/isla-3.webp"
+    },
+    "juego/img/arenas/isla-4.webp": {
+      "sha256": "697c231d7db3143337bc1134053c42d67ef1768fb3d9dd7a3c87c5b8d4f3277e",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/isla-4.webp"
+    },
+    "juego/img/arenas/isla-5.webp": {
+      "sha256": "dff456b6e5dae14ab2e538c2287234995928661c93add0b4dad90774acaaf3a7",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/isla-5.webp"
+    },
+    "juego/img/arenas/isla-6.webp": {
+      "sha256": "f42d173c27035d81eddb4c8a3a1939b1e0255693c4ed987c23fd7c42b310a31c",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/isla-6.webp"
+    },
+    "juego/img/arenas/isla-7.webp": {
+      "sha256": "d5ff33cbc4832ab9ced908316b7c8d627a88edcf950d68a4f6da5d0fd938fb0f",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/isla-7.webp"
+    },
+    "juego/img/arenas/isla-8.webp": {
+      "sha256": "a065c6565df5573023543adebbc9791616292ff8c73f696345584ff84bbd5c9a",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/isla-8.webp"
+    },
+    "juego/img/arenas/isla-9.webp": {
+      "sha256": "7ba6c96fba5eeefbb89f05c0cddc1d11f8e6671a5d968f35aa086e95261da521",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/isla-9.webp"
+    },
+    "juego/img/arenas/marmol-blanco.webp": {
+      "sha256": "8b8850f14180faf18930b7c4e070eb3e8ea8306f774abec732bfd38897d92d1a",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/img/arenas/marmol-blanco.webp"
+    },
+    "juego/fonts/spectre.woff": {
+      "sha256": "a13290db107ad7e17b3a1e4022ca9e9a3e9d1056e8e306b9006e87fb51f05a20",
+      "url": "https://mobstarcent-sys.github.io/mobstar-juego/juego/fonts/spectre.woff"
     }
   }
 }
