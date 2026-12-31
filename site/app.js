@@ -399,6 +399,21 @@ function movimiento(p, tipo, cantidad, extra = {}) {
   return m;
 }
 /* Entrada / ajuste / merma de producto por cantidad. Nadie toca el stock sin motivo. */
+function ajustarUnidadesAccesorio(p, cambio, pedidoId) {
+  p.unidades = p.unidades || [];
+  for (let n = 0; n < Math.abs(cambio); n++) {
+    if (cambio < 0) {
+      const pedido = pedidoId && db.pedidos.find(o => o.id === pedidoId);
+      const idsPedido = pedido ? pedido.items.filter(i => i.productoId === p.id).flatMap(i => i.unidades || []) : [];
+      const u = p.unidades.find(x => x.estado === 'disponible' && idsPedido.includes(x.id)) || p.unidades.find(x => x.estado === 'disponible');
+      if (u) { u.estado = pedidoId ? 'vendido' : 'baja'; u.pedidoId = pedidoId || null; }
+    } else {
+      const prev = p.unidades.find(x => pedidoId && x.estado === 'vendido' && x.pedidoId === pedidoId);
+      if (prev) { prev.estado = 'disponible'; prev.pedidoId = null; }
+      else p.unidades.push({ id: uid(), nota: '', color: p.color || '', costo: p.costo ?? null, serie: '', estado: 'disponible', bateria: null, entrada: nowISO(), pedidoId: null, condicion: p.condicion || '' });
+    }
+  }
+}
 function ajustarStock(p, tipo, cant, motivo, costo) {
   exigirDueno();
   cant = Math.trunc(num(cant));
@@ -413,6 +428,7 @@ function ajustarStock(p, tipo, cant, motivo, costo) {
     p.costo = nuevoC;
   }
   p.stock = stockDe(p) + signed;
+  if (p.inventarioCarga && !esSerial(p)) ajustarUnidadesAccesorio(p, signed, null);
   p.actualizado = nowISO();
   movimiento(p, tipo, signed, { motivo, costoUnitario: tipo === 'entrada' && num(costo) > 0 ? num(costo) : (Number(p.costo) || 0) });
   log('producto', p.id, TIPOS_MOV[tipo], `${signed > 0 ? '+' : ''}${signed} → stock ${p.stock}`, motivo);
@@ -458,6 +474,7 @@ function syncStock(o, motivoTxt) {
     const p = prodById(pid); if (!p) return;
     const delta = (quiere.q[pid] || 0) - ((tiene.q || {})[pid] || 0);
     if (!delta) return;
+    if (p.inventarioCarga && !esSerial(p)) ajustarUnidadesAccesorio(p, -delta, o.id);
     const it = o.items.find(i => i.productoId === pid);
     p.stock = (Number(p.stock) || 0) - delta;
     movimiento(p, delta > 0 ? 'venta' : tipoRev, -delta, { pedidoId: o.id, folio: o.folio, costoUnitario: it ? it.costo : (Number(p.costo) || 0), motivo: mot });
@@ -1531,7 +1548,7 @@ function renderProductos() {
   const el = $('#v-productos');
   const own = esDueno();
   const subs = [['catalogo', 'Catálogo'], ['unidades', 'Unidades IMEI / serie'], ['movimientos', 'Movimientos'], ['conteo', 'Conteo'], ['kits', 'Kits']];
-  el.innerHTML = `<div class="card"><h2>Productos <small>${plural(db.productos.filter(real).length, 'producto')} · inventario ${own ? 'a costo ' + money0(valorInventario()) : ''}</small></h2>
+  el.innerHTML = `<div class="card"><h2>Productos <small>${plural(db.productos.filter(p => real(p) && !(p.archivado && p.estado === 'descontinuado')).length, 'producto')} · inventario ${own ? 'a costo ' + money0(valorInventario()) : ''}</small></h2>
     <div class="subtabs" id="prodSubs">${subs.map(([k, n]) => `<button data-s="${k}" class="${ui.prodSub === k ? 'on' : ''}">${n}</button>`).join('')}</div><div id="prodBody"></div></div>`;
   $$('#prodSubs button', el).forEach(b => b.onclick = () => { ui.prodSub = b.dataset.s; renderProductos(); });
   ({ catalogo: prodCatalogo, unidades: prodUnidades, movimientos: prodMovs, conteo: prodConteo, kits: prodKits })[ui.prodSub]($('#prodBody', el));
@@ -1540,6 +1557,7 @@ function prodCatalogo(box) {
   const own = esDueno(), f = ui.prodFiltro, q = norm(f.q);
   let arr = db.productos.filter(p => {
     if (f.cat && p.categoria !== f.cat) return false;
+    if (!f.estado && p.archivado && p.estado === 'descontinuado') return false;
     if (f.estado && p.estado !== f.estado) return false;
     if (q && !norm([p.sku, nombreProd(p), p.marca, p.modelo, p.color, p.proveedor, (p.modelosCompatibles || []).join(' '), ...p.unidades.map(u => u.serie)].join(' ')).includes(q)) return false;
     return true;
@@ -1551,13 +1569,13 @@ function prodCatalogo(box) {
   const opt = (v, n, cur) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${n}</option>`;
   box.innerHTML = `<div class="toolbar"><input type="search" id="pcQ" placeholder="Buscar nombre, SKU, IMEI, proveedor…" value="${esc(f.q)}">
     <select id="pcCat">${opt('', 'Todas las categorías', f.cat)}${cfg().categorias.map(c => opt(c.id, esc(c.nombre), f.cat)).join('')}</select>
-    <select id="pcEst">${opt('', 'Todos los estados', f.estado)}${opt('activo', 'Activo', f.estado)}${opt('pausado', 'Pausado', f.estado)}${opt('descontinuado', 'Descontinuado', f.estado)}</select>
+    <select id="pcEst">${opt('', 'Inventario actual', f.estado)}${opt('activo', 'Activo', f.estado)}${opt('pausado', 'Pausado', f.estado)}${opt('descontinuado', 'Archivados / descontinuados', f.estado)}</select>
     <select id="pcAl">${opt('', 'Sin filtro de alerta', f.alerta)}${opt('bajo', 'Stock bajo / agotado', f.alerta)}${opt('parado', 'Stock parado (' + cfg().paradoDias + ' d)', f.alerta)}${own ? opt('sincosto', 'Sin costo', f.alerta) : ''}</select>
     <span class="sp"></span>${own ? `<button class="btn sec sm" id="pcCsv">${ic('download')} CSV</button><button class="btn sm" id="pcNuevo">${ic('plus')} Nuevo producto</button>` : ''}</div>
     ${arr.length ? `<div class="tbl-wrap"><table class="t" id="tblProd"><thead><tr><th>Producto</th><th>Condición</th><th>Estado</th><th class="n">Precio</th>${own ? '<th class="n">Costo</th><th class="n">Margen</th>' : ''}<th class="n">Stock</th><th>Alertas</th><th></th></tr></thead><tbody>${arr.map(({ p, i }) => {
       const mg = Number(p.precio) > 0 && Number(p.costo) > 0 ? (p.precio - costoRef(p)) / p.precio : null;
-      return `<tr class="click" data-prod="${p.id}"><td><span class="prod-name">${esc(nombreProd(p))}</span> ${p.originalidad === 'compatible' ? '<span class="tag">Compatible</span>' : p.originalidad === 'original' ? '<span class="tag dark">Original</span>' : ''}${p.es_prueba ? ' <span class="tag bad">Prueba</span>' : ''}<div class="prod-sub">${esc(p.sku || 'sin SKU')} · ${esc(catById(p.categoria).nombre)}${esSerial(p) ? ' · por IMEI/serie' : ''}${p.proveedor ? ' · ' + esc(p.proveedor) : ''}</div></td>
-      <td class="sub">${esc(p.condicion || '—')}</td><td><span class="tag ${p.estado === 'activo' ? 'ok' : p.estado === 'pausado' ? 'warn' : ''}">${esc(p.estado)}</span></td><td class="n">${money(p.precio)}</td>
+      return `<tr class="click" data-prod="${p.id}"><td><span class="prod-name">${esc(nombreProd(p))}</span> ${p.originalidad === 'compatible' ? '<span class="tag">Compatible</span>' : p.originalidad === 'original' ? '<span class="tag dark">Original</span>' : ''}${p.es_prueba ? ' <span class="tag bad">Prueba</span>' : ''}${p.consigna ? ' <span class="tag info">Consigna</span>' : ''}<div class="prod-sub">${esc(p.sku || 'sin SKU')} · ${esc(catById(p.categoria).nombre)}${esSerial(p) ? ' · por IMEI/serie' : ''}${p.proveedor ? ' · ' + esc(p.proveedor) : ''}</div></td>
+      <td class="sub">${esc(p.condicion || '—')}</td><td><span class="tag ${p.estado === 'activo' ? 'ok' : p.estado === 'pausado' ? 'warn' : ''}">${esc(p.archivado && p.estado === 'descontinuado' ? 'archivado' : p.estado)}</span></td><td class="n">${p.precioPorConfirmar && !(Number(p.precio) > 0) ? 'Precio por confirmar' : (p.precioAproximado ? '~' : '') + money(p.precio)}</td>
       ${own ? `<td class="n">${Number(p.costo) > 0 ? money(Math.round(costoRef(p))) : '<span class="bad">falta</span>'}</td><td class="n">${pct(mg, 0)}</td>` : ''}
       <td class="n"><b>${i.st}</b>${i.libre !== i.st ? `<div class="sub">${i.libre} libres</div>` : ''}</td>
       <td>${i.agotado ? '<span class="tag bad">Agotado</span> ' : i.bajo ? '<span class="tag warn">Reordenar</span> ' : ''}${i.parado ? '<span class="tag">Parado</span> ' : ''}${(p.solicitudes || []).length ? `<span class="tag info">Pedido ${p.solicitudes.length}×</span>` : ''}</td>
@@ -1613,6 +1631,7 @@ function editarProducto(id) {
       <div><label class="f">Garantía (días)</label><input type="number" min="0" step="1" id="ppGar" value="${p.garantiaDias ?? ''}" placeholder="${(() => { const g = cat.garantia === 'equipo' ? cfg().garantiaEquiposDias : cfg().garantiaAccesoriosDias; return g === null || g === undefined || g === '' ? 'sin definir' : 'config: ' + g; })()}" ${ro}></div>
       <div id="ppStockBox">${!cat.serializado && nuevo && own ? `<label class="f">Stock inicial</label><input type="number" min="0" step="1" id="ppStock" value="">` : !cat.serializado ? `<label class="f">Stock</label><div style="padding-top:8px"><b>${stockDe(p)}</b> <span class="muted">· ${stockLibre(prodById(p.id) || p)} libres</span></div>` : ''}</div>
     </div>
+    ${p.inventarioCarga ? '<div class="hint">' + (p.consigna ? '<b>Consigna.</b> ' : '<b>Inventario propio.</b> ') + (own && p.precioAsesor != null ? '<b>Precio de asesor: ' + money(p.precioAsesor) + '</b>. ' : '') + (p.promocion ? 'Promoción: ' + esc(p.promocion.cantidad) + ' por ' + money(p.promocion.precio) + '.' : '') + '</div>' : ''}
     <div class="row"><div><label class="f">Descripción / notas</label><textarea id="ppDesc" ${ro}>${esc(p.descripcion)}</textarea></div></div>
     <div class="sec-t">Fotos <span class="muted" style="letter-spacing:.1em">hasta ${MAX_FOTOS} · se comprimen y guardan en este navegador</span></div>
     <div class="fotos" id="ppFotosBox"></div>
@@ -1719,6 +1738,7 @@ function validarProducto(c, antes, motivo) {
 function unidadEstadoTag(u, p) {
   if (u.estado === 'vendido') { const o = pedById(u.pedidoId); return `<span class="tag">Vendido${o ? ' · ' + esc(o.folio) : ''}</span>`; }
   if (u.estado === 'baja') return `<span class="tag bad">Baja</span>`;
+  if (u.estado === 'archivado') return `<span class="tag">Archivado</span>`;
   const res = db.pedidos.find(o => !SALIDA.has(o.estado) && o.items.some(i => (i.unidades || []).includes(u.id)));
   return res ? `<span class="tag warn">Apartado · ${esc(res.folio)}</span>` : `<span class="tag ok">Disponible</span>`;
 }
@@ -4197,20 +4217,21 @@ function empCatalogo(v) {
   const f = EMP.filtro, q = empNorm(f.q);
   const lista = EMP.catalogo.filter(c => (!q || empNorm([c.nombre, c.modelo, c.capacidad, c.color, c.compania, c.serie_fin].join(' ')).includes(q)) && (!f.cond || c.condicion === f.cond));
   const conds = [...new Set(EMP.catalogo.map(c => c.condicion).filter(Boolean))];
+  const accVisibles = ls => { const vistos = new Set(); return ls.filter(c => { if (!String(c.unidad_id || '').match(/^inv20261230-(ucable|uugreen)-/)) return true; const k = String(c.unidad_id).replace(/-u[^-]*$/, ''); if (vistos.has(k)) return false; vistos.add(k); return true; }); };
   const card = c => `<article class="emp-card emp-prod">
     <div class="emp-prod-f">${empFotoMini(c, 'emp-foto-cat')}</div>
-    <div class="emp-prod-b"><div class="emp-card-t"><b>${esc(c.nombre || c.modelo)}</b>${c.asignado_a_mi ? empTag('Asignado a ti', 'info') : ''}${c.en_venta ? empTag('Venta por confirmar', 'warn') : ''}${c.asignado_otro ? empTag('Asignado a otra persona', 'muted') : ''}</div>
+    <div class="emp-prod-b"><div class="emp-card-t"><b>${esc(c.nombre || c.modelo)}</b>${c.asignado_a_mi ? empTag('Asignado a ti', 'info') : ''}${c.en_venta ? empTag('Venta por confirmar', 'warn') : ''}${c.asignado_otro ? empTag('Asignado a otra persona', 'muted') : ''}${/^inv20261230-(ucable|uugreen)-/.test(String(c.unidad_id || '')) ? empTag(EMP.catalogo.filter(x => String(x.unidad_id).replace(/-u[^-]*$/, '') === String(c.unidad_id).replace(/-u[^-]*$/, '')).length + ' disponibles', 'info') : ''}${/^inv20261230-c[0-9]+-/.test(String(c.unidad_id || '')) ? empTag('Consigna', 'info') : ''}</div>
       <p class="emp-meta">${[c.capacidad, c.color, c.condicion, c.compania ? 'Compañía: ' + c.compania.trim() : '', c.bateria !== null && c.bateria !== undefined ? 'Batería ' + c.bateria + '%' : '', c.serie_fin ? 'IMEI …' + c.serie_fin : ''].filter(Boolean).map(esc).join(' · ')}</p>
       <div class="emp-card-f"><span class="emp-precio">${empMx(c.precio_publico)}<small>precio base · tú pones el precio de venta</small></span>
       <div class="emp-acts"><button class="emp-btn sec" data-det="${esc(c.unidad_id)}">Detalles</button><button class="emp-btn" data-cob="${esc(c.unidad_id)}" ${empVendible(c) ? '' : 'disabled'}>${ic('cash')} Cobrar</button></div></div></div></article>`;
   v.innerHTML = `<div class="sb-home emp-home">
     <div class="emp-head"><h2 class="emp-h">Catálogo</h2><button class="emp-btn" id="ctAgregar">${ic('plus')} Agregar equipo</button></div>
-    <p class="emp-sub">${EMP.catalogo.length} ${EMP.catalogo.length === 1 ? 'equipo disponible' : 'equipos disponibles'} en inventario.</p>
+    <p class="emp-sub">${accVisibles(EMP.catalogo).length === EMP.catalogo.length ? EMP.catalogo.length + (EMP.catalogo.length === 1 ? ' equipo disponible' : ' equipos disponibles') : accVisibles(EMP.catalogo).length + ' productos (' + EMP.catalogo.length + ' piezas)'} en inventario.</p>
     <div class="emp-filtros"><input type="search" id="ctQ" placeholder="Buscar modelo, color, capacidad…" value="${esc(f.q)}">
       <select id="ctCond"><option value="">Todos los estados</option>${conds.map(c => `<option ${c === f.cond ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
-    ${lista.length ? `<div class="emp-grid">${lista.map(card).join('')}</div>` : '<p class="emp-vacio">No hay equipos que coincidan.</p>'}
+    ${lista.length ? `<div class="emp-grid">${accVisibles(lista).map(card).join('')}</div>` : '<p class="emp-vacio">No hay equipos que coincidan.</p>'}
     ${EMP.altas.length ? `<div class="sb-card"><h3>Equipos que agregaste</h3><div class="sb-list">${EMP.altas.slice(0, 20).map(a => { const [t, k] = EMP_EST_ALTA[a.estado] || [a.estado, 'muted']; return `<div class="sb-row emp-row"><span><b>${esc(a.modelo)} ${esc(a.capacidad)} ${esc(a.color)}</b><small>…${esc(a.serie_fin)} · ${empFechaCorta(a.creado)}${a.estado === 'rechazada' && a.motivo ? ' · ' + esc(a.motivo) : ''}</small></span><span class="r"><b>${empMx(a.precio_publico)}</b>${empTag(t, k)}${a.estado === 'pendiente' ? `<button class="emp-link" data-calta="${esc(a.id)}">Cancelar</button>` : ''}</span></div>`; }).join('')}</div></div>` : ''}
-    <button class="btn sec sb-masbtn" id="ctPedir">${ic('inbox')} ¿Un cliente pide algo que no está? Pedir equipo al dueño</button>
+    <button class="btn sec sb-masbtn" id="ctPedir" style="white-space:normal;max-width:100%;height:auto;min-height:44px">${ic('inbox')} ¿Un cliente pide algo que no está? Pedir equipo al dueño</button>
   </div>`;
   $('#ctAgregar', v).onclick = () => empIr('agregar');
   $('#ctPedir', v).onclick = () => empIr('pedir');
