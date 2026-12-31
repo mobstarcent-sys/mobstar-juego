@@ -825,7 +825,7 @@ function abrirModalTryhard(p) {
   abrirModalOverlay(h);
 }
 
-/* ---------- 8. Envolver JM.vistaArena para sumar tabs Camino + Arenas Estoicas + Banner Estoico ---------- */
+/* ---------- 8. Envolver JM.vistaArena para sumar Camino Duolingo + 7 Arenas Estoicas + Banner Estoico ---------- */
 const origVistaArena = JM.vistaArena;
 JM.vistaArena = function (p) {
   let html = origVistaArena(p);
@@ -833,17 +833,17 @@ JM.vistaArena = function (p) {
 
   const jg = JM.juegoDe(p.id);
   const st = getAcadState(p.id);
-  const sub = JM.ui.arenaSub || 'inicio';
+  const sub = JM.ui.arenaSub || 'batalla';
 
-  /* 1) Agregar pestaña "Camino" justo despues de "Batalla" */
+  /* 1) En la barra de pestañas: agregar "Camino" (Duolingo + Tryhard) y actualizar "Arenas (7)" */
   html = html.replace(
-    '<button class="arena-tab' + (sub === 'arenas' ? ' on' : '') + '" data-arenasub="arenas">Arenas</button>',
-    '<button class="arena-tab' + (sub === 'camino' ? ' on' : '') + '" data-arenasub="camino">Camino</button>' +
-    '<button class="arena-tab' + (sub === 'arenas' ? ' on' : '') + '" data-arenasub="arenas">Arenas (7)</button>'
+    '<button class="' + (sub === 'camino' ? 'on' : '') + '" data-arenasub="camino">Arenas</button>',
+    '<button class="' + (sub === 'duolingo' ? 'on' : '') + '" data-arenasub="duolingo">Camino</button>' +
+    '<button class="' + (sub === 'camino' ? 'on' : '') + '" data-arenasub="camino">Arenas (7)</button>'
   );
 
-  /* 2) En pestaña Batalla (inicio): agregar cita estoica de la arena actual + chip de racha y acceso directo a Tryhard */
-  if (sub === 'inicio') {
+  /* 2) En pestaña Batalla (default): agregar cita estoica de la arena actual + racha y acceso directo a Taller/Examen/Tryhard */
+  if (sub === 'batalla') {
     const ar = ARENAS_ESTOICAS.slice().reverse().find(a => jg.trofeos >= a.min) || ARENAS_ESTOICAS[0];
     const stoicStrip =
       '<div class="arena-stoic-strip" style="border-color:' + ar.color + '">' +
@@ -855,12 +855,12 @@ JM.vistaArena = function (p) {
           '<button class="arena-mini-btn' + (st.tryhard && st.tryhard.dorada ? ' is-gold' : '') + '" data-accion="abrir-tryhard">' + (st.tryhard && st.tryhard.dorada ? '★ Tryhard Dorada' : 'Tryhard') + '</button>' +
         '</div>' +
       '</div>';
-    html = html.replace('<div class="arena-next-card">', stoicStrip + '<div class="arena-next-card">');
+    html = html.replace('<div class="ar-next-card">', stoicStrip + '<div class="ar-next-card">');
   }
 
-  /* 3) Si el tab activo es "camino", renderizar Camino Duolingo + Mision Tryhard Dorada */
-  if (sub === 'camino') {
-    const marker = '<div class="arena-tabs">';
+  /* 3) Si el tab activo es "duolingo", renderizar Camino estilo Duolingo + Mision Tryhard Dorada */
+  if (sub === 'duolingo') {
+    const marker = '<div class="ar-tabs">';
     const idx = html.indexOf(marker);
     if (idx >= 0) {
       const endTabs = html.indexOf('</div>', idx) + 6;
@@ -868,9 +868,9 @@ JM.vistaArena = function (p) {
     }
   }
 
-  /* 4) Si el tab activo es "arenas", mostrar las 7 Arenas Estoicas con botones de Leccion+Taller y Examen */
-  if (sub === 'arenas') {
-    const marker = '<div class="arena-tabs">';
+  /* 4) Si el tab activo es "camino" (Arenas 7), mostrar las 7 Arenas Estoicas con botones de Leccion+Taller y Examen */
+  if (sub === 'camino') {
+    const marker = '<div class="ar-tabs">';
     const idx = html.indexOf(marker);
     if (idx >= 0) {
       const endTabs = html.indexOf('</div>', idx) + 6;
