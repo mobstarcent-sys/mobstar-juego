@@ -1,0 +1,1086 @@
+/* Arena Academia Estoica, Camino estilo Duolingo, Mision Tryhard Dorada, Talleres Practicos y Examenes - Mobstar Center */
+window.JM = window.JM || {};
+(function (JM) {
+'use strict';
+
+function personaActiva() {
+  return (JM.persona && JM.ui && JM.ui.persona ? JM.persona(JM.ui.persona) : null) || (JM.S && JM.S.equipo && JM.S.equipo[0]) || null;
+}
+function abrirModalOverlay(html) {
+  const ov = document.getElementById('overlay');
+  if (ov) {
+    ov.innerHTML = html;
+    ov.classList.add('open');
+  }
+}
+
+/* ---------- 1. Las 7 Arenas Tematicas Estoicas con Lecciones, Talleres y Examenes ---------- */
+const ARENAS_ESTOICAS = [
+  {
+    n: 1,
+    nombre: 'Arena de la Disciplina',
+    min: 0,
+    sub: 'Orden diario, Profit First y control de caja',
+    filosofo: 'Marco Aurelio',
+    cita: '«Tienes poder sobre tu mente, no sobre los sucesos externos. Date cuenta de esto y encontrarás la fuerza.»',
+    aplicacion: 'No controlas quién pregunta hoy, pero sí controlas separar tus pagos primero, registrar cada peso y cumplir tu rutina diaria.',
+    color: '#a855f7',
+    glow: 'rgba(168,85,247,.38)',
+    lecciones: [
+      {
+        titulo: 'Profit First (Mike Michalowicz) — Prioridad por tu deuda',
+        resumen: 'En vez de gastar primero y ahorrar "si sobra", separas tus compromisos en cuanto entra una venta: abono semanal de deuda ($7,500/sem), renta ($6,500/mes), sueldo de Mario ($1,500/jue) y ganancia/cochinito. Fórmula real: Ventas − Pagos y Ganancia = Lo que puedes gastar.',
+        accion: 'Cada venta que cierres hoy, aparta inmediatamente su parte al sobre de deuda y renta antes de comprar nada.'
+      },
+      {
+        titulo: 'Proceso Administrativo (Henri Fayol)',
+        resumen: 'Fayol definió 5 funciones clave para cualquier negocio ordenado: Planear (definir meta del día), Organizar (inventario y fotos listas), Dirigir (guiar a Mario), Coordinar (conectar contenido con WhatsApp) y Controlar (medir ventas, gastos y stock en el panel).',
+        accion: 'Aplica el ciclo de 5 minutos cada mañana al abrir: meta de hoy, stock listo, tarea de Mario y corte al cerrar.'
+      },
+      {
+        titulo: 'Finanzas básicas y Emprendimiento vs. Negocio vs. Empresa',
+        resumen: 'Un emprendimiento prueba una idea; un negocio ya vende pero depende de ti todo el día; una empresa opera con procesos, métricas y equipo. Tu ganancia real no es el total de la venta: es precio público menos costo del equipo y gastos fijos.',
+        accion: 'Revisa siempre tu punto de equilibrio mensual y registra cada venta en el panel para medir tu margen real.'
+      }
+    ],
+    taller: {
+      id: 'profit_first_fayol',
+      titulo: 'Taller práctico: Plan semanal Profit First + Control Fayol',
+      intro: 'Define tus montos semanales reales para que cada venta tenga destino claro antes de gastarse.',
+      campos: [
+        { k: 'deuda', label: 'Meta semanal abono de deuda ($)', placeholder: '7500', def: '7500' },
+        { k: 'renta', label: 'Apartado semanal para renta ($6,500/mes ÷ 4)', placeholder: '1625', def: '1625' },
+        { k: 'nomina', label: 'Apartado semanal sueldo Mario ($)', placeholder: '1500', def: '1500' },
+        { k: 'cochinito', label: 'Porcentaje o monto semanal a cochinito', placeholder: '15% de cada ganancia neta', def: '15% de cada ganancia neta' },
+        { k: 'control', label: 'Regla de control Fayol al cerrar el día', placeholder: 'Corte diario a las 6:00 PM en el panel', def: 'Corte diario a las 6:00 PM: revisar ventas, apartados y equipos sin mover.' }
+      ]
+    },
+    examen: [
+      {
+        q: 'Según el método Profit First de Mike Michalowicz, ¿cuál es el orden correcto al recibir dinero de una venta?',
+        opts: ['Gastar primero y guardar lo que sobre al final del mes', 'Apartar primero pagos fijos, deuda y ganancia; operar con el resto', 'Reinvertir el 100% sin separar renta ni sueldos'],
+        ok: 1,
+        exp: 'Profit First invierte la fórmula tradicional: separas ganancia y compromisos prioritarios (como tu deuda de $7,500/sem y renta) antes de gastar.'
+      },
+      {
+        q: '¿Cuáles son las 5 funciones del proceso administrativo propuestas por Henri Fayol?',
+        opts: ['Publicar, contestar, cobrar, enviar y repetir', 'Planear, organizar, dirigir, coordinar y controlar', 'Comprar barato, vender caro, ahorrar, invertir y crecer'],
+        ok: 1,
+        exp: 'Fayol estableció Planear, Organizar, Dirigir, Coordinar y Controlar como la base de una administración ordenada.'
+      },
+      {
+        q: '¿Qué diferencia principal hay entre un negocio y una empresa?',
+        opts: ['El tamaño del local físico', 'El negocio depende del dueño todo el día; la empresa funciona con sistemas y equipo', 'La empresa solo vende por internet'],
+        ok: 1,
+        exp: 'Pasar de negocio a empresa implica documentar procesos, medir finanzas y formar gente (como Mario y nuevos asesores).'
+      },
+      {
+        q: 'En finanzas básicas de Mobstar, ¿cómo calculas tu ganancia real en un equipo?',
+        opts: ['Es todo el dinero que entra a la caja', 'Precio de venta menos costo del equipo (y descontando gastos del mes)', 'Solo el anticipo de apartado'],
+        ok: 1,
+        exp: 'El ingreso bruto no es ganancia: siempre resta el costo del proveedor/consigna y considera tus gastos fijos.'
+      },
+      {
+        q: 'Si hoy aplicas la disciplina estoica de Marco Aurelio en Mobstar, ¿en qué enfocas tu energía?',
+        opts: ['En preocuparte porque hoy llovió o hubo pocos mensajes', 'En lo que sí controlas: publicar, dar seguimiento y apartar tus pagos', 'En bajar todos los precios por desesperación'],
+        ok: 1,
+        exp: 'La dicotomía del control estoica te mantiene enfocado en acciones diarias medibles, no en factores externos.'
+      }
+    ]
+  },
+  {
+    n: 2,
+    nombre: 'Arena del Tiempo',
+    min: 150,
+    sub: 'Prioridades 80/20, Eisenhower, OKR y Metas SMART',
+    filosofo: 'Séneca',
+    cita: '«No es que tengamos poco tiempo, sino que perdemos mucho. La vida es suficientemente larga si se invierte bien.»',
+    aplicacion: 'Protege tus horas de mayor energía (mediodía) para grabar contenido, cerrar clientes calientes y mover el 20% de equipos que más utilidad dejan.',
+    color: '#22d3ee',
+    glow: 'rgba(34,211,238,.36)',
+    lecciones: [
+      {
+        titulo: 'Matriz de Eisenhower (Urgente vs. Importante)',
+        resumen: 'Divide tus tareas en 4 cuadrantes: 1) Urgente e Importante (hacer ya: cerrar cliente listo, pagar deuda), 2) Importante pero NO urgente (agendar: grabar Reels, entrenar a Mario, alianzas), 3) Urgente pero NO importante (delegar/automatizar), 4) Ni urgente ni importante (eliminar distracciones).',
+        accion: 'Bloquea 90 minutos al mediodía solo para Cuadrante 1 y 2 antes de abrir redes para scrollear.'
+      },
+      {
+        titulo: 'Principio de Pareto 80/20 (Vilfredo Pareto)',
+        resumen: 'Aproximadamente el 80% de tus resultados provienen del 20% de tus acciones, productos o clientes. En Mobstar, los modelos Pro / Pro Max bien rotados, los combos con accesorios y tus mejores fuentes de tráfico generan la mayor parte de la utilidad.',
+        accion: 'Identifica los 3 equipos con mejor rotación/margen de tus 18 productos reales y dales prioridad en historias y Reels.'
+      },
+      {
+        titulo: 'Metas SMART, OKR y Planificación vs. Planeación',
+        resumen: 'Planeación es definir el rumbo estratégico (adónde vas en 1 año: 2ª sucursal, red de asesores); planificación es bajar eso a calendario y tareas concretas. Usa metas SMART (Específica, Medible, Alcanzable, Relevante, con Tiempo) y OKR (1 Objetivo ambicioso + 3 Resultados Clave numéricos).',
+        accion: 'Escribe un OKR semanal medible que acerque tus pagos de deuda y renta.'
+      }
+    ],
+    taller: {
+      id: 'eisenhower_okr',
+      titulo: 'Taller práctico: Tu Matriz de Eisenhower + OKR de la semana',
+      intro: 'Ordena tu semana real para dejar de apagar fuegos y enfocarte en ventas y crecimiento.',
+      campos: [
+        { k: 'c1', label: 'Cuadrante 1 (Hacer YA: urgente + importante)', placeholder: 'Responder clientes calientes y cerrar venta de hoy', def: 'Cerrar clientes calientes en WhatsApp y apartar abono semanal.' },
+        { k: 'c2', label: 'Cuadrante 2 (Agendar: importante, construye futuro)', placeholder: 'Grabar 3 Reels el miércoles y entrenar a Mario 20 min', def: 'Grabar 3 Reels (miércoles), pedir reseñas en Google y capacitar a Mario.' },
+        { k: 'c3', label: 'Cuadrante 3 (Delegar a Mario o plantilla)', placeholder: 'Subir historias diarias y dar seguimiento a cotizaciones', def: 'Historias diarias, seguimiento a prospectos y registro de apartados.' },
+        { k: 'c4', label: 'Cuadrante 4 (Eliminar hoy mismo)', placeholder: 'Scrollear sin grabar ni publicar', def: 'Multitasking y desvelarme viendo redes sin crear contenido.' },
+        { k: 'okr', label: 'Tu OKR SMART de esta semana', placeholder: 'O: Cubrir semana sin estrés | KR1: 4 ventas...', def: 'Objetivo: Cubrir compromisos semanales | KR1: Cerrar 4 equipos con accesorio · KR2: Publicar 3 Reels · KR3: 5 reseñas nuevas en Google.' }
+      ]
+    },
+    examen: [
+      {
+        q: 'En la Matriz de Eisenhower, ¿en qué cuadrante está grabar Reels semanales y entrenar a Mario?',
+        opts: ['Cuadrante 1: Urgente e importante', 'Cuadrante 2: Importante pero no urgente (se agenda)', 'Cuadrante 4: Ni urgente ni importante'],
+        ok: 1,
+        exp: 'El Cuadrante 2 es donde crece el negocio: si no lo agendas, las urgencias del día siempre se lo comen.'
+      },
+      {
+        q: '¿Cómo se aplica el Principio de Pareto (80/20) al inventario real de Mobstar?',
+        opts: ['Publicando todos los productos exactamente igual sin medir nada', 'Enfocando tu mejor energía en el 20% de modelos y canales que producen el 80% de la utilidad', 'Eliminando el 80% del inventario sin revisar demanda'],
+        ok: 1,
+        exp: 'Pareto te ayuda a concentrar pauta orgánica, guiones y combos en los equipos y canales de mayor retorno.'
+      },
+      {
+        q: '¿Cuál es la diferencia clave entre planeación y planificación?',
+        opts: ['Son exactamente lo mismo', 'Planeación define la dirección estratégica; planificación la convierte en calendario y pasos operativos', 'Planificación es solo para bancos'],
+        ok: 1,
+        exp: 'Primero planeas la meta (ej. segunda sucursal y red de asesores) y luego planificas qué pasa lunes, miércoles y viernes.'
+      },
+      {
+        q: '¿Cuál de estas metas cumple el criterio SMART?',
+        opts: ['Vender más teléfonos pronto', 'Cerrar 4 ventas con combo de accesorio antes del domingo a las 6:00 PM', 'Hacer muchos videos cuando tenga ganas'],
+        ok: 1,
+        exp: 'Una meta SMART es Específica, Medible, Alcanzable, Relevante y tiene fecha límite clara.'
+      },
+      {
+        q: 'En el marco OKR, ¿qué papel cumplen los KR (Key Results / Resultados Clave)?',
+        opts: ['Son frases motivacionales sin números', 'Son métricas concretas que demuestran si lograste el Objetivo', 'Son los gastos fijos del local'],
+        ok: 1,
+        exp: 'Los KR convierten un objetivo inspirador en números verificables cada semana.'
+      }
+    ]
+  },
+  {
+    n: 3,
+    nombre: 'Arena de la Virtud',
+    min: 350,
+    sub: 'Hábitos atómicos, Covey, Kaizen y tu FODA real',
+    filosofo: 'Epicteto',
+    cita: '«No expliques tu filosofía; encárnala. La constancia diaria pesa más que un impulso de un solo día.»',
+    aplicacion: 'Construye sistemas pequeños que puedas sostener incluso en días lentos: tu constancia es la ventaja que la competencia no aguanta.',
+    color: '#c084fc',
+    glow: 'rgba(192,132,252,.38)',
+    lecciones: [
+      {
+        titulo: 'Los 7 Hábitos (Stephen Covey): Proactividad y Sinergia',
+        resumen: 'Ser proactivo significa elegir tu respuesta y actuar sobre tu círculo de influencia en lugar de esperar a que "caigan clientes". La sinergia (Hábito 6) ocurre cuando tú, Mario y tus asesores combinan fortalezas para lograr más juntos que por separado, buscando siempre acuerdos Ganar-Ganar.',
+        accion: 'Cuando un día esté lento, activa 1 acción proactiva inmediata (seguimiento + publicación) en lugar de desanimarte.'
+      },
+      {
+        titulo: 'Hábitos Atómicos (James Clear) y Kaizen',
+        resumen: 'James Clear explica que los hábitos siguen 4 leyes: hacerlo obvio, atractivo, sencillo y satisfactorio. Sumado al Kaizen (mejora continua japonesa de 1% diario), no necesitas días perfectos de 14 horas: necesitas no romper la cadena dos días seguidos.',
+        accion: 'Deja tu guion y equipo listos la noche anterior para que grabar a mediodía tome menos de 15 minutos.'
+      },
+      {
+        titulo: 'Análisis FODA aplicado a Mobstar Center',
+        resumen: 'El FODA cruza tu situación interna (Fortalezas y Debilidades) con tu entorno externo (Oportunidades y Amenazas). Sirve para convertir fortalezas en ventas y blindar debilidades antes de que cuesten dinero.',
+        accion: 'Completa y guarda abajo el FODA real de Mobstar para usarlo en tus decisiones del trimestre.'
+      }
+    ],
+    taller: {
+      id: 'foda_mobstar',
+      titulo: 'Taller práctico: Tu Análisis FODA real de Mobstar Center',
+      intro: 'Pre-llenado con la realidad actual de Mobstar para que lo ajustes, lo guardes y lo copies cuando quieras.',
+      campos: [
+        { k: 'f', label: 'Fortalezas (internas)', placeholder: 'Tienda física en GDL, equipos revisados, garantía escrita...', def: 'Tienda física en GDL (Efraín González Luna 2496), revisión frente al cliente, garantía escrita y recomendaciones en ChatGPT.' },
+        { k: 'o', label: 'Oportunidades (externas)', placeholder: 'Google Maps, red de asesores, Mobstar Clothes, combos...', def: 'Posicionar Google Business Profile, crecer red de asesores con links, subir combos de accesorios y lanzar Mobstar Clothes.' },
+        { k: 'd', label: 'Debilidades (internas a mejorar con Kaizen)', placeholder: 'Seguimiento post-venta, constancia en días lentos...', def: 'Falta de seguimiento post-venta, caídas de constancia por desvelos y necesidad de capacitar más a Mario en modelos.' },
+        { k: 'a', label: 'Amenazas (externas a prevenir)', placeholder: 'Políticas de Meta en accesorios, competencia de precio...', def: 'Restricciones de Meta (nunca usar marcas de Apple en accesorios no originales) y guerra de precios en Marketplace.' }
+      ]
+    },
+    examen: [
+      {
+        q: 'Según Stephen Covey (Los 7 Hábitos), ¿qué significa actuar desde el "círculo de influencia"?',
+        opts: ['Quejarse de la economía y esperar mejores días', 'Enfocarse en las acciones concretas que sí puedes cambiar hoy', 'Copiar exactamente lo que hace cualquier competidor'],
+        ok: 1,
+        exp: 'La proactividad te mueve del círculo de preocupación al círculo de influencia: tus hábitos, contenido y seguimiento.'
+      },
+      {
+        q: '¿Qué es la sinergia según Covey aplicada a Mobstar?',
+        opts: ['Trabajar solo para no compartir comisiones', 'Combinar tu visión con la atención de Mario y los asesores para multiplicar ventas', 'Hacer la misma tarea dos veces'],
+        ok: 1,
+        exp: 'Sinergia es 1 + 1 = 3: cada quien aporta su fortaleza en un acuerdo Ganar-Ganar.'
+      },
+      {
+        q: 'En Hábitos Atómicos (James Clear), ¿cuál es la regla clave para no abandonar cuando fallas un día?',
+        opts: ['Esperar al próximo lunes para volver a empezar', 'Nunca fallar dos veces seguidas y hacer el hábito tan sencillo que puedas retomarlo hoy', 'Castigarte sin descansar toda la semana'],
+        ok: 1,
+        exp: 'Un tropiezo no arruina tu progreso; romper la racha dos veces empieza un nuevo hábito negativo.'
+      },
+      {
+        q: '¿Qué significa Kaizen en la operación de Mobstar?',
+        opts: ['Cambiar todo el negocio de golpe cada mes', 'Mejora continua diaria con pequeños ajustes medibles', 'Comprar inventario sin revisar demanda'],
+        ok: 1,
+        exp: 'Kaizen mejora 1% cada día: mejor foto, mejor guion, mejor seguimiento y entregas más limpias.'
+      },
+      {
+        q: 'En un Análisis FODA, las políticas de bloqueo de Meta en anuncios son:',
+        opts: ['Una Fortaleza interna', 'Una Amenaza externa que se previene cumpliendo reglas', 'Una Oportunidad de descuento'],
+        ok: 1,
+        exp: 'Es un factor externo (Amenaza) que mitigas usando nombres genéricos para accesorios no originales.'
+      }
+    ]
+  },
+  {
+    n: 4,
+    nombre: 'Arena de la Comunicación',
+    min: 600,
+    sub: 'Oferta Hormozi, Persuasión Cialdini y Negociación Chris Voss',
+    filosofo: 'Marco Aurelio',
+    cita: '«Habla con claridad, serenidad y verdad: quien aporta certeza no necesita rogar ni regalar su trabajo.»',
+    aplicacion: 'Convierte preguntas de "¿cuánto?" y pedidos de descuento en cierres firmes protegiendo tu margen con valor real y empatía táctica.',
+    color: '#fbbf24',
+    glow: 'rgba(251,191,36,.36)',
+    lecciones: [
+      {
+        titulo: 'Ecuación de Valor (Alex Hormozi — $100M Offers)',
+        resumen: 'El cliente percibe más valor cuando subes el Resultado Soñado y la Probabilidad de éxito, y reduces el Tiempo de espera y el Esfuerzo. En Mobstar: te llevas tu iPhone HOY en GDL, lo revisas frente a nosotros, lleva garantía escrita y te ayudamos a pasar tus datos + combo de accesorio.',
+        accion: 'Nunca digas solo el precio: acompaña cada precio con 3 pruebas de valor (revisión en tienda, garantía escrita y entrega hoy).'
+      },
+      {
+        titulo: 'Los 6 Principios de Persuasión (Robert Cialdini)',
+        resumen: '1) Reciprocidad (da una guía o revisión útil antes de pedir compra), 2) Compromiso/Coherencia (micro-síes: "¿lo buscas en 128 o 256 GB?"), 3) Prueba social (entregas y reseñas reales), 4) Autoridad (explicar batería y garantía como experto), 5) Simpatía (trato cercano) y 6) Escasez real (piezas únicas en stock).',
+        accion: 'Usa prueba social real y escasez honesta ("solo tenemos 1 pieza en este color hoy") en tus respuestas de WhatsApp.'
+      },
+      {
+        titulo: 'Negociación táctica (Chris Voss) para quien pide descuento',
+        resumen: 'Cuando un cliente pide rebaja, no te pongas a la defensiva ni regales tu margen. Usa empatía táctica y etiquetado ("Parece que buscas cuidar tu presupuesto sin arriesgarte con un equipo sin garantía") seguido de una pregunta calibrada ("¿Cómo hacemos para que te lo lleves hoy con garantía completa? ¿Te conviene más apartarlo con $1,000 o ver una opción más accesible?").',
+        accion: 'Guarda y practica tus 3 respuestas Voss para que ni tú ni Mario regalen descuento por reflejo.'
+      }
+    ],
+    taller: {
+      id: 'hormozi_voss',
+      titulo: 'Taller práctico: Oferta irresistible (Hormozi) + Respuestas anti-descuento (Chris Voss)',
+      intro: 'Ajusta tu guion de valor y respuesta a descuentos; al guardarlo queda listo para copiar a WhatsApp.',
+      campos: [
+        { k: 'oferta', label: 'Tu Oferta Hormozi en 1 párrafo', placeholder: 'Te llevas tu iPhone hoy en tienda...', def: 'Te llevas tu iPhone hoy mismo en nuestra tienda de Guadalajara: lo revisas antes de pagar, incluye 90 días de garantía por escrito, traspaso de datos sin costo y precio especial en combo con cargador o audífonos inalámbricos.' },
+        { k: 'voss1', label: 'Respuesta Chris Voss cuando dicen "está caro / dame descuento"', placeholder: 'Parece que buscas...', def: 'Parece que buscas cuidar tu inversión sin arriesgarte a que te fallen después. Nuestro precio es fijo porque incluye revisión completa y garantía escrita en tienda física. ¿Cómo te queda mejor: apartarlo hoy con $1,000 o vemos un modelo dentro de tu presupuesto?' },
+        { k: 'voss2', label: 'Respuesta cuando dicen "lo voy a pensar"', placeholder: 'Suena a que hay algo...', def: 'Claro, sin presión. Suena a que hay un detalle que todavía no te convence al 100%, ¿es la capacidad, el presupuesto o la garantía? Te lo aclaro en 1 minuto.' },
+        { k: 'cialdini', label: 'Prueba social + Escasez real que vas a mencionar hoy', placeholder: 'Solo 1 pieza en stock + reseñas en Google...', def: 'Solo queda 1 pieza de este modelo en tienda hoy y puedes revisar nuestras entregas y reseñas reales en Guadalajara.' }
+      ]
+    },
+    examen: [
+      {
+        q: 'En la Ecuación de Valor de Alex Hormozi, ¿qué aumenta el valor percibido sin bajar tu precio?',
+        opts: ['Aumentar la certeza (garantía/revisión) y bajar tiempo y esfuerzo (entrega hoy + paso de datos)', 'Quitar la garantía para cobrar menos', 'Contestar dos días después'],
+        ok: 0,
+        exp: 'Subir probabilidad de éxito y reducir fricción/tiempo hace que el precio parezca pequeño frente al valor.'
+      },
+      {
+        q: 'Según Robert Cialdini, mostrar videos reales de entregas y reseñas de clientes en Guadalajara activa:',
+        opts: ['Prueba social', 'Reciprocidad negativa', 'Burocracia'],
+        ok: 0,
+        exp: 'La prueba social reduce el miedo a comprar seminuevos porque el prospecto ve a otros clientes felices.'
+      },
+      {
+        q: 'Cuando un cliente pide descuento, ¿qué técnica de Chris Voss protege tu margen sin pelear?',
+        opts: ['Bajar $500 de inmediato para no perderlo', 'Etiquetar su preocupación y hacer una pregunta calibrada ("¿Cómo hacemos para...?")', 'Dejarlo en visto'],
+        ok: 1,
+        exp: 'El etiquetado genera empatía y la pregunta calibrada devuelve el problema al cliente manteniendo firme el precio público.'
+      },
+      {
+        q: '¿Cuál es un ejemplo ético de "escasez" (Cialdini) en Mobstar?',
+        opts: ['Inventar que mañana cierra la tienda', 'Informar con verdad que solo hay 1 pieza física de ese color/capacidad en stock hoy', 'Presionar con mentiras al cliente'],
+        ok: 1,
+        exp: 'La escasez funciona y construye marca solo cuando es 100% real y verificable.'
+      },
+      {
+        q: 'En la regla de precios públicos de Mobstar, ¿qué debe hacer el asesor cuando le piden rebaja?',
+        opts: ['Vender debajo del precio público para cerrar rápido', 'Defender el valor (garantía, revisión, combo) o proponer otro modelo/apartado sin bajar el precio público', 'Cambiar el precio según la cara del cliente'],
+        ok: 1,
+        exp: 'El precio público fijo protege la confianza de la marca y la ganancia del equipo.'
+      }
+    ]
+  },
+  {
+    n: 5,
+    nombre: 'Arena de la Expresión',
+    min: 950,
+    sub: 'StoryBrand, Jobs to be Done, Nicho y AMAI 2026 en GDL',
+    filosofo: 'Séneca',
+    cita: '«Quien no sabe a qué puerto navega, ningún viento le es favorable.»',
+    aplicacion: 'Habla directamente a tu cliente ideal en Guadalajara con un mensaje tan claro que en 5 segundos entienda por qué comprar en Mobstar.',
+    color: '#ec4899',
+    glow: 'rgba(236,72,153,.36)',
+    lecciones: [
+      {
+        titulo: 'StoryBrand (Donald Miller): El cliente es el héroe',
+        resumen: 'No hables solo de ti: el héroe es el cliente que quiere un buen iPhone sin miedo a que lo estafen. Mobstar es el guía confiable con un plan simple de 3 pasos: 1) Elige tu modelo en catálogo, 2) Revísalo en tienda física en GDL, 3) Llévatelo con garantía escrita.',
+        accion: 'Usa siempre un llamado a la acción claro y único ("Mándanos WhatsApp al 33 4927 5016 y apártalo hoy").'
+      },
+      {
+        titulo: 'Propuesta de Valor, Jobs to be Done (Clayton Christensen) y Encuestas',
+        resumen: 'La gente no compra un teléfono solo por especificaciones: "contrata" un producto para un trabajo concreto (grabar contenido para su negocio, trabajar rápido, estrenar sin pagar precio de tienda departamental). Preguntar a 10 clientes reales qué dudaban antes de comprar te da tus mejores guiones.',
+        accion: 'Manda la encuesta de 4 preguntas a tus últimos contactos o clientes para descubrir su "trabajo por hacer" real.'
+      },
+      {
+        titulo: 'Segmentación, Smallest Viable Audience (Seth Godin) y Regla AMAI 2026',
+        resumen: 'Seth Godin enseña a servir primero a tu "audiencia mínima viable" antes de querer gustarle a todos. En México, la Regla AMAI 2026 (actualizada con ENIGH 2024) clasifica hogares en 7 niveles socioeconómicos (A/B, C+, C, C-, D+, D y E) usando 6 variables donde hoy pesan más escolaridad del jefe de hogar y personas ocupadas (y menos dormitorios, internet y autos). En GDL/Zapopan: C+ y A/B buscan Pro/Pro Max con garantía y trato impecable; C y C- buscan seminuevos 13–15 calidad-precio y combos.',
+        accion: 'Define 1 nicho prioritario esta semana en Guadalajara y adapta tu mensaje a lo que más valora ese segmento.'
+      }
+    ],
+    taller: {
+      id: 'storybrand_amai_encuesta',
+      titulo: 'Taller práctico: Tu nicho AMAI en GDL + Encuesta real de 4 preguntas',
+      intro: 'Define a quién le hablas hoy en Guadalajara y copia la encuesta real para mandar por WhatsApp.',
+      campos: [
+        { k: 'nicho', label: 'Tu Smallest Viable Audience + Nivel AMAI 2026 en GDL', placeholder: 'Jóvenes profesionistas y creadores NSE C+ / C en Zapopan y Providencia', def: 'Jóvenes profesionistas, emprendedores y universitarios en Zapopan y Guadalajara (AMAI C+ y C) que buscan iPhone revisado con garantía sin pagar precio de plaza comercial.' },
+        { k: 'jtbd', label: 'Job to be Done (qué trabajo contrata el cliente)', placeholder: 'Tener excelente cámara y confianza sin riesgo de fraude', def: 'Renovar su celular para trabajar y crear contenido con excelente cámara, sin miedo a reportes o fallas ocultas.' },
+        { k: 'story', label: 'Mensaje StoryBrand en 1 frase', placeholder: 'Consigue tu iPhone en GDL sin arriesgar tu dinero...', def: 'Consigue tu iPhone en Guadalajara sin arriesgar tu dinero: lo revisas en tienda, te lo llevas hoy y cuentas con garantía escrita.' },
+        { k: 'encuesta', label: 'Encuesta real de 4 preguntas para mandar hoy por WhatsApp', placeholder: '1. ¿Qué modelo buscas?...', def: 'Hola, te tomo 30 segundos para mejorar Mobstar Center en GDL:\n1) ¿Qué es lo que más te da desconfianza al comprar un iPhone seminuevo?\n2) ¿Para qué lo usas más (trabajo, cámara/redes, diario)?\n3) ¿Qué te convence más: garantía escrita, revisar en tienda o combo con accesorio?\n4) ¿En qué zona de GDL/Zapopan te queda mejor recoger?' }
+      ]
+    },
+    examen: [
+      {
+        q: 'En el marco StoryBrand de Donald Miller, ¿quién es el héroe de la historia?',
+        opts: ['La marca o tienda', 'El cliente; la marca actúa como el guía con un plan claro', 'El proveedor'],
+        ok: 1,
+        exp: 'Cuando pones al cliente como héroe y a Mobstar como guía confiable, tu mensaje conecta mucho más rápido.'
+      },
+      {
+        q: 'Según la Regla AMAI 2026 (basada en ENIGH 2024), ¿cuántos niveles socioeconómicos existen en México y qué variables ganaron más peso?',
+        opts: ['3 niveles (alto, medio, bajo) basados solo en salario', '7 niveles (A/B, C+, C, C-, D+, D, E), con mayor peso en escolaridad del jefe de hogar y personas ocupadas', '5 niveles basados únicamente en el código postal'],
+        ok: 1,
+        exp: 'La Regla AMAI 2026 mantiene 7 niveles (A/B a E) con 6 indicadores del hogar, dando mayor peso a educación y personas ocupadas.'
+      },
+      {
+        q: '¿Qué enseña Seth Godin con "Smallest Viable Audience" (audiencia mínima viable)?',
+        opts: ['Hablarle genéricamente a todo México desde el día 1', 'Enfocarte primero en un grupo específico al que puedas servir de forma excelente y que te recomiende', 'Vender solo a familiares'],
+        ok: 1,
+        exp: 'Servir muy bien a un nicho claro en Guadalajara/Zapopan genera boca a boca mucho más rápido que un mensaje genérico.'
+      },
+      {
+        q: 'En la teoría Jobs to be Done (Clayton Christensen), ¿qué investigas con una encuesta a clientes?',
+        opts: ['Solo su color favorito', 'El problema o progreso real que quieren lograr al comprar el equipo', 'Cuántos años tiene su edificio'],
+        ok: 1,
+        exp: 'Entender el "trabajo" (cámara para negocio, seguridad contra fraudes, rapidez) mejora tus guiones y combos.'
+      },
+      {
+        q: 'Para un segmento AMAI C+ en Guadalajara interesado en un iPhone 17 Pro Max, ¿qué mensaje suele convertir mejor?',
+        opts: ['Solo poner el número del precio sin contexto', 'Destacar revisión física en tienda, garantía escrita, entrega inmediata y atención profesional', 'Esconder la dirección hasta que paguen'],
+        ok: 1,
+        exp: 'En tickets altos, la confianza, transparencia y ahorro de tiempo pesan más que pelear $200 de descuento.'
+      }
+    ]
+  },
+  {
+    n: 6,
+    nombre: 'Arena Publicidad Casi Gratis',
+    min: 1350,
+    sub: 'Tendencias 2025–2026: Ganchos 3s, UGC, DM, WhatsApp, GBP e IA (GEO)',
+    filosofo: 'Epicteto',
+    cita: '«Haz el mejor uso de lo que está en tu poder, y toma lo demás como venga.»',
+    aplicacion: 'No necesitas gran presupuesto en anuncios: domina alcance orgánico 2026, confianza local en Google y visibilidad en respuestas de IA.',
+    color: '#34d399',
+    glow: 'rgba(52,211,153,.38)',
+    lecciones: [
+      {
+        titulo: 'Reels/TikTok 2025–2026: Gancho de 3 segundos, envíos por DM y UGC',
+        resumen: 'Los primeros 1–3 segundos deciden la retención: abre en 0.0 s con el visual más fuerte (el equipo en mano o la prueba de cámara), cero saludos largos. La señal más potente para llegar a no-seguidores hoy son los envíos por DM ("mándaselo a quien busca iPhone"). Usa máximo 5 hashtags, sin marcas de agua, y apoya con UGC y testimonios reales de entregas.',
+        accion: 'Graba hoy 1 video vertical abriendo directo con el gancho visual en el segundo 0.'
+      },
+      {
+        titulo: 'Social Selling por DM, Canales de WhatsApp, Grupos FB y Marketplace',
+        resumen: 'Convierte comentarios y DMs en conversaciones rápidas hacia WhatsApp (donde cierras el 100%). Crea un Canal/Comunidad de WhatsApp para avisar en cuanto llegan equipos nuevos antes que nadie, y publica en grupos de Facebook y Marketplace respetando la regla de Meta: cero nombres de Apple en accesorios no originales.',
+        accion: 'Publica hoy 1 alerta de "recién llegado" en tu canal/estados de WhatsApp y 1 anuncio con gancho en grupos locales.'
+      },
+      {
+        titulo: 'Google Business Profile, Reseñas y GEO (Aparecer en respuestas de IA)',
+        resumen: 'Cada vez más personas preguntan a ChatGPT, Gemini o Perplexity dónde comprar celulares confiables en Guadalajara. Las redes descubren, pero las IA citan sobre todo tu propio sitio web (mobstarcenter.com) cuando declara claro dirección, horario, catálogo y garantía, respaldado por un Google Business Profile activo y reseñas reales constantes.',
+        accion: 'Pide hoy reseña en Google Maps a 3 clientes satisfechos mencionando "iPhone en Guadalajara" y "garantía".'
+      }
+    ],
+    taller: {
+      id: 'publi_gratis_2026',
+      titulo: 'Taller práctico: Kit publicable HOY con $0 de pauta',
+      intro: 'Tres piezas listas para copiar y publicar hoy mismo: Reel con gancho de 3s, mensaje de WhatsApp y pedido de reseña en Google.',
+      campos: [
+        { k: 'reel', label: 'Guion Reel hoy (Gancho 0–3 s + CTA para enviar por DM)', placeholder: '[0-3s] ¿Cuánto cuesta realmente un iPhone revisado en GDL?...', def: '[0-3s] (Mostrando iPhone en mano) "Antes de pagar de más por un iPhone en Guadalajara, revisa esto."\n[3-15s] En Mobstar Center revisas batería, cámaras y estética frente a nosotros y te lo llevas con garantía por escrito.\n[15-22s] Mándale este video al amigo que quiere cambiar de cel y escríbenos por WhatsApp al 33 4927 5016. #iPhoneGuadalajara #CelularesGDL #Zapopan' },
+        { k: 'wa', label: 'Post para Canal / Estados de WhatsApp hoy', placeholder: 'Acaba de entrar inventario...', def: 'LISTA DE HOY EN MOBSTAR CENTER (GDL)\nEquipos revisados y con garantía escrita para entrega inmediata:\n• iPhone 17 Pro Max 2 TB Naranja — $19,000\n• iPhone 14 Pro Max 128 GB Negro — $9,700\n• Cable USB-C trenzado 2 m — $450 (2 por $850)\nResponde este mensaje para apartar el tuyo hoy.' },
+        { k: 'resena', label: 'Mensaje para pedir reseña en Google Business Profile', placeholder: '¡Gracias por tu compra!...', def: '¡Hola! Qué gusto que estrenes tu equipo con Mobstar Center. ¿Nos apoyarías 30 segundos dejándonos tu reseña en Google Maps contando cómo te fue con la atención y garantía? Nos ayuda muchísimo a que más personas en Guadalajara nos encuentren.' }
+      ]
+    },
+    examen: [
+      {
+        q: 'En el algoritmo de Reels 2025–2026, ¿qué dos factores pesan más para llegar a personas que aún no te siguen?',
+        opts: ['Poner 30 hashtags y un saludo de 10 segundos', 'Retención en los primeros 1–3 segundos y envíos por DM (Sends per Reach)', 'Subir videos con marca de agua de otra app'],
+        ok: 1,
+        exp: 'Abrir sin rodeos en el segundo 0 y crear contenido digno de reenviarse por DM dispara el alcance orgánico.'
+      },
+      {
+        q: 'Para aparecer en respuestas de IA (ChatGPT, Gemini, Perplexity — GEO local en 2026), ¿qué combinación es más fuerte?',
+        opts: ['Solo subir memes sin texto', 'Sitio propio claro (mobstarcenter.com con dirección, horarios, precios y garantía) + Google Business Profile con reseñas reales', 'Ocultar tus precios y dirección en internet'],
+        ok: 1,
+        exp: 'Las IA priorizan fuentes claras en tu propio dominio respaldadas por reseñas y datos consistentes en Google.'
+      },
+      {
+        q: '¿Qué regla de Meta debes respetar siempre al publicar accesorios no originales en grupos de Facebook, Marketplace, IG o WhatsApp?',
+        opts: ['Usar el nombre oficial de Apple para salir más rápido', 'Nunca usar nombres, logos ni fotos oficiales de Apple en accesorios no originales (usar nombres genéricos)', 'No poner precio nunca'],
+        ok: 1,
+        exp: 'Usar nombres genéricos ("Audífonos inalámbricos tipo Pro", "Cargador magnético compatible") protege tu cuenta y WhatsApp de bloqueos.'
+      },
+      {
+        q: '¿Para qué sirve un Canal o Comunidad de WhatsApp en Mobstar?',
+        opts: ['Para mandar spam sin relación', 'Para avisar primero cuando llegan equipos y combos, generando compras repetidas sin pagar pauta', 'Para reemplazar el inventario del panel'],
+        ok: 1,
+        exp: 'Es tráfico propio y gratuito que convierte rápido porque ya confía en tu marca.'
+      },
+      {
+        q: '¿Qué es contenido UGC (User-Generated Content) aplicado a Mobstar?',
+        opts: ['Videos y testimonios reales con clientes/entregas (cuidando privacidad) que generan confianza orgánica', 'Imágenes genéricas de catálogo bajadas de internet', 'Textos legales de garantía'],
+        ok: 0,
+        exp: 'El UGC real se ve auténtico, detiene el scroll y demuestra que entregas en Guadalajara sin trucos.'
+      }
+    ]
+  },
+  {
+    n: 7,
+    nombre: 'Arena de la Persistencia',
+    min: 1800,
+    sub: 'Canvas, Matriz BCG, 4P/7P, Lean Startup, Océano Azul y Escala con Asesores',
+    filosofo: 'Epicteto',
+    cita: '«Ninguna cosa grande nace de repente; dale tiempo, sistema y repetición.»',
+    aplicacion: 'Construye una empresa que crezca con procesos claros: valida rápido, diferencia tu oferta y forma líderes como Mario para escalar.',
+    color: '#818cf8',
+    glow: 'rgba(129,140,248,.4)',
+    lecciones: [
+      {
+        titulo: '4P/7P, Business Model Canvas y Matriz BCG aplicada a tus 4 líneas',
+        resumen: 'La mezcla de marketing (Producto, Precio, Plaza, Promoción + Personas, Procesos y Evidencia física) y el Business Model Canvas (Osterwalder & Pigneur) mapean todo tu negocio en 1 hoja. Con la Matriz BCG (Boston Consulting Group) clasificas tus 4 líneas: Celulares seminuevos (Vaca/Estrella: flujo de caja hoy), Accesorios (Estrella: alto margen en combos), Mobstar Clothes (Interrogación: validar antes de invertir fuerte) y Fitness (Interrogación: experimento controlado).',
+        accion: 'Completa abajo tu Canvas y Matriz BCG para decidir dónde meter tiempo y dinero este trimestre.'
+      },
+      {
+        titulo: 'Lean Startup (Eric Ries) y Océano Azul (Kim & Mauborgne)',
+        resumen: 'Lean Startup evita quemar dinero: lanza experimentos baratos con fecha y métrica (Construir → Medir → Aprender) antes de comprar inventario grande (ej. preventa de 10 playeras de Mobstar Clothes). Océano Azul te saca de pelear por precio creando una propuesta distinta: experiencia transparente, combos curados y entrega con confianza.',
+        accion: 'Diseña cada nueva idea como experimento de 7 días con presupuesto mínimo y meta clara.'
+      },
+      {
+        titulo: 'Escala exponencial: Mario aprende y luego enseña a otros asesores',
+        resumen: 'El cuello de botella del dueño desaparece cuando Mario domina modelos, precios públicos, objeciones y cierre, y usa ese mismo guion para entrenar a nuevos asesores externos con su link personal.',
+        accion: 'Usa el checklist de mentoría de 15 minutos para evaluar y formar al próximo asesor.'
+      }
+    ],
+    taller: {
+      id: 'canvas_bcg_escala',
+      titulo: 'Taller práctico: Business Model Canvas + Matriz BCG + Plan Lean de Mobstar',
+      intro: 'Tu mapa ejecutivo de 1 hoja para dirigir las 4 líneas y escalar la red de asesores.',
+      campos: [
+        { k: 'canvas_vp', label: 'Canvas · Propuesta de valor + Segmento + Canales', placeholder: 'iPhones revisados con garantía...', def: 'Propuesta: iPhones revisados con garantía escrita y entrega inmediata en GDL. Segmento: C+ y C en GDL/Zapopan. Canales: Reels, Marketplace, Google/IA → cierre en WhatsApp y tienda física.' },
+        { k: 'canvas_ing', label: 'Canvas · Fuentes de ingreso y estructura de costos', placeholder: 'Venta directa, combos, encargos ($1,000), asesores...', def: 'Ingresos: venta inmediata, combos con accesorios, encargos con $1,000 de apartado y red de asesores. Costos clave: renta $6,500, nómina Mario $1,500/sem, abono deuda $7,500/sem.' },
+        { k: 'bcg', label: 'Matriz BCG de tus 4 líneas (Celulares, Accesorios, Ropa, Fitness)', placeholder: 'Vaca/Estrella: Celulares...', def: 'Estrella/Vaca: Celulares seminuevos (flujo principal). Estrella margen: Accesorios en combo. Interrogación 1: Mobstar Clothes (validar con preventa Lean). Interrogación 2: Fitness (probar demanda antes de meter capital).' },
+        { k: 'lean', label: 'Experimento Lean Startup de 7 días (sin quemar capital)', placeholder: 'Preventa de 10 piezas...', def: 'Experimento 7 días: lanzar 3 diseños de Mobstar Clothes en historias/WhatsApp con apartado; solo producir si hay ≥8 interesados confirmados.' },
+        { k: 'asesor', label: 'Checklist para que Mario entrene a un asesor nuevo', placeholder: '1) Catálogo y precios públicos...', def: '1) Dominar precios públicos fijos y regla Meta. 2) Practicar 3 respuestas Chris Voss. 3) Compartir catálogo con link personal. 4) Cerrar su primer encargo con $1,000 de apartado.' }
+      ]
+    },
+    examen: [
+      {
+        q: 'En la Matriz BCG (Boston Consulting Group) aplicada a Mobstar, ¿cómo conviene tratar hoy a Mobstar Clothes y Fitness?',
+        opts: ['Meterles todo el capital de la deuda sin probar', 'Como productos "Interrogación": validar demanda con experimentos pequeños antes de invertir fuerte', 'Abandonar los celulares que generan el flujo actual'],
+        ok: 1,
+        exp: 'Las líneas nuevas son "Interrogación": se validan con pruebas Lean mientras Celulares y Accesorios financian el crecimiento.'
+      },
+      {
+        q: '¿Cuál es el ciclo central de Lean Startup (Eric Ries)?',
+        opts: ['Comprar mucho, esperar y rezar', 'Construir (mínimo viable) → Medir con fecha → Aprender y ajustar', 'Copiar un catálogo sin preguntar al cliente'],
+        ok: 1,
+        exp: 'Experimentar barato y con fecha límite protege tu caja y acelera el aprendizaje.'
+      },
+      {
+        q: '¿Qué busca la Estrategia del Océano Azul (Kim & Mauborgne) en lugar de competir en un "océano rojo"?',
+        opts: ['Bajar el precio más que todos aunque pierdas dinero', 'Diferenciarte en valor y experiencia (confianza, garantía, combos, comunidad) para hacer irrelevante la guerra de precios', 'Cerrar las redes sociales'],
+        ok: 1,
+        exp: 'En el océano rojo todos sangran bajando precios; en el océano azul ganas por valor percibido y confianza.'
+      },
+      {
+        q: 'En las 7P del marketing de servicios/retail, ¿qué 3 P se suman a Producto, Precio, Plaza y Promoción?',
+        opts: ['Paciencia, Prisa y Papel', 'Personas, Procesos y Evidencia física (tienda, empaque, garantía escrita)', 'Publicidad, Pauta y Pagos'],
+        ok: 1,
+        exp: 'En Mobstar, las Personas (tú y Mario), Procesos (revisión/seguimiento) y Evidencia física (tienda limpia y nota de garantía) cierran la venta.'
+      },
+      {
+        q: '¿Cuál es el paso clave para que Mario pueda entrenar a otros asesores y escalar Mobstar?',
+        opts: ['Que improvise cada día sin guía', 'Dominar primero el sistema (modelos, objeciones, cierre) y replicarlo con un checklist práctico paso a paso', 'Darles el costo del proveedor'],
+        ok: 1,
+        exp: 'Primero se domina la ejecución, luego se enseña con un método repetible sin exponer información sensible.'
+      }
+    ]
+  }
+];
+
+/* ---------- 2. Mision Tryhard Completa (Se vuelve DORADA al cerrar >= 1 venta!) ---------- */
+const MISION_TRYHARD = {
+  id: 'mision_tryhard_dorada',
+  titulo: 'MISIÓN TRYHARD · DÍA DE CIERRE TOTAL',
+  sub: 'Completa el circuito completo y cierra 1 o más ventas reales para volver esta misión DORADA.',
+  minutos: 90,
+  bonusMin: 60,
+  trofeosBase: 80,
+  trofeosDorada: 140,
+  xpDorada: 200,
+  monedasDorada: 150,
+  objetivos: [
+    'Publica 3 historias con producto real + precio público + ubicación en Guadalajara.',
+    'Graba y sube 1 Reel con gancho en los primeros 3 segundos (sin saludo largo).',
+    'Publica en 5 grupos locales de Facebook o Marketplace respetando la regla de Meta.',
+    'Da seguimiento personalizado a 5 interesados en WhatsApp usando 1 pregunta calibrada (Chris Voss).',
+    'Cierra y registra al menos 1 venta real (o apartado confirmado) en el panel hoy.'
+  ],
+  guion: 'GANCHO REEL (0-3s): "Si vas a comprar iPhone en Guadalajara, no pagues sin revisar estos 3 puntos."\n\nSEGUIMIENTO WHATSAPP (Chris Voss): "Hola, vi que preguntaste por el equipo. Parece que buscas una opción segura con garantía sin pagar de más. Hoy tenemos entrega inmediata en tienda y lo revisas antes de pagar. ¿Te conviene apartarlo con $1,000 o pasar hoy de 11 a 6?"'
+};
+
+/* ---------- 3. Persistencia de Academia, Racha Duolingo, Talleres, Examenes y Tryhard Dorada ---------- */
+function hoyISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function ayerISO() {
+  const d = new Date(Date.now() - 86400000);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function getAcadState(pid) {
+  if (!JM.S.academia) JM.S.academia = {};
+  if (!JM.S.academia[pid]) {
+    JM.S.academia[pid] = {
+      racha: 0,
+      ultimoDia: null,
+      talleres: {},      // { [tallerId]: { campos: {}, fecha } }
+      examenes: {},      // { [arenaN]: { mejorPct, aprobado, intentos, fecha } }
+      tryhard: { pasos: [false, false, false, false, false], ventasCerradas: 0, dorada: false, completada: false, fecha: null }
+    };
+  }
+  return JM.S.academia[pid];
+}
+
+function registrarActividadRacha(pid) {
+  const st = getAcadState(pid);
+  const hoy = hoyISO();
+  if (st.ultimoDia === hoy) return st.racha;
+  if (st.ultimoDia === ayerISO()) {
+    st.racha = (st.racha || 0) + 1;
+  } else {
+    st.racha = 1;
+  }
+  st.ultimoDia = hoy;
+  return st.racha;
+}
+
+/* Reemplazar JM.ARENAS con las 7 Arenas Estoicas para que todo el juego las comparta */
+JM.ARENAS = ARENAS_ESTOICAS.map(a => ({ n: a.n, nombre: a.nombre, min: a.min, sub: a.sub }));
+JM.ARENAS_ESTOICAS = ARENAS_ESTOICAS;
+JM.MISION_TRYHARD = MISION_TRYHARD;
+
+/* Ilustracion SVG para Arena 7 (Persistencia) y colores propios para las 7 Arenas Estoicas */
+const origIlust = JM.ilustracionArena;
+JM.ilustracionArena = function (n) {
+  const a = ARENAS_ESTOICAS[(n - 1)] || ARENAS_ESTOICAS[0];
+  const baseIdx = ((n - 1) % 6) + 1;
+  let svg = origIlust ? origIlust(baseIdx) : '';
+  if (svg) {
+    svg = svg.replace(/ARENA d+ · [A-ZÁÉÍÓÚÑ0-9 ]+/, 'ARENA ' + a.n + ' · ' + a.nombre.replace(/^Arenas+(des+las+|dels+)?/i, '').toUpperCase());
+  }
+  return svg;
+};
+
+/* ---------- 4. Render del Camino estilo Duolingo + Mision Tryhard Dorada ---------- */
+function renderCaminoDuolingo(p, jg) {
+  const st = getAcadState(p.id);
+  const esMario = p.rol === 'asesor';
+  const th = st.tryhard || { pasos: [false, false, false, false, false], ventasCerradas: 0, dorada: false, completada: false };
+  const aprobados = Object.values(st.examenes || {}).filter(x => x && x.aprobado).length;
+  const talleresHechos = Object.keys(st.talleres || {}).length;
+
+  let h = '';
+
+  /* Banner Racha Duolingo + Resumen */
+  h += '<div class="duo-streak-bar">';
+  h += '<div class="duo-streak-flame">' + (st.racha || 0) + '</div>';
+  h += '<div class="duo-streak-info">';
+  h += '<div class="duo-streak-title">Racha diaria: ' + (st.racha || 0) + (st.racha === 1 ? ' día' : ' días') + '</div>';
+  h += '<div class="duo-streak-sub">' + aprobados + '/7 exámenes aprobados · ' + talleresHechos + '/7 talleres guardados' + (th.dorada ? ' · Tryhard DORADA' : '') + '</div>';
+  h += '</div>';
+  h += '<button class="arena-mini-btn" data-accion="abrir-tryhard">' + (th.dorada ? '★ Dorada' : 'Tryhard') + '</button>';
+  h += '</div>';
+
+  /* Tarjeta destacada: Mision Tryhard (se vuelve DORADA si termina bien y cierra >= 1 venta!) */
+  h += '<div class="tryhard-card' + (th.dorada ? ' is-gold' : '') + '">';
+  h += '<div class="tryhard-head">';
+  h += '<span class="tryhard-badge' + (th.dorada ? ' is-gold' : '') + '">' + (th.dorada ? '★ MISIÓN DORADA COMPLETADA' : 'MODO TRYHARD · RETO COMPLETO') + '</span>';
+  h += '<span class="tryhard-reward">' + (th.dorada ? '+140 trofeos ganados' : 'Hasta +140 trofeos') + '</span>';
+  h += '</div>';
+  h += '<div class="tryhard-title">' + JM.esc(MISION_TRYHARD.titulo) + '</div>';
+  h += '<div class="tryhard-sub">' + JM.esc(MISION_TRYHARD.sub) + '</div>';
+  const hechos = (th.pasos || []).filter(Boolean).length;
+  const pct = Math.round((hechos / MISION_TRYHARD.objetivos.length) * 100);
+  h += '<div class="arena-bar-wrap" style="margin:10px 0 8px"><div class="arena-bar-fill' + (th.dorada ? ' is-gold' : '') + '" style="width:' + pct + '%"></div></div>';
+  h += '<div class="tryhard-foot">';
+  h += '<span>' + hechos + '/' + MISION_TRYHARD.objetivos.length + ' objetivos · Ventas cerradas hoy: <strong>' + (th.ventasCerradas || 0) + '</strong></span>';
+  h += '<button class="arena-mini-btn' + (th.dorada ? ' is-gold' : '') + '" data-accion="abrir-tryhard">' + (th.dorada ? 'Ver medalla dorada' : 'Abrir Tryhard') + '</button>';
+  h += '</div></div>';
+
+  /* Camino vertical serpenteante estilo Duolingo por las 7 Arenas Estoicas */
+  h += '<div class="duo-path">';
+  ARENAS_ESTOICAS.forEach((ar, idx) => {
+    const desbl = jg.trofeos >= ar.min;
+    const ex = st.examenes[ar.n];
+    const tall = st.talleres[ar.taller.id];
+    const offset = idx % 2 === 0 ? 'left' : 'right';
+    const estado = (ex && ex.aprobado) ? 'done' : (desbl ? 'active' : 'locked');
+
+    h += '<div class="duo-node-wrap duo-' + offset + ' duo-' + estado + '">';
+    h += '<div class="duo-node-circle" style="border-color:' + ar.color + ';box-shadow:0 0 18px ' + ar.glow + '">';
+    h += '<span class="duo-node-num">' + (ex && ex.aprobado ? '✓' : ar.n) + '</span>';
+    h += '</div>';
+    h += '<div class="duo-node-card">';
+    h += '<div class="duo-node-top">';
+    h += '<span class="duo-node-tag" style="color:' + ar.color + '">ARENA ' + ar.n + ' · ' + ar.min + ' TROFEOS</span>';
+    h += '<span class="duo-node-st">' + (ex && ex.aprobado ? 'Aprobada (' + ex.mejorPct + '%)' : (desbl ? 'Disponible' : 'Faltan ' + (ar.min - jg.trofeos))) + '</span>';
+    h += '</div>';
+    h += '<div class="duo-node-name">' + JM.esc(ar.nombre) + '</div>';
+    h += '<div class="duo-node-quote">' + JM.esc(ar.filosofo) + ': ' + JM.esc(ar.cita) + '</div>';
+    h += '<div class="duo-node-actions">';
+    h += '<button class="arena-mini-btn" data-abrir-leccion="' + ar.n + '">Lección y taller' + (tall ? ' ✓' : '') + '</button>';
+    h += '<button class="arena-mini-btn duo-exam-btn" data-abrir-examen="' + ar.n + '">Examen' + (ex && ex.aprobado ? ' ✓' : '') + '</button>';
+    h += '</div>';
+    h += '</div></div>';
+  });
+  h += '</div>';
+
+  /* Nota especial para Modo Mario */
+  if (esMario) {
+    h += '<div class="arena-card" style="margin-top:12px;border-color:rgba(34,211,238,.4)">';
+    h += '<div class="arena-label" style="color:#67e8f9">RUTA DE LIDERAZGO · MARIO</div>';
+    h += '<div class="arena-mission-title" style="margin-top:4px">Aprende primero, luego entrena a otros asesores</div>';
+    h += '<div class="arena-mission-sub">Aprueba las Arenas 1 a 4 y domina tus talleres prácticos para desbloquear las misiones de mentoría y crecer el equipo.</div>';
+    h += '</div>';
+  }
+
+  return h;
+}
+
+/* ---------- 5. Render de Modal: Leccion + Taller Practico Real ---------- */
+function abrirModalLeccion(arenaNum, p) {
+  const ar = ARENAS_ESTOICAS.find(x => x.n === arenaNum) || ARENAS_ESTOICAS[0];
+  const st = getAcadState(p.id);
+  const guardado = (st.talleres && st.talleres[ar.taller.id]) || null;
+
+  let h = '<div class="acad-modal">';
+  h += '<div class="acad-head">';
+  h += '<span class="arena-badge arena-badge-cat">ARENA ' + ar.n + ' · ' + JM.esc(ar.nombre.toUpperCase()) + '</span>';
+  h += '<button class="arena-mini-btn" data-accion="cerrar-acad-modal">Cerrar</button>';
+  h += '</div>';
+
+  /* Bloque estoico */
+  h += '<div class="acad-stoic" style="border-color:' + ar.color + '">';
+  h += '<div class="acad-stoic-quote">' + JM.esc(ar.cita) + ' — <strong>' + JM.esc(ar.filosofo) + '</strong></div>';
+  h += '<div class="acad-stoic-app"><strong>En Mobstar:</strong> ' + JM.esc(ar.aplicacion) + '</div>';
+  h += '</div>';
+
+  /* Lecciones cortas */
+  h += '<div class="arena-label" style="margin:12px 0 6px">LECCIONES APLICADAS A MOBSTAR</div>';
+  ar.lecciones.forEach((l, i) => {
+    h += '<div class="acad-lesson">';
+    h += '<div class="acad-lesson-t">' + (i + 1) + '. ' + JM.esc(l.titulo) + '</div>';
+    h += '<div class="acad-lesson-p">' + JM.esc(l.resumen) + '</div>';
+    h += '<div class="acad-lesson-act"><strong>Acción hoy:</strong> ' + JM.esc(l.accion) + '</div>';
+    h += '</div>';
+  });
+
+  /* Taller practico editable que produce algo real */
+  h += '<div class="acad-workshop">';
+  h += '<div class="acad-lesson-t" style="color:#67e8f9">' + JM.esc(ar.taller.titulo) + '</div>';
+  h += '<div class="acad-lesson-p">' + JM.esc(ar.taller.intro) + '</div>';
+  ar.taller.campos.forEach(c => {
+    const val = (guardado && guardado.campos && guardado.campos[c.k] !== undefined) ? guardado.campos[c.k] : c.def;
+    h += '<label class="acad-field-lbl">' + JM.esc(c.label) + '</label>';
+    h += '<textarea class="acad-textarea" data-taller-campo="' + JM.esc(c.k) + '" rows="2" placeholder="' + JM.esc(c.placeholder) + '">' + JM.esc(val) + '</textarea>';
+  });
+  h += '<div class="acad-workshop-btns">';
+  h += '<button class="arena-btn-battle" style="padding:11px 14px" data-guardar-taller="' + ar.n + '"><span class="arena-btn-battle-main" style="font-size:13px">GUARDAR TALLER (+25 TROFEOS)</span></button>';
+  h += '<button class="arena-mini-btn" data-copiar-taller="' + ar.n + '">Copiar texto listo</button>';
+  h += '<button class="arena-mini-btn duo-exam-btn" data-abrir-examen="' + ar.n + '">Hacer examen de Arena ' + ar.n + '</button>';
+  h += '</div></div>';
+  h += '</div>';
+
+  abrirModalOverlay(h);
+}
+
+/* ---------- 6. Render de Modal: Examen de Recapitulacion con Repaso de Errores ---------- */
+function abrirModalExamen(arenaNum, p) {
+  const ar = ARENAS_ESTOICAS.find(x => x.n === arenaNum) || ARENAS_ESTOICAS[0];
+  JM.ui.examenActivo = { arenaNum: ar.n, resp: new Array(ar.examen.length).fill(-1), evaluado: false };
+  renderModalExamen(p);
+}
+
+function renderModalExamen(p) {
+  const ex = JM.ui.examenActivo;
+  if (!ex) return;
+  const ar = ARENAS_ESTOICAS.find(x => x.n === ex.arenaNum) || ARENAS_ESTOICAS[0];
+
+  let h = '<div class="acad-modal">';
+  h += '<div class="acad-head">';
+  h += '<span class="arena-badge arena-badge-meta">EXAMEN · ARENA ' + ar.n + ' (' + JM.esc(ar.nombre) + ')</span>';
+  h += '<button class="arena-mini-btn" data-accion="cerrar-acad-modal">Cerrar</button>';
+  h += '</div>';
+
+  if (!ex.evaluado) {
+    h += '<div class="acad-lesson-p" style="margin:6px 0 12px">Responde las ' + ar.examen.length + ' preguntas. Apruebas con 80% o más (+40 trofeos y mejora continua con repaso de errores).</div>';
+    ar.examen.forEach((item, qi) => {
+      h += '<div class="quiz-q">';
+      h += '<div class="quiz-qt">' + (qi + 1) + '. ' + JM.esc(item.q) + '</div>';
+      item.opts.forEach((op, oi) => {
+        const sel = ex.resp[qi] === oi;
+        h += '<button class="quiz-opt' + (sel ? ' sel' : '') + '" data-quiz-q="' + qi + '" data-quiz-o="' + oi + '">' + JM.esc(op) + '</button>';
+      });
+      h += '</div>';
+    });
+    const faltan = ex.resp.filter(x => x < 0).length;
+    h += '<button class="arena-btn-battle" data-accion="calificar-examen" ' + (faltan > 0 ? 'disabled' : '') + ' style="margin-top:10px;padding:12px"><span class="arena-btn-battle-main" style="font-size:14px">' + (faltan > 0 ? 'FALTAN ' + faltan + ' PREGUNTAS' : 'CALIFICAR EXAMEN') + '</span></button>';
+  } else {
+    let aciertos = 0;
+    ar.examen.forEach((item, qi) => { if (ex.resp[qi] === item.ok) aciertos++; });
+    const pct = Math.round((aciertos / ar.examen.length) * 100);
+    const aprobado = pct >= 80;
+    h += '<div class="quiz-result' + (aprobado ? ' ok' : ' retry') + '">';
+    h += '<div class="quiz-score">' + pct + '% (' + aciertos + '/' + ar.examen.length + ')</div>';
+    h += '<div class="quiz-verdict">' + (aprobado ? '¡ARENA DOMINADA! +40 trofeos sumados' : 'Repasa tus errores e inténtalo de nuevo (meta: 80%)') + '</div>';
+    h += '</div>';
+
+    /* Repaso detallado de cada pregunta y errores */
+    h += '<div class="arena-label" style="margin:10px 0 6px">REPASO Y MEJORA CONTINUA</div>';
+    ar.examen.forEach((item, qi) => {
+      const bien = ex.resp[qi] === item.ok;
+      h += '<div class="quiz-review ' + (bien ? 'ok' : 'bad') + '">';
+      h += '<div class="quiz-qt">' + (bien ? '✓ ' : '✗ ') + (qi + 1) + '. ' + JM.esc(item.q) + '</div>';
+      if (!bien) {
+        h += '<div class="quiz-rev-ans">Tu respuesta: ' + JM.esc(item.opts[ex.resp[qi]] || '—') + '</div>';
+        h += '<div class="quiz-rev-ok">Correcta: ' + JM.esc(item.opts[item.ok]) + '</div>';
+      }
+      h += '<div class="quiz-rev-exp">' + JM.esc(item.exp) + '</div>';
+      h += '</div>';
+    });
+
+    h += '<div class="acad-workshop-btns" style="margin-top:10px">';
+    if (!aprobado) {
+      h += '<button class="arena-btn-battle" style="padding:11px" data-abrir-examen="' + ar.n + '"><span class="arena-btn-battle-main" style="font-size:13px">REINTENTAR EXAMEN</span></button>';
+    }
+    h += '<button class="arena-mini-btn" data-accion="cerrar-acad-modal">Volver al camino</button>';
+    h += '</div>';
+  }
+  h += '</div>';
+  abrirModalOverlay(h);
+}
+
+/* ---------- 7. Render de Modal: Mision Tryhard Completa -> DORADA ---------- */
+function abrirModalTryhard(p) {
+  const st = getAcadState(p.id);
+  const th = st.tryhard;
+  let h = '<div class="acad-modal' + (th.dorada ? ' is-gold' : '') + '">';
+  h += '<div class="acad-head">';
+  h += '<span class="tryhard-badge' + (th.dorada ? ' is-gold' : '') + '">' + (th.dorada ? '★ MISIÓN DORADA' : 'MISIÓN TRYHARD COMPLETA') + '</span>';
+  h += '<button class="arena-mini-btn" data-accion="cerrar-acad-modal">Cerrar</button>';
+  h += '</div>';
+  h += '<div class="tryhard-title" style="margin-top:6px">' + JM.esc(MISION_TRYHARD.titulo) + '</div>';
+  h += '<div class="tryhard-sub">' + JM.esc(MISION_TRYHARD.sub) + '</div>';
+
+  h += '<div class="arena-label" style="margin:10px 0 6px">OBJETIVOS DEL CIRCUITO</div>';
+  MISION_TRYHARD.objetivos.forEach((txt, i) => {
+    const ok = !!th.pasos[i];
+    h += '<button class="arena-step' + (ok ? ' done' : '') + '" data-th-paso="' + i + '">';
+    h += '<span class="arena-step-chk">' + (ok ? '✓' : (i + 1)) + '</span>';
+    h += '<span class="arena-step-txt">' + JM.esc(txt) + '</span>';
+    h += '</button>';
+  });
+
+  h += '<div class="acad-lesson" style="margin-top:10px">';
+  h += '<div class="acad-lesson-t">Guion y seguimiento listos para copiar</div>';
+  h += '<div class="acad-lesson-p" style="white-space:pre-line">' + JM.esc(MISION_TRYHARD.guion) + '</div>';
+  h += '<button class="arena-mini-btn" style="margin-top:6px" data-accion="copiar-guion-tryhard">Copiar guion</button>';
+  h += '</div>';
+
+  h += '<div class="tryhard-sales-box">';
+  h += '<label class="acad-field-lbl" for="thVentasInput">Ventas reales cerradas en esta misión (≥ 1 la vuelve DORADA):</label>';
+  h += '<div style="display:flex;gap:8px;align-items:center">';
+  h += '<input id="thVentasInput" type="number" min="0" max="50" class="acad-input" value="' + (th.ventasCerradas || 0) + '">';
+  h += '<button class="arena-mini-btn" data-accion="ir-registrar-venta-panel">Registrar venta en panel</button>';
+  h += '</div></div>';
+
+  const todos = th.pasos.every(Boolean);
+  h += '<button class="arena-btn-battle' + ((todos && (th.ventasCerradas || 0) >= 1) ? ' is-gold' : '') + '" style="margin-top:12px;padding:13px" data-accion="completar-tryhard" ' + (todos ? '' : 'disabled') + '>';
+  h += '<span class="arena-btn-battle-main" style="font-size:14px">' + ((th.ventasCerradas || 0) >= 1 ? '★ RECLAMAR MISIÓN DORADA (+140 TROFEOS)' : 'COMPLETAR TRYHARD (+80 TROFEOS)') + '</span>';
+  h += '<span class="arena-btn-battle-sub">' + (todos ? ((th.ventasCerradas || 0) >= 1 ? 'Cerraste ' + th.ventasCerradas + ' venta(s): ¡Se vuelve DORADA!' : 'Cierra ≥1 venta para volverla DORADA') : 'Marca todos los objetivos para reclamar') + '</span>';
+  h += '</button>';
+  h += '</div>';
+  abrirModalOverlay(h);
+}
+
+/* ---------- 8. Envolver JM.vistaArena para sumar tabs Camino + Arenas Estoicas + Banner Estoico ---------- */
+const origVistaArena = JM.vistaArena;
+JM.vistaArena = function (p) {
+  let html = origVistaArena(p);
+  if (JM.ui.batallaActiva) return html;
+
+  const jg = JM.juegoDe(p.id);
+  const st = getAcadState(p.id);
+  const sub = JM.ui.arenaSub || 'inicio';
+
+  /* 1) Agregar pestaña "Camino" justo despues de "Batalla" */
+  html = html.replace(
+    '<button class="arena-tab' + (sub === 'arenas' ? ' on' : '') + '" data-arenasub="arenas">Arenas</button>',
+    '<button class="arena-tab' + (sub === 'camino' ? ' on' : '') + '" data-arenasub="camino">Camino</button>' +
+    '<button class="arena-tab' + (sub === 'arenas' ? ' on' : '') + '" data-arenasub="arenas">Arenas (7)</button>'
+  );
+
+  /* 2) En pestaña Batalla (inicio): agregar cita estoica de la arena actual + chip de racha y acceso directo a Tryhard */
+  if (sub === 'inicio') {
+    const ar = ARENAS_ESTOICAS.slice().reverse().find(a => jg.trofeos >= a.min) || ARENAS_ESTOICAS[0];
+    const stoicStrip =
+      '<div class="arena-stoic-strip" style="border-color:' + ar.color + '">' +
+        '<div class="arena-stoic-top"><span>' + JM.esc(ar.filosofo.toUpperCase()) + ' · ' + JM.esc(ar.nombre.toUpperCase()) + '</span><span>Racha: ' + (st.racha || 0) + 'd</span></div>' +
+        '<div class="arena-stoic-q">' + JM.esc(ar.cita) + '</div>' +
+        '<div class="arena-stoic-btns">' +
+          '<button class="arena-mini-btn" data-abrir-leccion="' + ar.n + '">Lección y taller</button>' +
+          '<button class="arena-mini-btn duo-exam-btn" data-abrir-examen="' + ar.n + '">Examen Arena ' + ar.n + '</button>' +
+          '<button class="arena-mini-btn' + (st.tryhard && st.tryhard.dorada ? ' is-gold' : '') + '" data-accion="abrir-tryhard">' + (st.tryhard && st.tryhard.dorada ? '★ Tryhard Dorada' : 'Tryhard') + '</button>' +
+        '</div>' +
+      '</div>';
+    html = html.replace('<div class="arena-next-card">', stoicStrip + '<div class="arena-next-card">');
+  }
+
+  /* 3) Si el tab activo es "camino", renderizar Camino Duolingo + Mision Tryhard Dorada */
+  if (sub === 'camino') {
+    const marker = '<div class="arena-tabs">';
+    const idx = html.indexOf(marker);
+    if (idx >= 0) {
+      const endTabs = html.indexOf('</div>', idx) + 6;
+      html = html.slice(0, endTabs) + renderCaminoDuolingo(p, jg) + '</div>';
+    }
+  }
+
+  /* 4) Si el tab activo es "arenas", mostrar las 7 Arenas Estoicas con botones de Leccion+Taller y Examen */
+  if (sub === 'arenas') {
+    const marker = '<div class="arena-tabs">';
+    const idx = html.indexOf(marker);
+    if (idx >= 0) {
+      const endTabs = html.indexOf('</div>', idx) + 6;
+      let arHtml = '<div class="arena-ladder">';
+      ARENAS_ESTOICAS.forEach(a => {
+        const desbl = jg.trofeos >= a.min;
+        const ex = st.examenes[a.n];
+        const tall = st.talleres[a.taller.id];
+        arHtml += '<div class="arena-tier-card' + (desbl ? ' unlocked' : ' locked') + '" style="border-color:' + (desbl ? a.color : 'rgba(168,85,247,.18)') + '">';
+        arHtml += '<div class="arena-tier-stage">' + JM.ilustracionArena(a.n) + '</div>';
+        arHtml += '<div class="arena-tier-meta">';
+        arHtml += '<div class="arena-tier-top"><span class="arena-tier-num">ARENA ' + a.n + ' · ' + JM.esc(a.filosofo.toUpperCase()) + '</span><span class="arena-tier-req">' + a.min + ' trofeos</span></div>';
+        arHtml += '<div class="arena-tier-name">' + JM.esc(a.nombre) + '</div>';
+        arHtml += '<div class="arena-tier-sub">' + JM.esc(a.sub) + '</div>';
+        arHtml += '<div class="duo-node-quote" style="margin:6px 0">' + JM.esc(a.cita) + '</div>';
+        arHtml += '<div class="duo-node-actions">';
+        arHtml += '<button class="arena-mini-btn" data-abrir-leccion="' + a.n + '">Lección y taller' + (tall ? ' ✓' : '') + '</button>';
+        arHtml += '<button class="arena-mini-btn duo-exam-btn" data-abrir-examen="' + a.n + '">Examen' + (ex && ex.aprobado ? ' ✓ ' + ex.mejorPct + '%' : '') + '</button>';
+        arHtml += '</div></div></div>';
+      });
+      arHtml += '</div></div>';
+      html = html.slice(0, endTabs) + arHtml;
+    }
+  }
+
+  return html;
+};
+
+/* ---------- 9. Envolver completarBatallaArena para sumar racha diaria estilo Duolingo ---------- */
+const origCompletar = JM.completarBatallaArena;
+JM.completarBatallaArena = function () {
+  const p = personaActiva();
+  if (p) registrarActividadRacha(p.id);
+  return origCompletar ? origCompletar.apply(this, arguments) : undefined;
+};
+
+/* ---------- 10. Eventos de Academia, Talleres, Examenes y Tryhard Dorada ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-abrir-leccion],[data-abrir-examen],[data-guardar-taller],[data-copiar-taller],[data-quiz-q],[data-th-paso],[data-accion]');
+  if (!el) return;
+  const p = personaActiva();
+  if (!p) return;
+
+  if (el.dataset.abrirLeccion) {
+    abrirModalLeccion(Number(el.dataset.abrirLeccion), p);
+    return;
+  }
+  if (el.dataset.abrirExamen) {
+    abrirModalExamen(Number(el.dataset.abrirExamen), p);
+    return;
+  }
+  if (el.dataset.guardarTaller) {
+    const ar = ARENAS_ESTOICAS.find(x => x.n === Number(el.dataset.guardarTaller));
+    if (!ar) return;
+    const campos = {};
+    document.querySelectorAll('[data-taller-campo]').forEach(t => {
+      campos[t.dataset.tallerCampo] = t.value.trim();
+    });
+    const st = getAcadState(p.id);
+    const yaTenia = !!st.talleres[ar.taller.id];
+    st.talleres[ar.taller.id] = { campos, fecha: new Date().toISOString() };
+    registrarActividadRacha(p.id);
+    if (!yaTenia) {
+      const jg = JM.juegoDe(p.id);
+      jg.trofeos = (jg.trofeos || 0) + 25;
+      jg.xp = (jg.xp || 0) + 35;
+      JM.S.partidas.unshift({
+        id: 'taller_' + ar.taller.id + '_' + Date.now(),
+        fecha: new Date().toISOString(),
+        personaId: p.id,
+        tipo: 'taller_academia',
+        batallaId: ar.taller.id,
+        titulo: ar.taller.titulo,
+        ganada: true,
+        trofeos: 25,
+        xp: 35,
+        monedas: 20
+      });
+    }
+    JM.guardar();
+    JM.toast(yaTenia ? 'Taller actualizado y guardado' : 'Taller guardado · +25 trofeos');
+    JM.render();
+    return;
+  }
+  if (el.dataset.copiarTaller) {
+    const ar = ARENAS_ESTOICAS.find(x => x.n === Number(el.dataset.copiarTaller));
+    if (!ar) return;
+    const lineas = [ar.taller.titulo + ' — Mobstar Center'];
+    ar.taller.campos.forEach(c => {
+      const inp = document.querySelector('[data-taller-campo="' + c.k + '"]');
+      lineas.push('\n' + c.label + ':\n' + (inp ? inp.value.trim() : c.def));
+    });
+    const txt = lineas.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+    }
+    JM.toast('Taller copiado listo para pegar');
+    return;
+  }
+  if (el.dataset.quizQ !== undefined && JM.ui.examenActivo) {
+    JM.ui.examenActivo.resp[Number(el.dataset.quizQ)] = Number(el.dataset.quizO);
+    renderModalExamen(p);
+    return;
+  }
+  if (el.dataset.thPaso !== undefined) {
+    const st = getAcadState(p.id);
+    const i = Number(el.dataset.thPaso);
+    st.tryhard.pasos[i] = !st.tryhard.pasos[i];
+    JM.guardar();
+    abrirModalTryhard(p);
+    return;
+  }
+
+  const acc = el.dataset.accion;
+  if (acc === 'cerrar-acad-modal') {
+    JM.ui.examenActivo = null;
+    JM.cerrarOverlay();
+    JM.render();
+  } else if (acc === 'calificar-examen' && JM.ui.examenActivo) {
+    const ex = JM.ui.examenActivo;
+    const ar = ARENAS_ESTOICAS.find(x => x.n === ex.arenaNum);
+    if (!ar) return;
+    let aciertos = 0;
+    ar.examen.forEach((item, qi) => { if (ex.resp[qi] === item.ok) aciertos++; });
+    const pct = Math.round((aciertos / ar.examen.length) * 100);
+    const aprobado = pct >= 80;
+    ex.evaluado = true;
+
+    const st = getAcadState(p.id);
+    const prev = st.examenes[ar.n];
+    const primeraVezAprobado = aprobado && !(prev && prev.aprobado);
+    st.examenes[ar.n] = {
+      mejorPct: Math.max(pct, (prev && prev.mejorPct) || 0),
+      aprobado: aprobado || !!(prev && prev.aprobado),
+      intentos: ((prev && prev.intentos) || 0) + 1,
+      fecha: new Date().toISOString()
+    };
+    registrarActividadRacha(p.id);
+    if (primeraVezAprobado) {
+      const jg = JM.juegoDe(p.id);
+      jg.trofeos = (jg.trofeos || 0) + 40;
+      jg.xp = (jg.xp || 0) + 60;
+      JM.S.partidas.unshift({
+        id: 'examen_arena_' + ar.n + '_' + Date.now(),
+        fecha: new Date().toISOString(),
+        personaId: p.id,
+        tipo: 'examen_arena',
+        batallaId: 'examen_' + ar.n,
+        titulo: 'Examen ' + ar.nombre + ' (' + pct + '%)',
+        ganada: true,
+        trofeos: 40,
+        xp: 60,
+        monedas: 35
+      });
+    }
+    JM.guardar();
+    renderModalExamen(p);
+  } else if (acc === 'abrir-tryhard') {
+    abrirModalTryhard(p);
+  } else if (acc === 'copiar-guion-tryhard') {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(MISION_TRYHARD.guion).catch(() => {});
+    }
+    JM.toast('Guion Tryhard copiado');
+  } else if (acc === 'completar-tryhard') {
+    const st = getAcadState(p.id);
+    const th = st.tryhard;
+    if (!th.pasos.every(Boolean)) return;
+    const ventas = Number((document.getElementById('thVentasInput') || {}).value || th.ventasCerradas || 0);
+    th.ventasCerradas = ventas;
+    const esDorada = ventas >= 1;
+    const yaDorada = !!th.dorada;
+    th.completada = true;
+    th.dorada = th.dorada || esDorada;
+    th.fecha = new Date().toISOString();
+    registrarActividadRacha(p.id);
+
+    const trof = esDorada ? (yaDorada ? 40 : MISION_TRYHARD.trofeosDorada) : MISION_TRYHARD.trofeosBase;
+    const jg = JM.juegoDe(p.id);
+    jg.trofeos = (jg.trofeos || 0) + trof;
+    jg.xp = (jg.xp || 0) + (esDorada ? MISION_TRYHARD.xpDorada : 90);
+    jg.monedas = (jg.monedas || 0) + (esDorada ? MISION_TRYHARD.monedasDorada : 70);
+    JM.S.partidas.unshift({
+      id: 'tryhard_' + Date.now(),
+      fecha: new Date().toISOString(),
+      personaId: p.id,
+      tipo: 'mision_tryhard',
+      batallaId: MISION_TRYHARD.id,
+      titulo: esDorada ? '★ Misión Tryhard DORADA (' + ventas + ' venta)' : 'Misión Tryhard completada',
+      ganada: true,
+      dorada: esDorada,
+      ventasCerradas: ventas,
+      trofeos: trof,
+      xp: esDorada ? MISION_TRYHARD.xpDorada : 90,
+      monedas: esDorada ? MISION_TRYHARD.monedasDorada : 70
+    });
+    JM.guardar();
+    JM.cerrarOverlay();
+    JM.toast(esDorada ? '★ ¡MISIÓN TRYHARD DORADA! +' + trof + ' trofeos' : 'Tryhard completada · +' + trof + ' trofeos');
+    JM.render();
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'thVentasInput') {
+    const p = personaActiva();
+    if (!p) return;
+    const st = getAcadState(p.id);
+    st.tryhard.ventasCerradas = Math.max(0, Number(e.target.value) || 0);
+  }
+});
+
+})(window.JM);
