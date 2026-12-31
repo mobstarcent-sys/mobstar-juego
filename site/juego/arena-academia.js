@@ -6,6 +6,11 @@ window.JM = window.JM || {};
 function personaActiva() {
   return (JM.persona && JM.ui && JM.ui.persona ? JM.persona(JM.ui.persona) : null) || (JM.S && JM.S.equipo && JM.S.equipo[0]) || null;
 }
+function cerrarModalOverlay() {
+  const ov = document.getElementById('overlay');
+  if (ov) { ov.classList.remove('on', 'open'); ov.hidden = true; ov.innerHTML = ''; }
+  if (JM.cerrarOverlay) try { cerrarModalOverlay(); } catch (_) {}
+}
 function abrirModalOverlay(html) {
   const ov = document.getElementById('overlay');
   if (ov) {
@@ -578,7 +583,7 @@ function registrarActividadRacha(pid) {
 }
 
 /* Reemplazar JM.ARENAS con las 7 Arenas Estoicas para que todo el juego las comparta */
-JM.ARENAS = ARENAS_ESTOICAS.map(a => ({ n: a.n, nombre: a.nombre, min: a.min, sub: a.sub }));
+JM.ARENAS = ARENAS_ESTOICAS.map(a => ({ n: a.n, num: a.n, nombre: a.nombre, min: a.min, trofeos: a.min, sub: a.sub, nota: a.sub }));
 JM.ARENAS_ESTOICAS = ARENAS_ESTOICAS;
 JM.MISION_TRYHARD = MISION_TRYHARD;
 
@@ -988,7 +993,7 @@ document.addEventListener('click', e => {
   const acc = el.dataset.accion;
   if (acc === 'cerrar-acad-modal') {
     JM.ui.examenActivo = null;
-    JM.cerrarOverlay();
+    cerrarModalOverlay();
     JM.render();
   } else if (acc === 'calificar-examen' && JM.ui.examenActivo) {
     const ex = JM.ui.examenActivo;
@@ -1069,7 +1074,7 @@ document.addEventListener('click', e => {
       monedas: esDorada ? MISION_TRYHARD.monedasDorada : 70
     });
     JM.guardar();
-    JM.cerrarOverlay();
+    cerrarModalOverlay();
     JM.toast(esDorada ? '★ ¡MISIÓN TRYHARD DORADA! +' + trof + ' trofeos' : 'Tryhard completada · +' + trof + ' trofeos');
     JM.render();
   }

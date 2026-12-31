@@ -908,3 +908,72 @@
 .quiz-rev-ans { color: #fda4af; margin-top: 3px; }
 .quiz-rev-ok { color: #6ee7b7; font-weight: 700; margin-top: 2px; }
 .quiz-rev-exp { color: #cbd5e1; margin-top: 4px; line-height: 1.4; }
+
+
+/* --- Botones y tarjetas Academia Neon --- */
+.arena-mini-btn {
+  background: rgba(34, 16, 68, .92);
+  border: 1px solid rgba(168, 85, 247, .48);
+  color: #f3e8ff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.arena-mini-btn:hover { border-color: #c084fc; background: rgba(68, 28, 124, .95); }
+.arena-mini-btn:active { transform: scale(.96); }
+.arena-btn-battle {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9333ea, #c026d3 55%, #f59e0b);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 0 22px rgba(168, 85, 247, .42);
+}
+.arena-btn-battle:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.arena-btn-battle-main { font-family: 'Orbitron', sans-serif; letter-spacing: .06em; }
+.arena-btn-battle-sub { font-size: 11px; opacity: .92; font-weight: 600; }
+.arena-bar-wrap { height: 8px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.arena-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a855f7, #22d3ee); transition: width .25s ease; }
+.arena-step {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  margin-bottom: 7px;
+  border-radius: 12px;
+  background: rgba(20, 10, 42, .9);
+  border: 1px solid rgba(168, 85, 247, .28);
+  color: #f3e8ff;
+  font-size: 12px;
+  cursor: pointer;
+}
+.arena-step.done { border-color: #34d399; background: rgba(16, 62, 48, .48); }
+.arena-step-chk {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(168, 85, 247, .24); border: 1px solid rgba(168, 85, 247, .55);
+  font-size: 11px; font-weight: 800; color: #fff;
+}
+.arena-step.done .arena-step-chk { background: #10b981; border-color: #34d399; color: #052e16; }
+.arena-ladder { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.arena-tier-card {
+  background: rgba(18, 10, 38, .92);
+  border: 1px solid rgba(168, 85, 247, .32);
+  border-radius: 16px;
+  padding: 12px;
+}
+.arena-tier-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: #c4b5fd; }
+.arena-tier-name { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; color: #fff; margin-top: 3px; }
+.arena-tier-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
