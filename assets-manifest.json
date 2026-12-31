@@ -1,0 +1,269 @@
+{
+ "bundles": [
+  [
+   "binary-assets/part-00.txt",
+   "binary-assets/part-01.txt",
+   "binary-assets/part-02.txt",
+   "binary-assets/part-03.txt",
+   "binary-assets/part-04.txt",
+   "binary-assets/part-05.txt",
+   "binary-assets/part-06.txt",
+   "binary-assets/part-07.txt",
+   "binary-assets/part-08.txt",
+   "binary-assets/part-09.txt",
+   "binary-assets/part-10.txt",
+   "binary-assets/part-11.txt",
+   "binary-assets/part-12.txt",
+   "binary-assets/part-13.txt",
+   "binary-assets/part-14.txt",
+   "binary-assets/part-15.txt",
+   "binary-assets/part-16.txt"
+  ]
+ ],
+ "files": {
+  "icons/icon-192.png": {
+   "sha256": "1b1ca208b1ede2055e54edbec3f470c3ed1374834c76b283d81b25e4e216689e",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/icons/icon-192.png"
+  },
+  "icons/icon-512.png": {
+   "sha256": "2765bc58a36e6b3064570e110db74fc399f7cc8363778d70f2142396fa6c84bb",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/icons/icon-512.png"
+  },
+  "juego/fonts/orbitron.ttf": {
+   "sha256": "46eefc7084fd9abffd87547c47f729b6071c7f7a8d5af281266bb09e5461c435",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/fonts/orbitron.ttf"
+  },
+  "juego/fonts/spacegrotesk.ttf": {
+   "sha256": "697a7905c71f7c61d071648bc73449541796af865b51c86a672795f3b452b142",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/fonts/spacegrotesk.ttf"
+  },
+  "juego/icon-180.png": {
+   "sha256": "f1a6997f6ee7fbbaed12fc07160699f016a4ee2b911d3d87ef3a8e294a4d704a",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/icon-180.png"
+  },
+  "juego/icon-192.png": {
+   "sha256": "9a76a81d692d8cc5d69c311648a06f68f86571fdb48a35d802e5937848289f40",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/icon-192.png"
+  },
+  "juego/icon-512.png": {
+   "sha256": "4630b31283e4ff2427988812439e764e17e4887ce259781a52c5ef512a0277f0",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/icon-512.png"
+  },
+  "juego/img/campana/c01-cuadrado.jpg": {
+   "sha256": "e355cdfb0f1957d3c96e49e354026e70226e7ccc1935f8a000c2c9e0b3c08caf"
+  },
+  "juego/img/campana/c01-historia.jpg": {
+   "sha256": "e97796c4f437170b38cdefa2c92dddf0579cf999bccf613c4fcd8c44ff2b0ca3"
+  },
+  "juego/img/campana/c02-cuadrado.jpg": {
+   "sha256": "d09bf7d2cf2aba674ce6beae766a78f03928778dc908bdad4ce2f83adb6937c4"
+  },
+  "juego/img/campana/c02-historia.jpg": {
+   "sha256": "17ef638ec8b4112bbe17264db4798f00c8ec52175c2dee16a243539b9cc28e6d"
+  },
+  "juego/img/campana/c03-cuadrado.jpg": {
+   "sha256": "04475fcf60c4d3b93538402e166ca8f98a7b579abd1572984226ca6b7df46d9f"
+  },
+  "juego/img/campana/c03-historia.jpg": {
+   "sha256": "a8d1320dcc25a78cc444b2f4dedc46668cfc879e1844e8f7b7f6d0fe93060342"
+  },
+  "juego/img/campana/c04-cuadrado.jpg": {
+   "sha256": "ea98fac2e34d1bb853da3a11fc7c21f75fb4d34f9168e32149447cf4bc410742"
+  },
+  "juego/img/campana/c04-historia.jpg": {
+   "sha256": "84ad2a76185feb31f5dee86d46634ed3d6ece9e04db72f1de95cbc72545b4847"
+  },
+  "juego/img/campana/c05-cuadrado.jpg": {
+   "sha256": "a7315fecdb2c0d81900d46a37b25ba27d672f00f5c6a6ce00396d53b1eabed4e"
+  },
+  "juego/img/campana/c05-historia.jpg": {
+   "sha256": "54a8947fbb3a5b100e58296613da24fbdad8596a0e419c8cd6683744043f15ae"
+  },
+  "juego/img/campana/c06-cuadrado.jpg": {
+   "sha256": "597ffc3838f712715309a0a7d4be99fda3198503609eaac978559b7da7d3d036"
+  },
+  "juego/img/campana/c06-historia.jpg": {
+   "sha256": "869790748eb3d1763f7260d9c81c345d680a7e27d23638b410b05be36053df42"
+  },
+  "juego/img/campana/c07-cuadrado.jpg": {
+   "sha256": "2baf1c45b5c0577ad57ffaec6ac4ce917457aad37d583755885727c113b3bd39"
+  },
+  "juego/img/campana/c07-historia.jpg": {
+   "sha256": "e55cd5bb65850b9e199fbf1b7028c4dd91f6a2008ee58de6276a96d91299aee3"
+  },
+  "juego/img/campana/c09-cuadrado.jpg": {
+   "sha256": "5bedaa5be5a0f830751965160a67f1d5226a332d634a53d6a2ada54cc2f869f5"
+  },
+  "juego/img/campana/c09-historia.jpg": {
+   "sha256": "3ef192294d6f1bf84830a812a4291d90ce871cbe13e75732d367ade972a2f5f0"
+  },
+  "juego/img/campana/c10-cuadrado.jpg": {
+   "sha256": "41fb2b30109fe14a90cda18e8af222b2c5947ca824b619ba36688f3ccd7bdc58"
+  },
+  "juego/img/campana/c10-historia.jpg": {
+   "sha256": "61375ed4154b8124d152ab01aadccdd483c0be31167284bb45a6502ca7511db8"
+  },
+  "juego/img/campana/c11-cuadrado.jpg": {
+   "sha256": "50ee04e08c60aab95532592a742998132c78f86667fab8f35ad913302df760e2"
+  },
+  "juego/img/campana/c11-historia.jpg": {
+   "sha256": "eb3167d9f122995b606019c041292bcd6e73c20659077d66cb7019d62ffb0f6b"
+  },
+  "juego/img/campana/c12-cuadrado.jpg": {
+   "sha256": "f97e67c0a264538e82fcd668d98c2760959c38cc0159ea14349cb136f36ba9fa"
+  },
+  "juego/img/campana/c12-historia.jpg": {
+   "sha256": "6ac414dc619309770852462111c90353418ba0bb08eddccc8fc0046533c421ff"
+  },
+  "juego/img/campana/c13-cuadrado.jpg": {
+   "sha256": "b75596203bb12588971f03491e12da4afde4dc7e1941e65c2c81e966e60a0550"
+  },
+  "juego/img/campana/c13-historia.jpg": {
+   "sha256": "62f70e045560cb90b7f3a9f5dfe9595883f251e72333eeb6aca0ac89c37e205c"
+  },
+  "juego/img/campana/c14-cuadrado.jpg": {
+   "sha256": "3cc1d1773719a6842bab8f36e2e6a37186be4338321359f89447dbebf43e8ec7"
+  },
+  "juego/img/campana/c14-historia.jpg": {
+   "sha256": "d553079e33e9454772bc6045998d7a6487518492739f1ab6aa4650bf2495d72f"
+  },
+  "juego/img/campana/c15-cuadrado.jpg": {
+   "sha256": "402dca9a413306f1bcaef4b2b22539d24b48718c4afe228889ebe28b07a2b27b"
+  },
+  "juego/img/campana/c15-historia.jpg": {
+   "sha256": "909ceafc62fe9e42fe872d79da042afee3c4294ecede725478dd55b659f6fa72"
+  },
+  "juego/img/campana/c16-cuadrado.jpg": {
+   "sha256": "6d8eeeea8ea026eac9198a9d446e425b8294d111ae5e0c7e0b4ca860183651c1"
+  },
+  "juego/img/campana/c16-historia.jpg": {
+   "sha256": "0458b3f83803c363760e6fa4b487701c0a7345d446f63154e2e7b90289bbfc39"
+  },
+  "juego/img/campana/c19-cuadrado.jpg": {
+   "sha256": "e4cbcb27252eec85d684bc7847895608515b4fbe2da4925edf40796daedccc11"
+  },
+  "juego/img/campana/c19-historia.jpg": {
+   "sha256": "a441d3114e9b78a0eed7f678403b26f07e1aaa13f116b74b45f70a056435f147"
+  },
+  "juego/img/campana/c20-cuadrado.jpg": {
+   "sha256": "67180386f44600707917498a958e01f713f977a2fa732b165f2c08dd1753fe55"
+  },
+  "juego/img/campana/c20-historia.jpg": {
+   "sha256": "a40f67aebae3c8569fbfd272f865f9dcdf4598e63d0f8cc88473d8388362d96f"
+  },
+  "juego/img/campana/u-16pm-cuadrado.jpg": {
+   "sha256": "9830e11de01d16f4a6a25f3e6f6fe8ebebe43121e6436ce7090d65e6858a10b6"
+  },
+  "juego/img/campana/u-16pm-historia.jpg": {
+   "sha256": "2d4b5f8fd22b75443d7ed8aa3986bd72ff4c4e54b821409ea37190a9177b4222"
+  },
+  "juego/img/campana/u-17e-cuadrado.jpg": {
+   "sha256": "e23bee0908880789ca3a727e1718e94887f93b4586324f4feedbab3f5fae6c03"
+  },
+  "juego/img/campana/u-17e-historia.jpg": {
+   "sha256": "47cffa764e6a774ada60df53d6f7fe9359156bb85eba96afe2e9cc4fdab4a15e"
+  },
+  "juego/img/campana/u-17pm-cuadrado.jpg": {
+   "sha256": "8ff57559a7e89f7314688fe8c00419ef73e977e2875e5fd86ec0dce2645d2998"
+  },
+  "juego/img/campana/u-17pm-historia.jpg": {
+   "sha256": "f92431a567554932d3e95c0a5b067d39d02b1dceadb4d0ffd9bbc6155a5d96ad"
+  },
+  "juego/img/campana/u-cable-cuadrado.jpg": {
+   "sha256": "9502ab6fee00533c3bf696f0ed1aaf8da19d4505118a5aa14018e577c5c029e6"
+  },
+  "juego/img/campana/u-cable-historia.jpg": {
+   "sha256": "0f7ca7466ca1835c92c424d4f439147a6976c23e68676a2e95c6b0ec43b1e381"
+  },
+  "juego/img/campana/u-watch-cuadrado.jpg": {
+   "sha256": "9f9ba94929d789aaa044298e8d59f90c6233d3211308a2db572aafee88e6b026"
+  },
+  "juego/img/campana/u-watch-historia.jpg": {
+   "sha256": "5852316c3836cb71fc0d45618e7d47c9fdbfeb19dfc2cdc91ac51a33c470f1b2"
+  },
+  "juego/img/m14.jpg": {
+   "sha256": "36a36d92cece2b356bed541ed15f88d6afd2b85be0f56949f67cf52eced11d52",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m14.jpg"
+  },
+  "juego/img/m14p.jpg": {
+   "sha256": "5d0f5ab73b99ae3e968c1342302c34f258b60603ecfde18de82d79110d7b980f",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m14p.jpg"
+  },
+  "juego/img/m14plus.jpg": {
+   "sha256": "ed011fb512ab84c3a2a68242d9b19935c0caf9fa3b9b968bddfc0e73b9c77e3b",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m14plus.jpg"
+  },
+  "juego/img/m15.jpg": {
+   "sha256": "e65c40fd62e7f18ebb9aa496f503e57d794641feb15a9c19c27be366002dc56f",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m15.jpg"
+  },
+  "juego/img/m15p.jpg": {
+   "sha256": "88489703a4e47cfea33c97d6700b3c485084b6ccb14f8d04122eaf53beddb053",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m15p.jpg"
+  },
+  "juego/img/m15pm.jpg": {
+   "sha256": "0474e754cf9d7ec32d609b821559fb38d5ec7918ad4f10be5f7309fe3feee63a",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m15pm.jpg"
+  },
+  "juego/img/m16.jpg": {
+   "sha256": "403e759612b82cc46e0c6f8f5ffd82d508d024946cabbc158e2fac50da1f5a97",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m16.jpg"
+  },
+  "juego/img/m16p.jpg": {
+   "sha256": "bc0eae5c464e54d75c5dc993d322f7ef77aff56be57ea598211d0f226d446749",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m16p.jpg"
+  },
+  "juego/img/m16plus.jpg": {
+   "sha256": "2edac49b8ef817d86fbc4bf50dd4ade62c53e46559426c84b7e70829455a80f2",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m16plus.jpg"
+  },
+  "juego/img/m16pm.jpg": {
+   "sha256": "d7a7315bf4b506674ebf96541b53c4311b522e0589064fa522573c7f5e048e36",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m16pm.jpg"
+  },
+  "juego/img/m17.jpg": {
+   "sha256": "8b5c8f01d8d23de2910721d543d1f8c7f92ca15fac61d99ebb9af9e00f4c39c1",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m17.jpg"
+  },
+  "juego/img/m17air.jpg": {
+   "sha256": "7748145f4adce9caccf4377876b5dd015122e38bec96e344460d8661bd5eb039",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m17air.jpg"
+  },
+  "juego/img/m17p.jpg": {
+   "sha256": "bb1a0c30323207af240cde3f7d65724b97081835d82c9d499253d67cc93e4d77",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m17p.jpg"
+  },
+  "juego/img/m17pm.jpg": {
+   "sha256": "6679b38e906979a902de01f75a763fc0fc5c49336aef4f6f5364389a88e84767",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m17pm.jpg"
+  },
+  "juego/img/m18p.jpg": {
+   "sha256": "ae78c791644494d5779ac684fca05ebfb262250d0c17f6336a4bb42452e52114",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m18p.jpg"
+  },
+  "juego/img/m18pm.jpg": {
+   "sha256": "072576c6102b639c613d8ae9da1d85af4d4dbcdc3f04183586e28aecdcd737f7",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/m18pm.jpg"
+  },
+  "juego/img/real-16plus.jpg": {
+   "sha256": "3e9d284f881141b515b5feb5c57199eb5fcd02c12bee6764d91e0833f3a13f11",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/real-16plus.jpg"
+  },
+  "juego/img/real-17.jpg": {
+   "sha256": "184c21c5ab14f412556fa1c58eedffae0694f61ee8696f3f23d08ceaf9489a6b",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/real-17.jpg"
+  },
+  "juego/img/real-17e.jpg": {
+   "sha256": "9ef3fa3d3402ed58d476a29e4c9ded4a0a0ecda638e126046b5211ef00e2ad65",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/real-17e.jpg"
+  },
+  "juego/img/real-17p.jpg": {
+   "sha256": "b1e354d2a404a77a38dc57118e678195a575e374bf75a57a993338e0953b4802",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/real-17p.jpg"
+  },
+  "juego/img/real-17pm.jpg": {
+   "sha256": "fa12d8cc50ec0048be7320a494c7322c355aec8f4afe64a091c2a250002cd131",
+   "url": "https://mobstar-panel-equipo-preview.netlify.app/juego/img/real-17pm.jpg"
+  }
+ }
+}
