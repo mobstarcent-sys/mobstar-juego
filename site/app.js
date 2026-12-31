@@ -2709,12 +2709,13 @@ function revisarConfig() {
   if (location.protocol !== 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return 'Este panel solo funciona por HTTPS.';
   return '';
 }
+const RECUPERAR_EN_URL = new URLSearchParams((location.hash || '').replace(/^#/, ''));
 function crearCliente() {
   ERROR_CONFIG = revisarConfig();
   if (ERROR_CONFIG) return null;
   if (!window.supabase || !window.supabase.createClient) { ERROR_CONFIG = 'No se cargó vendor/supabase.js.'; return null; }
   return window.supabase.createClient(String(CONF_APP.SUPABASE_URL).replace(/\/$/, ''), CONF_APP.SUPABASE_ANON_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'mobstar-auth' }
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: RECUPERAR_EN_URL.get('type') === 'recovery', storageKey: 'mobstar-auth' }
   });
 }
 const sbOk = async p => { const { data, error } = await p; if (error) throw error; return data; };
@@ -2955,6 +2956,7 @@ async function trasPin() {
 
 /* ---------- candado: pantallas de configuración, login, PIN ---------- */
 function estadoCandado() {
+  if (typeof RECUPERACION !== 'undefined' && RECUPERACION && RECUPERACION.pantalla) return RECUPERACION.pantalla;
   if (USUARIO_FORZADO) return null;
   if (ESTADO_APP === 'config') return 'config';
   if (ESTADO_APP === 'inicio') return 'inicio';
@@ -3001,6 +3003,7 @@ function renderCandado() {
       <label class="f">Contraseña</label><input type="password" id="lkPass" autocomplete="current-password" required>
       <p class="lk-msg" id="lkMsg" role="alert"></p>
       <button class="btn" id="lkEntrar" type="submit" style="width:100%;margin-top:14px">Entrar</button></form>
+      <button class="btn sec" id="lkOlvideClave" type="button" style="width:100%;margin-top:12px">¿Olvidaste tu contraseña?</button>
       <p class="hint" style="margin-top:12px">No hay registro público: las cuentas las da de alta el dueño. Conexión cifrada (HTTPS).</p>`);
     $('#lkForm', el).onsubmit = async ev => {
       ev.preventDefault();
@@ -3010,6 +3013,77 @@ function renderCandado() {
         AUTH = d.session; $('#lkPass', el).value = ''; ESTADO_APP = 'inicio'; render(); await trasLogin();
       } catch (e) { b.disabled = false; $('#lkMsg', el).textContent = esErrorRed(e) ? 'Sin conexión. Revisa tu internet.' : (/confirm/i.test(e.message || '') ? 'Falta confirmar el correo de la cuenta (ver guía).' : 'Correo o contraseña incorrectos.'); }
     };
+    $('#lkOlvideClave', el).onclick = () => {
+      RECUPERACION.correo = $('#lkEmail', el).value.trim();
+      RECUPERACION.pantalla = 'olvideClave'; RECUPERACION.error = ''; render();
+    };
+    if (RECUPERACION.correo) $('#lkEmail', el).value = RECUPERACION.correo;
+    if (RECUPERACION.aviso) { $('#lkMsg', el).textContent = RECUPERACION.aviso; RECUPERACION.aviso = ''; }
+  } else if (st === 'olvideClave') {
+    el.innerHTML = card(`<h2>Recuperar contraseña</h2>
+      <p class="muted">Escribe el correo de tu cuenta del panel. Te enviaremos un enlace para crear una contraseña nueva.</p>
+      <form id="recForm" novalidate><label class="f" for="recEmail">Correo</label>
+      <input type="email" id="recEmail" autocomplete="email" required value="${esc(RECUPERACION.correo || '')}">
+      <p class="lk-msg" id="recMsg" role="status" aria-live="polite"></p>
+      <button class="btn" id="recEnviar" type="submit" style="width:100%;margin-top:14px">Enviar enlace de recuperación</button></form>
+      <button class="btn sec" id="recVolver" type="button" style="width:100%;margin-top:12px">Volver a entrar</button>`);
+    $('#recVolver', el).onclick = () => { RECUPERACION.correo = $('#recEmail', el).value.trim(); RECUPERACION.pantalla = ''; render(); };
+    $('#recForm', el).onsubmit = async ev => {
+      ev.preventDefault();
+      const input = $('#recEmail', el), msg = $('#recMsg', el), b = $('#recEnviar', el);
+      const email = input.value.trim();
+      if (!email || !input.checkValidity()) { msg.textContent = 'Escribe un correo válido.'; input.focus(); return; }
+      RECUPERACION.correo = email; b.disabled = true; msg.textContent = 'Enviando…';
+      try {
+        await sbOk(SB.auth.resetPasswordForEmail(email, { redirectTo: 'https://mobstarcent-sys.github.io/mobstar-juego/?recuperar=1' }));
+        msg.textContent = 'Si ese correo tiene una cuenta, recibirás un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.';
+      } catch (e) {
+        msg.textContent = esErrorRed(e) ? 'Sin conexión. Revisa tu internet.' :
+          (e && (e.status === 429 || /rate|security purposes/i.test(e.message || '')) ? 'Se enviaron varios correos. Espera unos minutos y vuelve a intentarlo.' :
+          'No se pudo enviar el correo de recuperación. Inténtalo de nuevo más tarde.');
+      } finally { b.disabled = false; }
+    };
+  } else if (st === 'nuevaClave') {
+    el.innerHTML = card(`<h2>Crea tu contraseña nueva</h2>
+      <p class="muted">Usa al menos 12 caracteres y escríbela dos veces.</p>
+      <form id="nuevaClaveForm" autocomplete="off" novalidate>
+      <label class="f" for="nuevaClave1">Contraseña nueva</label>
+      <input type="password" id="nuevaClave1" autocomplete="new-password" minlength="12" required>
+      <label class="f" for="nuevaClave2">Repite la contraseña nueva</label>
+      <input type="password" id="nuevaClave2" autocomplete="new-password" minlength="12" required>
+      <p class="lk-msg" id="nuevaClaveMsg" role="alert"></p>
+      <button class="btn" id="nuevaClaveGuardar" type="submit" style="width:100%;margin-top:14px">Guardar contraseña nueva</button></form>
+      <button class="btn sec" id="nuevaClaveCancelar" type="button" style="width:100%;margin-top:12px">Cancelar</button>`);
+    $('#nuevaClaveCancelar', el).onclick = () => terminarRecuperacion('');
+    $('#nuevaClaveForm', el).onsubmit = async ev => {
+      ev.preventDefault();
+      const a = $('#nuevaClave1', el).value, c = $('#nuevaClave2', el).value;
+      const b = $('#nuevaClaveGuardar', el), msg = $('#nuevaClaveMsg', el);
+      if (a.length < 12) { msg.textContent = 'Usa al menos 12 caracteres.'; return; }
+      if (a !== c) { msg.textContent = 'Las contraseñas no coinciden.'; return; }
+      b.disabled = true; msg.textContent = 'Guardando…';
+      try {
+        const ses = await SB.auth.getSession();
+        const user = ses.data && ses.data.session && ses.data.session.user;
+        if (!user || (RECUPERACION.userId && user.id !== RECUPERACION.userId)) throw new Error('El enlace de recuperación ya no es válido. Solicita otro.');
+        await sbOk(SB.auth.updateUser({ password: a }));
+        if (user.email) RECUPERACION.correo = user.email;
+        $('#nuevaClave1', el).value = ''; $('#nuevaClave2', el).value = '';
+        await terminarRecuperacion('Contraseña actualizada. Entra con tu contraseña nueva.');
+      } catch (e) {
+        b.disabled = false;
+        msg.textContent = esErrorRed(e) ? 'Sin conexión. Revisa tu internet.' :
+          (e && e.code === 'same_password' ? 'La contraseña nueva debe ser diferente de la anterior.' :
+          (e && (e.message || e.error_description)) || 'No se pudo guardar la contraseña.');
+      }
+    };
+  } else if (st === 'recuperacionError') {
+    el.innerHTML = card(`<h2>No se pudo abrir el enlace</h2>
+      <p class="muted">${esc(RECUPERACION.error)}</p>
+      <button class="btn" id="recOtro" type="button" style="width:100%">Solicitar otro enlace</button>
+      <button class="btn sec" id="recErrorVolver" type="button" style="width:100%;margin-top:12px">Volver a entrar</button>`);
+    $('#recOtro', el).onclick = () => { RECUPERACION.pantalla = 'olvideClave'; render(); };
+    $('#recErrorVolver', el).onclick = () => { RECUPERACION.pantalla = ''; arrancarBase(); };
   } else if (st === 'crear') {
     el.innerHTML = card(`<h2>Crea tu PIN</h2><p class="muted">Segundo candado de pantalla para este panel: de 4 a 8 dígitos. Se guarda cifrado en el servidor.</p>
       <label class="f">Tu nombre</label><input type="text" id="pinNombre" value="${esc(PIN_INFO.nombre || '')}" placeholder="Dueño" maxlength="80">
@@ -3912,8 +3986,70 @@ trasLogin = async function () {
 };
 
 /* enlace de invitación del correo: el empleado crea SU contraseña (el dueño nunca la conoce) */
+var RECUPERACION = { pantalla: '', correo: '', aviso: '', error: '', userId: '' };
+const RECUPERAR_FLAG = 'mobstar-recuperar-clave';
+
+function marcarRecuperacion(activa) {
+  try {
+    if (activa) sessionStorage.setItem(RECUPERAR_FLAG, RECUPERACION.userId || '1');
+    else sessionStorage.removeItem(RECUPERAR_FLAG);
+  } catch (e) { /* sin almacenamiento de sesión */ }
+}
+async function terminarRecuperacion(aviso) {
+  try { await SB.auth.signOut({ scope: 'local' }); } catch (e) { /* */ }
+  marcarRecuperacion(false);
+  vaciarEstado();
+  RECUPERACION.pantalla = ''; RECUPERACION.userId = ''; RECUPERACION.aviso = aviso;
+  try { history.replaceState(null, '', location.pathname + '#juego'); } catch (e) { /* */ }
+  ESTADO_APP = 'listo'; render();
+}
+try {
+  const pendiente = sessionStorage.getItem(RECUPERAR_FLAG);
+  if (pendiente) { RECUPERACION.pantalla = 'nuevaClave'; RECUPERACION.userId = pendiente === '1' ? '' : pendiente; }
+} catch (e) { /* */ }
+
+const RECUPERAR_QUERY = new URLSearchParams(location.search);
+const ES_RECUPERACION = RECUPERAR_EN_URL.get('type') === 'recovery';
+const ES_ERROR_RECUPERACION = RECUPERAR_QUERY.has('recuperar') && !!(RECUPERAR_EN_URL.get('error') || RECUPERAR_EN_URL.get('error_code') || RECUPERAR_QUERY.get('error') || RECUPERAR_QUERY.get('error_code'));
+
+if (SB) SB.auth.onAuthStateChange((ev, ses) => {
+  if (ev === 'PASSWORD_RECOVERY' && ses) {
+    RECUPERACION.pantalla = 'nuevaClave';
+    RECUPERACION.userId = ses.user.id;
+    PIN_OK = false;
+    marcarRecuperacion(true);
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* */ }
+    setTimeout(render, 0);
+  }
+});
+
+let recuperacionProcesada = false;
 const arrancarBase = arrancar;
 arrancar = async function () {
+  if (SB && ((!recuperacionProcesada && (ES_RECUPERACION || ES_ERROR_RECUPERACION)) || RECUPERACION.pantalla === 'nuevaClave')) {
+    recuperacionProcesada = true;
+    if (ES_ERROR_RECUPERACION && RECUPERACION.pantalla !== 'nuevaClave') {
+      try { history.replaceState(null, '', location.pathname); } catch (e) { /* */ }
+      RECUPERACION.pantalla = 'recuperacionError';
+      RECUPERACION.error = 'El enlace venció o ya se usó. Solicita otro enlace de recuperación.';
+      render(); return;
+    }
+    const init = await SB.auth.initialize();
+    const { data } = await SB.auth.getSession();
+    const ses = data && data.session;
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* */ }
+    if (!init.error && ses && (!RECUPERACION.userId || RECUPERACION.userId === ses.user.id)) {
+      AUTH = ses;
+      RECUPERACION.userId = ses.user.id;
+      RECUPERACION.pantalla = 'nuevaClave';
+      marcarRecuperacion(true);
+      render(); return;
+    }
+    marcarRecuperacion(false);
+    RECUPERACION.pantalla = 'recuperacionError';
+    RECUPERACION.error = 'El enlace venció o ya no es válido. Solicita otro enlace de recuperación.';
+    render(); return;
+  }
   const h = location.hash || '';
   if (SB && /(^|[#&])(access_token|error_code|error)=/.test(h)) {
     const q = new URLSearchParams(h.replace(/^#/, ''));
@@ -3958,7 +4094,10 @@ function empIr(tab, sub) { EMP.tab = tab; EMP.sub = sub || ''; empRender(); wind
 
 /* ---------- interfaz ---------- */
 render = (orig => function () {
-  if ((ESTADO_APP === 'empleado' && AUTH) || ESTADO_APP === 'empleadoClave') { const l = $('#lockscreen'); if (l) l.remove(); document.body.classList.remove('bloqueado'); empRender(); return; }
+  if (typeof RECUPERACION !== 'undefined' && RECUPERACION && RECUPERACION.pantalla && ESTADO_APP === 'empleado') {
+    const app = document.getElementById('empApp'); if (app) app.remove();
+    document.body.classList.remove('emp-modo');
+  } else if ((ESTADO_APP === 'empleado' && AUTH) || ESTADO_APP === 'empleadoClave') { const l = $('#lockscreen'); if (l) l.remove(); document.body.classList.remove('bloqueado'); empRender(); return; }
   const app = document.getElementById('empApp'); if (app) app.remove();
   document.body.classList.remove('emp-modo');
   orig();

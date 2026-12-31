@@ -1,8 +1,8 @@
 /* Service worker del panel: guarda SOLO la interfaz estática para abrir rápido / instalar como app.
    Nunca guarda datos: no intercepta otros orígenes (Supabase), ni POST/PATCH/DELETE, ni config.js. */
 'use strict';
-const CACHE = 'mobstar-shell-d22a19247d';
-const SHELL = ["./", "index.html", "app.js?v=d22a19247d", "style.css?v=d22a19247d", "vendor/supabase.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
+const CACHE = 'mobstar-shell-f1306734da';
+const SHELL = ["./", "index.html", "app.js?v=f1306734da", "style.css?v=f1306734da", "vendor/supabase.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
